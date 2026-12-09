@@ -8,7 +8,7 @@ const ACTIONS = {
   select: { method: "POST", path: "/api/rekbot/miniapp/select" }
 };
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const origin = req.headers.origin || "";
   if (origin !== ALLOWED_ORIGIN) {
     return res.status(403).json({ ok: false, error: "origin_denied" });
