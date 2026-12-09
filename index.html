@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101a">
+  <title>Достижения — RekBot</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span>R</span></div>
+      <div class="topbar-copy"><div class="eyebrow">REKBOT · КОЛЛЕКЦИЯ</div><h1>Достижения</h1></div>
+      <div class="demo-label"><span class="demo-dot"></span> Закрытый просмотр</div>
+    </header>
+
+    <section class="selected-card" aria-live="polite">
+      <div class="selected-art-wrap"><img id="selected-art" class="selected-art" src="./assets/badges/promoter_junior.svg" alt="Значок выбранного достижения"></div>
+      <div class="selected-content">
+        <div class="selected-overline"><span id="selected-group">Основное</span><span class="dot-separator">·</span><span id="selected-state">Подключение</span></div>
+        <h2 id="selected-name">Младший промоутер</h2>
+        <div class="detail-block lore-block"><p id="selected-lore">Описание достижения.</p></div>
+        <div class="detail-block objective-block"><p id="selected-objective">Как получить достижение.</p></div>
+        <button id="badge-action" class="badge-action" type="button" hidden></button>
+      </div>
+      <div class="active-mark" id="active-mark" hidden>АКТИВНО</div>
+    </section>
+
+    <div class="collection-heading"><div><div class="eyebrow">ТВОЙ ПУТЬ</div><h2>Коллекция</h2></div><div class="collection-count" id="collection-count">0 / 15 получено</div></div>
+    <div id="categories" class="categories"></div>
+    <footer class="page-footer">Mini App RekBot · Достижения загружаются из базы бота</footer>
+  </main>
+  <script src="./js/telegram-web-app.js"></script>
+  <script src="./data/badges.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
