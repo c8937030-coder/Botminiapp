@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // Статический интерфейс размещён на GitHub Pages; API проксируется отдельной функцией.
+  // Интерфейс на GitHub Pages. До публикации Apps Script bridge API обращается напрямую к Render.
   const API_BASE = 'https://old-bot-3iws.onrender.com';
 
   const ui = {
