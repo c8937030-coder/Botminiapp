@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // Статический интерфейс размещён на Tuqo, API и база данных — на Render.
+  // Статический интерфейс размещён на GitHub Pages; API проксируется отдельной функцией.
   const API_BASE = 'https://old-bot-3iws.onrender.com';
 
   const ui = {
