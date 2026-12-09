@@ -1,8 +1,9 @@
 (() => {
   'use strict';
 
-  // Интерфейс на GitHub Pages. До публикации Apps Script bridge API обращается напрямую к Render.
-  const API_BASE = 'https://old-bot-3iws.onrender.com';
+  // GitHub Pages serves the UI; Google Apps Script relays the three Mini App API calls.
+  // Replace this with the deployed Apps Script Web App URL ending in /exec.
+  const BRIDGE_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
 
   const ui = {
     categories: document.getElementById('categories'),
@@ -39,24 +40,104 @@
     ui.activeMark.hidden = true;
   }
 
-  async function apiRequest(path, options = {}) {
-    const headers = Object.assign({}, options.headers || {});
-    if (sessionToken) headers.Authorization = 'Bearer ' + sessionToken;
+  const bridgeFrame = document.createElement('iframe');
+  bridgeFrame.title = 'RekBot API bridge';
+  bridgeFrame.setAttribute('aria-hidden', 'true');
+  bridgeFrame.tabIndex = -1;
+  bridgeFrame.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:0;pointer-events:none;';
+  let bridgeReady = false;
+  let bridgeReadyResolve;
+  const bridgeReadyPromise = new Promise(resolve => { bridgeReadyResolve = resolve; });
+  const bridgePending = new Map();
+  let bridgeRequestNumber = 0;
 
-    const response = await fetch(API_BASE + path, Object.assign({}, options, {
-      headers,
-      cache: 'no-store',
-      credentials: 'omit'
-    }));
+  if (BRIDGE_URL !== 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+    bridgeFrame.src = BRIDGE_URL;
+    document.body.appendChild(bridgeFrame);
+  }
 
-    let data;
-    try {
-      data = await response.json();
-    } catch (_) {
-      throw new Error('Render вернул некорректный ответ.');
+  window.addEventListener('message', event => {
+    if (event.source !== bridgeFrame.contentWindow) return;
+    const message = event.data || {};
+
+    if (message.type === 'rekbot-api-ready') {
+      bridgeReady = true;
+      bridgeReadyResolve();
+      return;
     }
 
-    if (!response.ok || data.ok !== true) {
+    if (message.type === 'rekbot-api-response' && typeof message.id === 'string') {
+      const pending = bridgePending.get(message.id);
+      if (!pending) return;
+      bridgePending.delete(message.id);
+      pending.resolve(message.result);
+    }
+  });
+
+  async function callBridge(action, payload) {
+    if (BRIDGE_URL === 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+      throw new Error('Не указан адрес Google Apps Script. Сначала опубликуй мост и добавь его URL в app.js.');
+    }
+
+    if (!bridgeReady) {
+      await Promise.race([
+        bridgeReadyPromise,
+        new Promise((_, reject) => setTimeout(
+          () => reject(new Error('Google Apps Script не ответил. Проверь URL веб-приложения и доступ для всех.')),
+          20000
+        ))
+      ]);
+    }
+
+    const id = 'r' + (++bridgeRequestNumber) + '_' + Date.now();
+    const resultPromise = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        bridgePending.delete(id);
+        reject(new Error('Истекло время ожидания ответа Google Apps Script.'));
+      }, 30000);
+      bridgePending.set(id, {
+        resolve: result => {
+          clearTimeout(timeout);
+          resolve(result);
+        }
+      });
+    });
+
+    bridgeFrame.contentWindow.postMessage({
+      type: 'rekbot-api-request',
+      id,
+      action,
+      payload: payload || {},
+      token: sessionToken || ''
+    }, '*');
+
+    const result = await resultPromise;
+    if (!result || typeof result.status !== 'number' || !result.data) {
+      throw new Error('Google Apps Script вернул некорректный ответ.');
+    }
+    return result;
+  }
+
+  async function apiRequest(path, options = {}) {
+    const action = path.endsWith('/auth') ? 'auth'
+      : path.endsWith('/data') ? 'data'
+      : path.endsWith('/select') ? 'select'
+      : null;
+    if (!action) throw new Error('Неизвестный запрос Mini App.');
+
+    let payload = {};
+    if (options.body) {
+      try {
+        payload = JSON.parse(options.body);
+      } catch (_) {
+        throw new Error('Некорректные данные запроса Mini App.');
+      }
+    }
+
+    const response = await callBridge(action, payload);
+    const data = response.data;
+
+    if (response.status < 200 || response.status >= 300 || data.ok !== true) {
       const messages = {
         access_denied: 'Доступ разрешён только владельцу RekBot.',
         badge_not_owned: 'Этот значок ещё не получен.',
