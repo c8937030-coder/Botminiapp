@@ -4,6 +4,7 @@
   // GitHub Pages serves the UI; Google Apps Script relays the three Mini App API calls.
   // Replace this with the deployed Apps Script Web App URL ending in /exec.
   const BRIDGE_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
+  const API_BASE = 'https://old-bot-3iws.onrender.com';
 
   const ui = {
     categories: document.getElementById('categories'),
@@ -75,8 +76,28 @@
   });
 
   async function callBridge(action, payload) {
+    // Keep the original Render route working until the Apps Script bridge is deployed.
     if (BRIDGE_URL === 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE') {
-      throw new Error('Не указан адрес Google Apps Script. Сначала опубликуй мост и добавь его URL в app.js.');
+      const headers = {'Content-Type': 'application/json'};
+      if (sessionToken) headers.Authorization = 'Bearer ' + sessionToken;
+      const directResponse = await fetch(API_BASE + ({
+        auth: '/api/rekbot/miniapp/auth',
+        data: '/api/rekbot/miniapp/data',
+        select: '/api/rekbot/miniapp/select'
+      })[action], {
+        method: action === 'data' ? 'GET' : 'POST',
+        headers,
+        body: action === 'data' ? undefined : JSON.stringify(payload || {}),
+        cache: 'no-store',
+        credentials: 'omit'
+      });
+      let directData;
+      try {
+        directData = await directResponse.json();
+      } catch (_) {
+        throw new Error('Render вернул некорректный ответ.');
+      }
+      return {status: directResponse.status, data: directData};
     }
 
     if (!bridgeReady) {
