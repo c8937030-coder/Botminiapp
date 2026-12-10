@@ -176,11 +176,11 @@
 
     if (response.status < 200 || response.status >= 300 || data.ok !== true) {
       const messages = {
-        access_denied: 'Доступ разрешён только владельцу RekBot.',
-        badge_not_owned: 'Этот значок ещё не получен.',
+        access_denied: 'Доступ разрешён только владельцу AdminRatingBot.',
+        badge_not_owned: 'Этот бейдж ещё не получен.',
         user_not_found: 'Пользователь не найден в базе RekBot.'
       };
-      throw new Error(messages[data.error] || ('Ошибка API RekBot (' + response.status + ').'));
+      throw new Error(messages[data.error] || ('Ошибка API AdminRatingBot (' + response.status + ').'));
     }
     return data;
   }
