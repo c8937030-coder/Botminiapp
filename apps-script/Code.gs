@@ -194,7 +194,7 @@ function uploadBadgeArt(payload, token) {
     const response = githubRequest_("put", apiPath, body);
     if (response.status !== 200 && response.status !== 201) {
       console.error("GitHub upload failed: " + response.status + " " + response.text.slice(0, 500));
-      return { status: 502, data: { ok: false, error: "github_upload_failed" } };
+      return { status: 502, data: { ok: false, error: "github_upload_failed_" + response.status } };
     }
 
     // Keep only one shared format for this badge, so stale art cannot override a replacement.
@@ -215,7 +215,7 @@ function uploadBadgeArt(payload, token) {
     console.error("Badge art upload failed: " + message);
     return {
       status: message === "github_token_not_configured" ? 503 : 502,
-      data: { ok: false, error: message === "github_token_not_configured" ? message : "art_upload_failed" }
+      data: { ok: false, error: /^[a-z0-9_]+$/.test(message) ? message : "art_upload_failed" }
     };
   }
 }
