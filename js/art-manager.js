@@ -5,7 +5,6 @@
   const MAX_FILE_SIZE = 4 * 1024 * 1024;
   const list = document.getElementById('badge-select');
   const fileInput = document.getElementById('art-file');
-  const pickFile = document.getElementById('pick-file');
   const preview = document.getElementById('preview');
   const status = document.getElementById('status');
   const save = document.getElementById('save');
@@ -28,16 +27,6 @@
     status.textContent = text;
     status.classList.toggle('error', Boolean(isError));
   }
-
-  // Keep the native file input, but open it from a clear, large button.
-  // click() runs synchronously inside the user's tap for Android WebView compatibility.
-  pickFile.addEventListener('click', () => {
-    if (fileInput.disabled) {
-      message('Сначала дождись проверки доступа владельца.', true);
-      return;
-    }
-    fileInput.click();
-  });
 
   const bridgeFrame = document.createElement('iframe');
   bridgeFrame.name = 'badge_art_upload_bridge';
@@ -214,13 +203,24 @@
           !response.data || response.data.ok !== true) {
         const error = response && response.data && response.data.error;
         const messages = {
-          github_token_not_configured: 'Нужно один раз добавить GITHUB_TOKEN в настройки Apps Script.',
+          github_token_not_configured: 'Не найден GITHUB_TOKEN в свойствах Apps Script.',
           access_denied: 'Доступ владельца истёк. Закрой страницу и открой её снова из Telegram.',
           invalid_or_too_large_image: 'Изображение не прошло проверку или превышает 4 МБ.',
           unsupported_image_format: 'Файл не распознан как PNG или JPEG.',
-          github_upload_failed: 'GitHub не принял файл. Проверь права токена и повтори попытку.'
+          github_upload_failed: 'GitHub отклонил загрузку. Проверь у токена разрешение Contents: Read and write.',
+          github_upload_failed_401: 'GitHub отклонил токен: он недействителен или истёк. Создай новый токен и обнови GITHUB_TOKEN в Apps Script.',
+          github_upload_failed_403: 'У GitHub-токена нет права записи. Нужно Contents: Read and write для репозитория Botminiapp.',
+          github_upload_failed_404: 'GitHub не нашёл указанный репозиторий или ветку main. Проверь доступ токена к Botminiapp.',
+          github_upload_failed_409: 'GitHub сообщил о конфликте версии файла. Повтори загрузку.',
+          github_upload_failed_422: 'GitHub не принял файл. Проверь формат и размер изображения.',
+          github_lookup_failed_401: 'GitHub-токен недействителен или истёк. Обнови GITHUB_TOKEN в Apps Script.',
+          github_lookup_failed_403: 'У токена нет доступа к содержимому репозитория. Проверь Contents: Read and write.',
+          github_delete_failed_401: 'GitHub-токен недействителен или истёк.',
+          github_delete_failed_403: 'У GitHub-токена нет права изменять файлы. Нужно Contents: Read and write.',
+          github_delete_failed_409: 'GitHub сообщил о конфликте при замене старого файла. Повтори загрузку.',
+          art_upload_failed: 'Внутренняя ошибка Apps Script. Теперь нужно посмотреть точную запись в разделе «Выполнения» Apps Script.'
         };
-        throw new Error(messages[error] || 'Не удалось опубликовать изображение.');
+        throw new Error(messages[error] || ('Ошибка публикации: ' + (error || 'неизвестная ошибка') + '.'));
       }
 
       resetChosenFile();
@@ -265,13 +265,11 @@
   (async () => {
     save.disabled = true;
     remove.disabled = true;
-    pickFile.disabled = false;
     fileInput.disabled = false;
     message('Проверяю права владельца Telegram…');
     try {
       await authenticate();
       fileInput.disabled = false;
-      pickFile.disabled = false;
       list.disabled = false;
       showSharedImage();
       save.disabled = false;
@@ -280,7 +278,6 @@
     } catch (error) {
       message(error.message || 'Не удалось проверить доступ.', true);
       fileInput.disabled = true;
-      pickFile.disabled = true;
       list.disabled = true;
     }
   })();
