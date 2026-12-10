@@ -43,40 +43,34 @@
 
   const bridgeFrame = document.createElement('iframe');
   bridgeFrame.title = 'RekBot API bridge';
+  bridgeFrame.name = 'rekbot_api_bridge';
   bridgeFrame.setAttribute('aria-hidden', 'true');
   bridgeFrame.tabIndex = -1;
   bridgeFrame.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:0;pointer-events:none;';
-  let bridgeReady = false;
-  let bridgeReadyResolve;
-  const bridgeReadyPromise = new Promise(resolve => { bridgeReadyResolve = resolve; });
+  bridgeFrame.src = 'about:blank';
+  document.body.appendChild(bridgeFrame);
+
   const bridgePending = new Map();
   let bridgeRequestNumber = 0;
 
-  if (BRIDGE_URL) {
-    bridgeFrame.src = BRIDGE_URL;
-    document.body.appendChild(bridgeFrame);
-  }
-
   window.addEventListener('message', event => {
-    if (event.source !== bridgeFrame.contentWindow) return;
+    // Apps Script HTML Service returns content inside nested googleusercontent
+    // sandbox frames, so event.source is not the outer iframe's contentWindow.
+    const trustedOrigin = event.origin === 'https://script.google.com' ||
+      event.origin === 'https://script.googleusercontent.com' ||
+      event.origin.endsWith('.googleusercontent.com');
+    if (!trustedOrigin) return;
+
     const message = event.data || {};
+    if (message.type !== 'rekbot-api-response' || typeof message.id !== 'string') return;
 
-    if (message.type === 'rekbot-api-ready') {
-      bridgeReady = true;
-      bridgeReadyResolve();
-      return;
-    }
-
-    if (message.type === 'rekbot-api-response' && typeof message.id === 'string') {
-      const pending = bridgePending.get(message.id);
-      if (!pending) return;
-      bridgePending.delete(message.id);
-      pending.resolve(message.result);
-    }
+    const pending = bridgePending.get(message.id);
+    if (!pending) return;
+    bridgePending.delete(message.id);
+    pending.resolve(message.result);
   });
 
   async function callBridge(action, payload) {
-    // Keep the original Render route working until the Apps Script bridge is deployed.
     if (!BRIDGE_URL) {
       const headers = {'Content-Type': 'application/json'};
       if (sessionToken) headers.Authorization = 'Bearer ' + sessionToken;
@@ -100,22 +94,12 @@
       return {status: directResponse.status, data: directData};
     }
 
-    if (!bridgeReady) {
-      await Promise.race([
-        bridgeReadyPromise,
-        new Promise((_, reject) => setTimeout(
-          () => reject(new Error('Google Apps Script не ответил. Проверь URL веб-приложения и доступ для всех.')),
-          20000
-        ))
-      ]);
-    }
-
     const id = 'r' + (++bridgeRequestNumber) + '_' + Date.now();
     const resultPromise = new Promise((resolve, reject) => {
       const timeout = setTimeout(() => {
         bridgePending.delete(id);
-        reject(new Error('Истекло время ожидания ответа Google Apps Script.'));
-      }, 30000);
+        reject(new Error('Google Apps Script не вернул ответ. Проверь повторное развертывание веб-приложения.'));
+      }, 45000);
       bridgePending.set(id, {
         resolve: result => {
           clearTimeout(timeout);
@@ -124,13 +108,32 @@
       });
     });
 
-    bridgeFrame.contentWindow.postMessage({
-      type: 'rekbot-api-request',
-      id,
-      action,
-      payload: payload || {},
+    // A form POST targets the outer Apps Script frame. Its HTML response then
+    // posts the result from the sandbox directly to the top-level Mini App.
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = BRIDGE_URL;
+    form.target = bridgeFrame.name;
+    form.acceptCharset = 'UTF-8';
+    form.style.display = 'none';
+
+    const fields = {
+      id: id,
+      action: action,
+      payload: JSON.stringify(payload || {}),
       token: sessionToken || ''
-    }, '*');
+    };
+    for (const [name, value] of Object.entries(fields)) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
 
     const result = await resultPromise;
     if (!result || typeof result.status !== 'number' || !result.data) {
