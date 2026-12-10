@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none">
-<defs><linearGradient id="bg" x1="5" y1="4" x2="45" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#292541"/><stop offset="1" stop-color="#151525"/></linearGradient><linearGradient id="edge" x1="5" y1="5" x2="45" y2="45"><stop stop-color="#8c83c9" stop-opacity=".88"/><stop offset="1" stop-color="#8c83c9" stop-opacity=".26"/></linearGradient></defs>
-<path d="M25 3.5 43.5 14v22L25 46.5 6.5 36V14z" fill="url(#bg)" stroke="url(#edge)" stroke-width="1.7"/>
-<path d="M25 7.5 40 16v18L25 42.5 10 34V16z" stroke="#8c83c9" stroke-opacity=".22"/>
-<g stroke="#8c83c9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#8c83c9" fill-opacity=".16"><path d="M25 8 40 16v18L25 44 10 34V16z"/><path d="m19 25 6-10 6 10-6 10zM25 7v8M40 25h-9"/></g>
-<circle cx="25" cy="5.5" r="1.2" fill="#8c83c9" opacity=".8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="none"><defs><radialGradient id="bg" cx="0" cy="0" r="1" gradientTransform="matrix(0 46 -46 0 25 3)" gradientUnits="userSpaceOnUse"><stop stop-color="#29283d"/><stop offset="1" stop-color="#0b0c14"/></radialGradient></defs><circle cx="25" cy="25" r="24" fill="url(#bg)"/><circle cx="25" cy="25" r="22.5" stroke="#ffffff" stroke-opacity=".10"/><rect x="7" y="12" width="36" height="29" rx="4" fill="#242630" stroke="#bfc2ce" stroke-width="2"/><path d="M11 16h28v21H11z" fill="#11131b" stroke="#777d8e" stroke-width="1.2"/><path d="M25 17v6m-5 4a5 5 0 1 1 10 0v5H20z" fill="#aeb4c2" stroke="#e2e4ec" stroke-width="1.4"/><circle cx="25" cy="28" r="1.5" fill="#262936"/><path d="M13 9h24" stroke="#d5d7e1" stroke-width="2"/></svg>
