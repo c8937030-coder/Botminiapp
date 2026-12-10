@@ -31,7 +31,7 @@
 .badge-tile.rarity-rainbow .badge-art-frame{background:conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65);padding:3px}
 .badge-tile.rarity-gold .badge-art-frame{background:linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511);padding:3px}
 .badge-tile.rarity-silver .badge-art-frame{background:linear-gradient(135deg,#e8e8f0,#555568,#c9c9d4,#171722);padding:3px}
-.badge-tile.locked .badge-art-frame{filter:brightness(.58)}
+
 .badge-tile.selected{background:transparent;box-shadow:none}
 .badge-tile.selected .badge-art-frame{box-shadow:0 0 0 2px #a897f3,0 0 18px #9989e866}
 .badge-tile .earned-dot{right:7px;top:7px;z-index:2;border:1px solid #10101a}
