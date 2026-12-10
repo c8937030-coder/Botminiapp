@@ -130,8 +130,8 @@ function githubRequest_(method, path, body) {
   };
 }
 
-function getBadgeArtFile_(code) {
-  const path = "assets/badges/uploads/" + code + ".png";
+function getBadgeArtFile_(code, extension) {
+  const path = "assets/badges/uploads/" + code + "." + extension;
   const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
     "/contents/" + path.split("/").map(encodeURIComponent).join("/") +
     "?ref=" + encodeURIComponent(GITHUB_BRANCH);
@@ -140,6 +140,21 @@ function getBadgeArtFile_(code) {
   if (response.status !== 200) throw new Error("github_lookup_failed_" + response.status);
   const data = JSON.parse(response.text);
   return { path: path, sha: data.sha || null };
+}
+
+function deleteBadgeArtFile_(file, code) {
+  if (!file || !file.sha) return false;
+  const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
+    "/contents/" + file.path.split("/").map(encodeURIComponent).join("/");
+  const response = githubRequest_("delete", apiPath, {
+    message: "Remove replaced badge art: " + code,
+    sha: file.sha,
+    branch: GITHUB_BRANCH
+  });
+  if (response.status !== 200) {
+    throw new Error("github_delete_failed_" + response.status);
+  }
+  return true;
 }
 
 function uploadBadgeArt(payload, token) {
@@ -153,14 +168,20 @@ function uploadBadgeArt(payload, token) {
   }
 
   const content = String(payload.contentBase64 || "");
-  // PNG only, maximum 4 MB raw (approximately 5.4 MB after base64 encoding).
-  if (!content || content.length > 5600000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(content) ||
-      !content.startsWith("iVBORw0KGgo")) {
-    return { status: 413, data: { ok: false, error: "invalid_or_too_large_png" } };
+  // PNG and JPEG, maximum 4 MB raw (approximately 5.4 MB after base64 encoding).
+  if (!content || content.length > 5600000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(content)) {
+    return { status: 413, data: { ok: false, error: "invalid_or_too_large_image" } };
+  }
+  const extension = content.startsWith("iVBORw0KGgo") ? "png"
+    : content.startsWith("/9j/") ? "jpg" : "";
+  if (!extension) {
+    return { status: 400, data: { ok: false, error: "unsupported_image_format" } };
   }
 
   try {
-    const file = getBadgeArtFile_(code);
+    const file = getBadgeArtFile_(code, extension);
+    const otherExtension = extension === "png" ? "jpg" : "png";
+    const oldOtherFile = getBadgeArtFile_(code, otherExtension);
     const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
       "/contents/" + file.path.split("/").map(encodeURIComponent).join("/");
     const body = {
@@ -176,13 +197,17 @@ function uploadBadgeArt(payload, token) {
       return { status: 502, data: { ok: false, error: "github_upload_failed" } };
     }
 
+    // Keep only one shared format for this badge, so stale art cannot override a replacement.
+    if (oldOtherFile.sha) deleteBadgeArtFile_(oldOtherFile, code);
+
     return {
       status: 200,
       data: {
         ok: true,
         code: code,
         path: file.path,
-        imageUrl: "./assets/badges/uploads/" + code + ".png"
+        format: extension,
+        imageUrl: "./" + file.path
       }
     };
   } catch (error) {
@@ -206,21 +231,14 @@ function deleteBadgeArt(payload, token) {
   }
 
   try {
-    const file = getBadgeArtFile_(code);
-    if (!file.sha) return { status: 200, data: { ok: true, removed: false, code: code } };
-
-    const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
-      "/contents/" + file.path.split("/").map(encodeURIComponent).join("/");
-    const response = githubRequest_("delete", apiPath, {
-      message: "Remove shared badge art: " + code,
-      sha: file.sha,
-      branch: GITHUB_BRANCH
-    });
-    if (response.status !== 200) {
-      console.error("GitHub delete failed: " + response.status + " " + response.text.slice(0, 500));
-      return { status: 502, data: { ok: false, error: "github_delete_failed" } };
-    }
-    return { status: 200, data: { ok: true, removed: true, code: code } };
+    const pngFile = getBadgeArtFile_(code, "png");
+    const jpgFile = getBadgeArtFile_(code, "jpg");
+    const removedPng = deleteBadgeArtFile_(pngFile, code);
+    const removedJpg = deleteBadgeArtFile_(jpgFile, code);
+    return {
+      status: 200,
+      data: { ok: true, removed: removedPng || removedJpg, code: code }
+    };
   } catch (error) {
     const message = String(error && error.message || error);
     console.error("Badge art delete failed: " + message);
