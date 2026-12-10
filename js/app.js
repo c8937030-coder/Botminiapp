@@ -25,6 +25,19 @@
   let selectedCode = null;
   let saving = false;
   let sessionToken = null;
+  let telegramUser = null;
+  let currentUserKey = 'guest';
+
+  function updateProfile(user) {
+    telegramUser = user || null;
+    const name = [user && user.first_name, user && user.last_name].filter(Boolean).join(' ') ||
+      (user && user.username ? '@' + user.username : 'Пользователь Telegram');
+    const nameNode = document.getElementById('profile-name');
+    const avatar = document.getElementById('profile-avatar');
+    if (nameNode) nameNode.textContent = name;
+    if (avatar && user && user.photo_url) avatar.src = user.photo_url;
+    currentUserKey = user && user.id ? String(user.id) : 'guest';
+  }
 
   function showError(message) {
     ui.categories.replaceChildren();
@@ -191,6 +204,7 @@
     }
 
     if (tg.ready) tg.ready();
+    updateProfile(tg.initDataUnsafe && tg.initDataUnsafe.user);
 
     const result = await apiRequest('/api/rekbot/miniapp/auth', {
       method: 'POST',
@@ -264,8 +278,20 @@
     ui.action.hidden = !badge.owned;
     ui.action.disabled = saving;
     ui.action.textContent = currentData.active_badge === badge.code
-      ? 'Снять активный значок'
-      : 'Надеть значок';
+      ? 'Снять активный бейдж'
+      : 'Активировать бейдж';
+    const pinned = document.getElementById('profile-active-badge');
+    const emptyPin = document.getElementById('profile-pin-empty');
+    const activeBadge = currentData.badges.find(item => item.code === currentData.active_badge);
+    if (pinned && activeBadge) {
+      pinned.src = './assets/badges/' + encodeURIComponent(activeBadge.code) + '.svg';
+      pinned.alt = activeBadge.name;
+      pinned.hidden = false;
+      if (emptyPin) emptyPin.hidden = true;
+    } else if (pinned) {
+      pinned.hidden = true;
+      if (emptyPin) emptyPin.hidden = false;
+    }
 
     ui.categories.querySelectorAll('.badge-tile').forEach(tile => {
       const selected = tile.dataset.code === badge.code;
@@ -278,18 +304,27 @@
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'badge-tile ' + (badge.owned ? 'earned' : 'locked');
+    if (['promoter_first_round','recruit_100','daily_invite_10','daily_points_100'].includes(badge.code)) tile.classList.add('rarity-rainbow');
+    else if (badge.code === 'hult_crown') tile.classList.add('rarity-gold');
+    else if (['owner','creator'].includes(badge.code)) tile.classList.add('rarity-silver');
     tile.dataset.code = badge.code;
     tile.title = badge.name;
     tile.setAttribute('aria-label', badge.name + (badge.owned ? ', получено' : ', не получено'));
     tile.setAttribute('aria-pressed', 'false');
 
+    const frame = document.createElement('span');
+    frame.className = 'badge-art-frame';
     const art = document.createElement('img');
     art.src = './assets/badges/' + encodeURIComponent(badge.code) + '.svg';
     art.alt = '';
     art.loading = 'lazy';
-    tile.appendChild(art);
+    frame.appendChild(art);
+    tile.appendChild(frame);
 
-    if (badge.owned) {
+    const seenKey = 'adminratingbot_seen_' + currentUserKey;
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]'); } catch (_) {}
+    if (badge.owned && !seen.includes(badge.code)) {
       const dot = document.createElement('span');
       dot.className = 'earned-dot';
       dot.setAttribute('aria-hidden', 'true');
@@ -301,7 +336,20 @@
     tooltip.textContent = badge.name;
     tile.appendChild(tooltip);
 
-    tile.addEventListener('click', () => setSelectedBadge(badge.code));
+    tile.addEventListener('click', () => {
+      if (badge.owned) {
+        const key = 'adminratingbot_seen_' + currentUserKey;
+        let seen = [];
+        try { seen = JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) {}
+        if (!seen.includes(badge.code)) {
+          seen.push(badge.code);
+          try { localStorage.setItem(key, JSON.stringify(seen)); } catch (_) {}
+          const dot = tile.querySelector('.earned-dot');
+          if (dot) dot.remove();
+        }
+      }
+      setSelectedBadge(badge.code);
+    });
     return tile;
   }
 
@@ -309,11 +357,12 @@
     ui.categories.replaceChildren();
 
     const badges = currentData.badges;
-    const earnedCount = badges.filter(badge => badge.owned).length;
-    ui.count.textContent = earnedCount + ' / ' + badges.length + ' получено';
+    const countable = badges.filter(badge => !badge.is_past && !badge.secret);
+    const earnedCount = countable.filter(badge => badge.owned).length;
+    ui.count.textContent = earnedCount + ' / ' + countable.length + ' получено';
 
     for (const category of currentData.categories) {
-      const groupBadges = category.badges;
+      const groupBadges = category.badges.filter(badge => !badge.is_past || badge.owned);
       if (!groupBadges.length) continue;
 
       // Секретная и административная категории скрыты,
@@ -391,14 +440,40 @@
     }
   });
 
+  function renderLoadingList() {
+    const source = Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : [];
+    const available = source.filter(item => !item.is_past && !item.secret);
+    const grouped = new Map();
+    for (const item of available) {
+      const group = item.group || 'Основное';
+      if (!grouped.has(group)) grouped.set(group, []);
+      grouped.get(group).push({
+        code: item.code, name: item.name, objective: item.objective, lore: item.lore,
+        group, owned: false, active: false, locked: true, is_past: false, secret: false
+      });
+    }
+    currentData = {
+      active_badge: null,
+      badges: Array.from(grouped.values()).flat(),
+      categories: Array.from(grouped, ([name, badges]) => ({name, badges}))
+    };
+    render();
+    ui.count.textContent = 'Синхронизация…';
+    ui.categories.classList.add('is-loading');
+    const nameNode = document.getElementById('profile-name');
+    if (nameNode) nameNode.textContent = 'Подключаем Telegram…';
+  }
+
   async function start() {
+    renderLoadingList();
     try {
       await authenticate();
       await loadData();
     } catch (error) {
+      ui.categories.classList.remove('is-loading');
       showError(error && error.message
         ? error.message
-        : 'Не удалось подключиться к RekBot.');
+        : 'Не удалось подключиться к AdminRatingBot.');
     }
   }
 
