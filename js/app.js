@@ -29,19 +29,17 @@
   let currentUserKey = 'guest';
 
   function setBadgeImage(img, code) {
-    const fallback = './assets/badges/' + encodeURIComponent(code) + '.svg';
-    img.src = fallback;
-    if (window.BadgeArtStore && typeof window.BadgeArtStore.get === 'function') {
-      window.BadgeArtStore.get(code).then(blob => {
-        if (blob && img.isConnected) {
-          const oldUrl = img.dataset.objectUrl;
-          if (oldUrl) URL.revokeObjectURL(oldUrl);
-          const url = URL.createObjectURL(blob);
-          img.dataset.objectUrl = url;
-          img.src = url;
-        }
-      }).catch(() => {});
-    }
+    const encodedCode = encodeURIComponent(code);
+    const fallback = './assets/badges/' + encodedCode + '.svg';
+    const sharedArt = './assets/badges/uploads/' + encodedCode + '.png?v=' + Date.now();
+
+    // Shared PNG wins. If no file has been published for this badge yet,
+    // the existing project SVG remains the fallback.
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = fallback;
+    };
+    img.src = sharedArt;
   }
 
   function updateProfile(user) {
