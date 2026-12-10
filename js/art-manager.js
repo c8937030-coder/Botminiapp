@@ -1,12 +1,20 @@
 (() => {
+  'use strict';
+
+  const BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbzB49gjuDxYRxAEWN5XQNxSI-4abCMOjBoLkbSxuFtDz0UZxDh0VNeBCeQj95xU5FWp/exec';
+  const MAX_FILE_SIZE = 4 * 1024 * 1024;
   const list = document.getElementById('badge-select');
-  const file = document.getElementById('art-file');
+  const fileInput = document.getElementById('art-file');
   const preview = document.getElementById('preview');
   const status = document.getElementById('status');
   const save = document.getElementById('save');
   const remove = document.getElementById('remove');
-  let chosen = null;
+  let chosenFile = null;
   let previewUrl = null;
+  let sessionToken = '';
+  let requestNumber = 0;
+  const pending = new Map();
+
   const badges = Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : [];
   for (const badge of badges) {
     const option = document.createElement('option');
@@ -14,61 +22,239 @@
     option.textContent = badge.name + ' (' + badge.code + ')';
     list.appendChild(option);
   }
-  function message(text, error=false) {
+
+  function message(text, isError) {
     status.textContent = text;
-    status.classList.toggle('error', error);
+    status.classList.toggle('error', Boolean(isError));
   }
-  async function showCurrent() {
-    chosen = null;
-    file.value = '';
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    const blob = await window.BadgeArtStore.get(list.value);
-    if (blob) {
-      previewUrl = URL.createObjectURL(blob);
-      preview.src = previewUrl;
-      message('Для этого бейджа уже загружена собственная картинка.');
-      remove.disabled = false;
-    } else {
-      preview.removeAttribute('src');
-      message('Пока используется стандартная картинка из проекта.');
-      remove.disabled = true;
+
+  const bridgeFrame = document.createElement('iframe');
+  bridgeFrame.name = 'badge_art_upload_bridge';
+  bridgeFrame.title = 'AdminRatingBot secure upload bridge';
+  bridgeFrame.setAttribute('aria-hidden', 'true');
+  bridgeFrame.tabIndex = -1;
+  bridgeFrame.style.cssText = 'position:fixed;width:1px;height:1px;left:-20px;bottom:-20px;border:0;opacity:0;pointer-events:none;';
+  document.body.appendChild(bridgeFrame);
+
+  window.addEventListener('message', event => {
+    const trustedOrigin = event.origin === 'https://script.google.com' ||
+      event.origin === 'https://script.googleusercontent.com' ||
+      event.origin.endsWith('.googleusercontent.com');
+    if (!trustedOrigin) return;
+
+    const data = event.data || {};
+    if (data.type !== 'rekbot-api-response' || typeof data.id !== 'string') return;
+    const waiter = pending.get(data.id);
+    if (!waiter) return;
+    pending.delete(data.id);
+    waiter.resolve(data.result);
+  });
+
+  function callBridge(action, payload, token) {
+    const id = 'art' + (++requestNumber) + '_' + Date.now();
+    const responsePromise = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error('Google Apps Script не ответил. Проверь публикацию веб-приложения.'));
+      }, 60000);
+      pending.set(id, {
+        resolve: result => {
+          clearTimeout(timeout);
+          resolve(result);
+        }
+      });
+    });
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = BRIDGE_URL;
+    form.target = bridgeFrame.name;
+    form.acceptCharset = 'UTF-8';
+    form.style.display = 'none';
+
+    const fields = {
+      id: id,
+      action: action,
+      payload: JSON.stringify(payload || {}),
+      token: token || ''
+    };
+    for (const [name, value] of Object.entries(fields)) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+    return responsePromise;
+  }
+
+  async function authenticate() {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const initData = tg && typeof tg.initData === 'string' ? tg.initData : '';
+    if (!initData) {
+      throw new Error('Открой эту страницу через Telegram Mini App владельца AdminRatingBot.');
+    }
+    if (tg.ready) tg.ready();
+    if (tg.expand) tg.expand();
+
+    const response = await callBridge('auth', {initData}, '');
+    if (!response || response.status < 200 || response.status >= 300 ||
+        !response.data || response.data.ok !== true || !response.data.token) {
+      throw new Error('Не удалось подтвердить права владельца через Telegram.');
+    }
+    sessionToken = response.data.token;
+  }
+
+  function sharedImageUrl(code) {
+    return './assets/badges/uploads/' + encodeURIComponent(code) + '.png?v=' + Date.now();
+  }
+
+  function showSharedImage() {
+    const code = list.value;
+    const fallback = './assets/badges/' + encodeURIComponent(code) + '.svg';
+    preview.onerror = () => {
+      preview.onerror = null;
+      preview.src = fallback;
+    };
+    preview.src = sharedImageUrl(code);
+  }
+
+  function resetChosenFile() {
+    chosenFile = null;
+    fileInput.value = '';
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
     }
   }
-  list.addEventListener('change', () => showCurrent().catch(e => message(e.message, true)));
-  file.addEventListener('change', () => {
-    const item = file.files && file.files[0];
-    chosen = item || null;
-    if (!chosen) return;
-    if (!['image/png','image/webp','image/jpeg'].includes(chosen.type)) {
-      chosen = null; file.value = '';
-      message('Поддерживаются PNG, WebP и JPG.', true);
+
+  list.addEventListener('change', () => {
+    resetChosenFile();
+    showSharedImage();
+    message('Загружен текущий общий арт. Можно заменить его новым PNG.');
+  });
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    chosenFile = file || null;
+    if (!chosenFile) return;
+
+    if (chosenFile.type !== 'image/png' || !chosenFile.name.toLowerCase().endsWith('.png')) {
+      resetChosenFile();
+      message('Нужен файл PNG.', true);
       return;
     }
-    if (chosen.size > 8 * 1024 * 1024) {
-      chosen = null; file.value = '';
-      message('Файл слишком большой. Максимум — 8 МБ.', true);
+    if (chosenFile.size > MAX_FILE_SIZE) {
+      resetChosenFile();
+      message('Файл больше 4 МБ. Уменьши PNG и попробуй снова.', true);
       return;
     }
+
     if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = URL.createObjectURL(chosen);
+    previewUrl = URL.createObjectURL(chosenFile);
     preview.src = previewUrl;
-    message('Файл выбран. Нажми «Сохранить для этого браузера».');
+    preview.onerror = null;
+    message('Предпросмотр готов. Нажми «Опубликовать для всех».');
   });
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const value = String(reader.result || '');
+        const comma = value.indexOf(',');
+        if (comma < 0) return reject(new Error('Не удалось прочитать PNG.'));
+        resolve(value.slice(comma + 1));
+      };
+      reader.onerror = () => reject(new Error('Не удалось прочитать выбранный файл.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
   save.addEventListener('click', async () => {
-    if (!chosen) return message('Сначала выбери изображение.', true);
+    if (!chosenFile) {
+      message('Сначала выбери PNG-файл.', true);
+      return;
+    }
+    save.disabled = true;
+    remove.disabled = true;
     try {
-      await window.BadgeArtStore.put(list.value, chosen);
-      chosen = null;
-      message('Сохранено. Открой коллекцию в этом же браузере и обнови страницу.');
+      message('Отправляю PNG в GitHub…');
+      const contentBase64 = await readFileAsBase64(chosenFile);
+      const response = await callBridge('upload_art', {
+        code: list.value,
+        contentBase64: contentBase64
+      }, sessionToken);
+
+      if (!response || response.status < 200 || response.status >= 300 ||
+          !response.data || response.data.ok !== true) {
+        const error = response && response.data && response.data.error;
+        const messages = {
+          github_token_not_configured: 'Нужно один раз добавить GITHUB_TOKEN в настройки Apps Script.',
+          access_denied: 'Доступ владельца истёк. Закрой страницу и открой её снова из Telegram.',
+          invalid_or_too_large_png: 'PNG не прошёл проверку или превышает 4 МБ.',
+          github_upload_failed: 'GitHub не принял файл. Проверь права токена и повтори попытку.'
+        };
+        throw new Error(messages[error] || 'Не удалось опубликовать изображение.');
+      }
+
+      resetChosenFile();
+      showSharedImage();
+      message('Готово! Арт опубликован в Botminiapp и будет виден всем пользователям.');
       remove.disabled = false;
-    } catch (e) { message(e.message || 'Ошибка сохранения.', true); }
+    } catch (error) {
+      message(error.message || 'Ошибка загрузки изображения.', true);
+    } finally {
+      save.disabled = false;
+      remove.disabled = false;
+    }
   });
+
   remove.addEventListener('click', async () => {
+    if (!confirm('Удалить общий арт этого бейджа? Все пользователи снова увидят стандартную картинку.')) return;
+    remove.disabled = true;
+    save.disabled = true;
     try {
-      await window.BadgeArtStore.remove(list.value);
-      await showCurrent();
-      message('Собственная картинка удалена. Будет показана стандартная.');
-    } catch (e) { message(e.message || 'Не удалось удалить картинку.', true); }
+      message('Удаляю общий арт из GitHub…');
+      const response = await callBridge('delete_art', {code: list.value}, sessionToken);
+      if (!response || response.status < 200 || response.status >= 300 ||
+          !response.data || response.data.ok !== true) {
+        const error = response && response.data && response.data.error;
+        const messages = {
+          github_token_not_configured: 'Не настроен GITHUB_TOKEN в Apps Script.',
+          access_denied: 'Доступ владельца истёк. Открой страницу заново из Telegram.'
+        };
+        throw new Error(messages[error] || 'Не удалось удалить общий арт.');
+      }
+      resetChosenFile();
+      showSharedImage();
+      message('Общий арт удалён. Теперь всем показывается стандартная картинка.');
+    } catch (error) {
+      message(error.message || 'Ошибка удаления.', true);
+    } finally {
+      save.disabled = false;
+      remove.disabled = false;
+    }
   });
-  showCurrent().catch(e => message(e.message, true));
+
+  (async () => {
+    save.disabled = true;
+    remove.disabled = true;
+    message('Проверяю права владельца Telegram…');
+    try {
+      await authenticate();
+      showSharedImage();
+      save.disabled = false;
+      remove.disabled = false;
+      message('Доступ подтверждён. Загружай PNG — он будет общим для сайта.');
+    } catch (error) {
+      message(error.message || 'Не удалось проверить доступ.', true);
+      fileInput.disabled = true;
+      list.disabled = true;
+    }
+  })();
 })();
