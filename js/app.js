@@ -30,16 +30,24 @@
 
   function setBadgeImage(img, code) {
     const encodedCode = encodeURIComponent(code);
+    const base = './assets/badges/uploads/' + encodedCode;
     const fallback = './assets/badges/' + encodedCode + '.svg';
-    const sharedArt = './assets/badges/uploads/' + encodedCode + '.png?v=' + Date.now();
+    const stamp = Date.now();
 
-    // Shared PNG wins. If no file has been published for this badge yet,
-    // the existing project SVG remains the fallback.
+    // Prefer shared JPEG, then PNG, then the original project SVG.
     img.onerror = () => {
-      img.onerror = null;
-      img.src = fallback;
+      if (img.dataset.artFormat === 'jpg') {
+        img.dataset.artFormat = 'png';
+        img.src = base + '.png?v=' + stamp;
+      } else if (img.dataset.artFormat === 'png') {
+        img.dataset.artFormat = 'svg';
+        img.src = fallback;
+      } else {
+        img.onerror = null;
+      }
     };
-    img.src = sharedArt;
+    img.dataset.artFormat = 'jpg';
+    img.src = base + '.jpg?v=' + stamp;
   }
 
   function updateProfile(user) {
