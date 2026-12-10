@@ -8,43 +8,8 @@
 <script>
 (function () {
   "use strict";
-
-  // Accept messages only from the public GitHub Pages Mini App.
-  var PARENT_ORIGIN = "https://c8937030-coder.github.io";
-
-  function sendToParent(message) {
-    window.parent.postMessage(message, PARENT_ORIGIN);
-  }
-
-  window.addEventListener("message", function (event) {
-    if (event.source !== window.parent || event.origin !== PARENT_ORIGIN) return;
-
-    var message = event.data || {};
-    if (message.type !== "rekbot-api-request") return;
-    if (typeof message.id !== "string" || message.id.length > 80) return;
-
-    google.script.run
-      .withSuccessHandler(function (result) {
-        sendToParent({
-          type: "rekbot-api-response",
-          id: message.id,
-          result: result
-        });
-      })
-      .withFailureHandler(function () {
-        sendToParent({
-          type: "rekbot-api-response",
-          id: message.id,
-          result: {
-            status: 502,
-            data: { ok: false, error: "bridge_execution_failed" }
-          }
-        });
-      })
-      .proxyRequest(message.action, message.payload || {}, message.token || "");
-  });
-
-  sendToParent({ type: "rekbot-api-ready" });
+  var message = <?!= messageJson ?>;
+  window.top.postMessage(message, "https://c8937030-coder.github.io");
 })();
 </script>
 </body>
