@@ -7,6 +7,17 @@ const ROUTES = {
   select: { method: "post", path: "/api/rekbot/miniapp/select" }
 };
 
+const GITHUB_OWNER = "c8937030-coder";
+const GITHUB_REPO = "Botminiapp";
+const GITHUB_BRANCH = "main";
+const GITHUB_TOKEN_PROPERTY = "GITHUB_TOKEN";
+const BADGE_CODES = [
+  "promoter_junior", "promoter_middle", "promoter_overdrive",
+  "promoter_first_round", "recruit_10", "recruit_25", "recruit_50",
+  "recruit_100", "daily_points_50", "daily_points_100",
+  "daily_invite_5", "daily_invite_10", "hult_crown", "owner", "creator"
+];
+
 function doGet() {
   return HtmlService.createHtmlOutput("RekBot bridge is online.")
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
@@ -25,8 +36,18 @@ function doPost(e) {
     try {
       let payload = params.payload ? JSON.parse(params.payload) : {};
       if (!payload || typeof payload !== "object" || Array.isArray(payload)) payload = {};
-      result = proxyRequest(String(params.action || ""), payload, String(params.token || ""));
+      const action = String(params.action || "");
+      const token = String(params.token || "");
+
+      if (action === "upload_art") {
+        result = uploadBadgeArt(payload, token);
+      } else if (action === "delete_art") {
+        result = deleteBadgeArt(payload, token);
+      } else {
+        result = proxyRequest(action, payload, token);
+      }
     } catch (error) {
+      console.error("Bridge request failed: " + error);
       result = { status: 400, data: { ok: false, error: "invalid_payload" } };
     }
   }
@@ -74,5 +95,138 @@ function proxyRequest(action, payload, token) {
   } catch (error) {
     console.error("RekBot upstream request failed: " + error);
     return { status: 502, data: { ok: false, error: "upstream_unavailable" } };
+  }
+}
+
+// Verify the short-lived owner token through the existing protected data API.
+// The GitHub token stays in Apps Script Properties and is never sent to the page.
+function verifyArtManager(token) {
+  if (!token) return false;
+  const check = proxyRequest("data", {}, token);
+  return check.status === 200 && check.data && check.data.ok === true;
+}
+
+function githubRequest_(method, path, body) {
+  const token = PropertiesService.getScriptProperties().getProperty(GITHUB_TOKEN_PROPERTY);
+  if (!token) throw new Error("github_token_not_configured");
+
+  const options = {
+    method: method,
+    headers: {
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    },
+    muteHttpExceptions: true
+  };
+  if (body) {
+    options.contentType = "application/json";
+    options.payload = JSON.stringify(body);
+  }
+  const response = UrlFetchApp.fetch("https://api.github.com" + path, options);
+  return {
+    status: response.getResponseCode(),
+    text: response.getContentText()
+  };
+}
+
+function getBadgeArtFile_(code) {
+  const path = "assets/badges/uploads/" + code + ".png";
+  const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
+    "/contents/" + path.split("/").map(encodeURIComponent).join("/") +
+    "?ref=" + encodeURIComponent(GITHUB_BRANCH);
+  const response = githubRequest_("get", apiPath);
+  if (response.status === 404) return { path: path, sha: null };
+  if (response.status !== 200) throw new Error("github_lookup_failed_" + response.status);
+  const data = JSON.parse(response.text);
+  return { path: path, sha: data.sha || null };
+}
+
+function uploadBadgeArt(payload, token) {
+  if (!verifyArtManager(token)) {
+    return { status: 403, data: { ok: false, error: "access_denied" } };
+  }
+
+  const code = String(payload.code || "");
+  if (BADGE_CODES.indexOf(code) === -1) {
+    return { status: 400, data: { ok: false, error: "unknown_badge" } };
+  }
+
+  const content = String(payload.contentBase64 || "");
+  // PNG only, maximum 4 MB raw (approximately 5.4 MB after base64 encoding).
+  if (!content || content.length > 5600000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(content) ||
+      !content.startsWith("iVBORw0KGgo")) {
+    return { status: 413, data: { ok: false, error: "invalid_or_too_large_png" } };
+  }
+
+  try {
+    const file = getBadgeArtFile_(code);
+    const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
+      "/contents/" + file.path.split("/").map(encodeURIComponent).join("/");
+    const body = {
+      message: "Upload shared badge art: " + code,
+      content: content,
+      branch: GITHUB_BRANCH
+    };
+    if (file.sha) body.sha = file.sha;
+
+    const response = githubRequest_("put", apiPath, body);
+    if (response.status !== 200 && response.status !== 201) {
+      console.error("GitHub upload failed: " + response.status + " " + response.text.slice(0, 500));
+      return { status: 502, data: { ok: false, error: "github_upload_failed" } };
+    }
+
+    return {
+      status: 200,
+      data: {
+        ok: true,
+        code: code,
+        path: file.path,
+        imageUrl: "./assets/badges/uploads/" + code + ".png"
+      }
+    };
+  } catch (error) {
+    const message = String(error && error.message || error);
+    console.error("Badge art upload failed: " + message);
+    return {
+      status: message === "github_token_not_configured" ? 503 : 502,
+      data: { ok: false, error: message === "github_token_not_configured" ? message : "art_upload_failed" }
+    };
+  }
+}
+
+function deleteBadgeArt(payload, token) {
+  if (!verifyArtManager(token)) {
+    return { status: 403, data: { ok: false, error: "access_denied" } };
+  }
+
+  const code = String(payload.code || "");
+  if (BADGE_CODES.indexOf(code) === -1) {
+    return { status: 400, data: { ok: false, error: "unknown_badge" } };
+  }
+
+  try {
+    const file = getBadgeArtFile_(code);
+    if (!file.sha) return { status: 200, data: { ok: true, removed: false, code: code } };
+
+    const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
+      "/contents/" + file.path.split("/").map(encodeURIComponent).join("/");
+    const response = githubRequest_("delete", apiPath, {
+      message: "Remove shared badge art: " + code,
+      sha: file.sha,
+      branch: GITHUB_BRANCH
+    });
+    if (response.status !== 200) {
+      console.error("GitHub delete failed: " + response.status + " " + response.text.slice(0, 500));
+      return { status: 502, data: { ok: false, error: "github_delete_failed" } };
+    }
+    return { status: 200, data: { ok: true, removed: true, code: code } };
+  } catch (error) {
+    const message = String(error && error.message || error);
+    console.error("Badge art delete failed: " + message);
+    return {
+      status: message === "github_token_not_configured" ? 503 : 502,
+      data: { ok: false, error: message === "github_token_not_configured" ? message : "art_delete_failed" }
+    };
   }
 }
