@@ -49,7 +49,7 @@
     ui.state.textContent = 'Доступ закрыт';
     ui.name.textContent = 'Не удалось открыть достижения';
     ui.objective.textContent = message;
-    ui.lore.textContent = 'Открой Mini App из личного меню Telegram после настройки сервера RekBot.';
+    ui.lore.textContent = 'Открой Mini App из личного меню Telegram после настройки сервера AdminRatingBot.';
     ui.action.hidden = true;
     ui.activeMark.hidden = true;
   }
@@ -178,7 +178,7 @@
       const messages = {
         access_denied: 'Доступ разрешён только владельцу AdminRatingBot.',
         badge_not_owned: 'Этот бейдж ещё не получен.',
-        user_not_found: 'Пользователь не найден в базе RekBot.'
+        user_not_found: 'Пользователь не найден в базе AdminRatingBot.'
       };
       throw new Error(messages[data.error] || ('Ошибка API AdminRatingBot (' + response.status + ').'));
     }
@@ -283,7 +283,7 @@
     selectedCode = code;
 
     ui.art.src = './assets/badges/' + encodeURIComponent(badge.code) + '.svg';
-    ui.art.alt = 'Значок: ' + badge.name;
+    ui.art.alt = 'Бейдж: ' + badge.name;
     ui.group.textContent = badge.group;
     ui.state.textContent = badge.owned ? 'Получено' : 'Не получено';
     ui.name.textContent = badge.name;
@@ -382,7 +382,7 @@
       if (!groupBadges.length) continue;
 
       // Секретная и административная категории скрыты,
-      // пока пользователь не получил хотя бы один значок из группы.
+      // пока пользователь не получил хотя бы один бейдж из группы.
       if ((category.name === 'Секретные' || category.name === 'Админ') &&
           !groupBadges.some(badge => badge.owned)) continue;
 
