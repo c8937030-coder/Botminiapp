@@ -32,13 +32,13 @@
     const encodedCode = encodeURIComponent(code);
     const base = './assets/badges/uploads/' + encodedCode;
     const fallback = './assets/badges/' + encodedCode + '.svg';
-    const stamp = Date.now();
-
+    // Stable URLs let the browser reuse its HTTP cache instead of downloading
+    // the same badge again every time the collection is rendered.
     // Prefer shared JPEG, then PNG, then the original project SVG.
     img.onerror = () => {
       if (img.dataset.artFormat === 'jpg') {
         img.dataset.artFormat = 'png';
-        img.src = base + '.png?v=' + stamp;
+        img.src = base + '.png';
       } else if (img.dataset.artFormat === 'png') {
         img.dataset.artFormat = 'svg';
         img.src = fallback;
@@ -47,7 +47,7 @@
       }
     };
     img.dataset.artFormat = 'jpg';
-    img.src = base + '.jpg?v=' + stamp;
+    img.src = base + '.jpg';
   }
 
   function updateProfile(user) {
@@ -356,7 +356,8 @@
     const art = document.createElement('img');
     setBadgeImage(art, badge.code);
     art.alt = '';
-    art.loading = 'lazy';
+    art.loading = 'eager';
+    art.decoding = 'async';
     frame.appendChild(art);
     tile.appendChild(frame);
 
