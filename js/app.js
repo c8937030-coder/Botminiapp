@@ -228,7 +228,7 @@
     const badges = data.badges.map(item => ({
       code: String(item.code || ''),
       name: String(item.name || item.code || 'Достижение'),
-      emoji: String(item.emoji || item.emoji_original || ''),
+      emoji: '',
       objective: String(item.objective || ''),
       lore: String(item.lore || ''),
       group: String(item.group || 'Основное'),
@@ -465,7 +465,7 @@
       const group = item.group || 'Основное';
       if (!grouped.has(group)) grouped.set(group, []);
       grouped.get(group).push({
-        code: item.code, name: item.name, emoji: item.emoji_original || '', objective: item.objective, lore: item.lore,
+        code: item.code, name: item.name, emoji: '', objective: item.objective, lore: item.lore,
         group, owned: false, active: false, locked: true, is_past: false, secret: false
       });
     }
