@@ -247,6 +247,8 @@
     message('Проверяю права владельца Telegram…');
     try {
       await authenticate();
+      fileInput.disabled = false;
+      list.disabled = false;
       showSharedImage();
       save.disabled = false;
       remove.disabled = false;
