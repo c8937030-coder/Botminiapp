@@ -161,7 +161,7 @@
 
     const fileName = chosenFile.name.toLowerCase();
     const isPng = fileName.endsWith('.png') && (!chosenFile.type || chosenFile.type === 'image/png');
-    const isJpeg = /\\.jpe?g$/.test(fileName) &&
+    const isJpeg = /\.jpe?g$/.test(fileName) &&
       (!chosenFile.type || chosenFile.type === 'image/jpeg' || chosenFile.type === 'image/jpg');
     if (!isPng && !isJpeg) {
       resetChosenFile();
