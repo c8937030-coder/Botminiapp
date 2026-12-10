@@ -1,17 +1,48 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10101a"><title>Загрузка артов — AdminRatingBot</title><link rel="stylesheet" href="./css/style.css"><style>
-.manager{max-width:620px;margin:35px auto;padding:24px;border:1px solid #36324a;border-radius:18px;background:#191827}
-.manager h1{font-size:23px;margin:0 0 8px}.manager p{color:#aaa5be;font-size:13px;line-height:1.55}
-.manager label{display:block;margin:18px 0 7px;color:#d9d5e8;font-size:12px;font-weight:700}
-.manager select,.manager input[type=file]{width:100%;padding:12px;border:1px solid #45405c;border-radius:9px;background:#11111b;color:#eee;font:inherit}
-.preview-wrap{width:190px;height:190px;margin:20px auto;border-radius:50%;overflow:hidden;border:4px solid #a99aef;background:#10101a;display:grid;place-items:center}
-.preview-wrap img{width:100%;height:100%;object-fit:cover}.actions{display:flex;gap:10px;flex-wrap:wrap}
-.actions button{padding:11px 15px;border:1px solid #65578f;border-radius:9px;background:#29253d;color:#eee;font-weight:700;cursor:pointer}.actions button:disabled{opacity:.4;cursor:not-allowed}
-#status{min-height:38px;margin-top:14px;color:#bfb5f5}#status.error{color:#ff9b9b}.warning{padding:12px;border:1px solid #66552f;border-radius:9px;background:#282116;color:#e5d1a5!important}
-.back{display:inline-block;margin-top:18px;color:#bdb0ff}
-@media(max-width:600px){.manager{margin:18px 12px;padding:18px}}
-</style></head><body><main class="manager"><h1>Загрузка артов бейджей</h1><p>Выбери существующий бейдж и загрузи для него собственную картинку. Поддерживаются PNG, WebP и JPG до 8 МБ.</p><p class="warning">Важно: сейчас изображения сохраняются только в хранилище этого браузера и устройства. На другом устройстве они автоматически не появятся. Это безопасный локальный режим — он не требует GitHub-токена и не меняет базу бота.</p>
-<label for="badge-select">Бейдж</label><select id="badge-select"></select><div class="preview-wrap"><img id="preview" alt="Предпросмотр арта"></div>
-<label for="art-file">Файл изображения</label><input id="art-file" type="file" accept="image/png,image/webp,image/jpeg">
-<div class="actions"><button id="save" type="button">Сохранить для этого браузера</button><button id="remove" type="button" disabled>Убрать свою картинку</button></div><div id="status" role="status">Загрузка…</div><a class="back" href="./">← Вернуться в коллекцию</a></main>
-<script src="./data/badges.js"></script><script src="./js/art-store.js"></script><script src="./js/art-manager.js"></script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10101a">
+  <title>Управление артами — AdminRatingBot</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .manager{max-width:620px;margin:35px auto;padding:24px;border:1px solid #36324a;border-radius:18px;background:#191827}
+    .manager h1{font-size:23px;margin:0 0 8px}
+    .manager p{color:#aaa5be;font-size:13px;line-height:1.55}
+    .manager label{display:block;margin:18px 0 7px;color:#d9d5e8;font-size:12px;font-weight:700}
+    .manager select,.manager input[type=file]{width:100%;padding:12px;border:1px solid #45405c;border-radius:9px;background:#11111b;color:#eee;font:inherit}
+    .preview-wrap{width:190px;height:190px;margin:20px auto;border-radius:50%;overflow:hidden;border:4px solid #a99aef;background:#10101a;display:grid;place-items:center}
+    .preview-wrap img{width:100%;height:100%;object-fit:cover}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .actions button{padding:11px 15px;border:1px solid #65578f;border-radius:9px;background:#29253d;color:#eee;font-weight:700;cursor:pointer}
+    .actions button:disabled{opacity:.4;cursor:not-allowed}
+    #status{min-height:38px;margin-top:14px;color:#bfb5f5}
+    #status.error{color:#ff9b9b}
+    .warning{padding:12px;border:1px solid #66552f;border-radius:9px;background:#282116;color:#e5d1a5!important}
+    .back{display:inline-block;margin-top:18px;color:#bdb0ff}
+    @media(max-width:600px){.manager{margin:18px 12px;padding:18px}}
+  </style>
+</head>
+<body>
+  <main class="manager">
+    <h1>Управление артами бейджей</h1>
+    <p>Загрузи PNG для выбранного бейджа. Изображение публикуется в репозитории сайта, поэтому его увидят все пользователи на телефонах и компьютерах.</p>
+    <p class="warning">Доступ только владельцу AdminRatingBot через Telegram. PNG до 4 МБ. Новый арт заменяет старый общий файл; локальная персонализация не используется.</p>
+    <label for="badge-select">Бейдж</label>
+    <select id="badge-select"></select>
+    <div class="preview-wrap"><img id="preview" alt="Предпросмотр общего арта"></div>
+    <label for="art-file">PNG-файл</label>
+    <input id="art-file" type="file" accept="image/png" disabled>
+    <div class="actions">
+      <button id="save" type="button" disabled>Опубликовать для всех</button>
+      <button id="remove" type="button" disabled>Удалить общий арт</button>
+    </div>
+    <div id="status" role="status">Подготовка…</div>
+    <a class="back" href="./">← Вернуться в коллекцию</a>
+  </main>
+  <script src="./js/telegram-web-app.js"></script>
+  <script src="./data/badges.js"></script>
+  <script src="./js/art-manager.js"></script>
+</body>
+</html>
