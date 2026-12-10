@@ -234,9 +234,25 @@
       owned: Boolean(item.owned),
       active: Boolean(item.active),
       locked: Boolean(item.locked),
+      isNew: false,
       is_past: Boolean(item.is_past),
       secret: Boolean(item.secret)
     })).filter(item => item.code);
+
+    const ownedNow = badges.filter(item => item.owned).map(item => item.code);
+    const snapshotKey = 'adminratingbot_owned_' + currentUserKey;
+    let previousOwned = null;
+    try {
+      const saved = localStorage.getItem(snapshotKey);
+      if (saved !== null) previousOwned = JSON.parse(saved);
+    } catch (_) {}
+    const seenKey = 'adminratingbot_seen_' + currentUserKey;
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]'); } catch (_) {}
+    if (Array.isArray(previousOwned)) {
+      for (const badge of badges) badge.isNew = badge.owned && !previousOwned.includes(badge.code) && !seen.includes(badge.code);
+    }
+    try { localStorage.setItem(snapshotKey, JSON.stringify(ownedNow)); } catch (_) {}
 
     let categories = Array.isArray(data.categories) ? data.categories : null;
     if (!categories) {
@@ -324,7 +340,7 @@
     const seenKey = 'adminratingbot_seen_' + currentUserKey;
     let seen = [];
     try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]'); } catch (_) {}
-    if (badge.owned && !seen.includes(badge.code)) {
+    if (badge.owned && badge.isNew && !seen.includes(badge.code)) {
       const dot = document.createElement('span');
       dot.className = 'earned-dot';
       dot.setAttribute('aria-hidden', 'true');
@@ -362,7 +378,7 @@
     ui.count.textContent = earnedCount + ' / ' + countable.length + ' получено';
 
     for (const category of currentData.categories) {
-      const groupBadges = category.badges.filter(badge => !badge.is_past || badge.owned);
+      const groupBadges = category.badges.filter(badge => (!badge.is_past || badge.owned) && (!badge.secret || badge.owned));
       if (!groupBadges.length) continue;
 
       // Секретная и административная категории скрыты,
