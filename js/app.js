@@ -28,6 +28,22 @@
   let telegramUser = null;
   let currentUserKey = 'guest';
 
+  function setBadgeImage(img, code) {
+    const fallback = './assets/badges/' + encodeURIComponent(code) + '.svg';
+    img.src = fallback;
+    if (window.BadgeArtStore && typeof window.BadgeArtStore.get === 'function') {
+      window.BadgeArtStore.get(code).then(blob => {
+        if (blob && img.isConnected) {
+          const oldUrl = img.dataset.objectUrl;
+          if (oldUrl) URL.revokeObjectURL(oldUrl);
+          const url = URL.createObjectURL(blob);
+          img.dataset.objectUrl = url;
+          img.src = url;
+        }
+      }).catch(() => {});
+    }
+  }
+
   function updateProfile(user) {
     telegramUser = user || null;
     const name = [user && user.first_name, user && user.last_name].filter(Boolean).join(' ') ||
@@ -283,7 +299,7 @@
     if (!badge) return;
     selectedCode = code;
 
-    ui.art.src = './assets/badges/' + encodeURIComponent(badge.code) + '.svg';
+    setBadgeImage(ui.art, badge.code);
     ui.art.alt = 'Бейдж: ' + badge.name;
     ui.group.textContent = badge.group;
     ui.state.textContent = badge.owned ? 'Получено' : 'Не получено';
@@ -301,7 +317,7 @@
     const emptyPin = document.getElementById('profile-pin-empty');
     const activeBadge = currentData.badges.find(item => item.code === currentData.active_badge);
     if (pinned && activeBadge) {
-      pinned.src = './assets/badges/' + encodeURIComponent(activeBadge.code) + '.svg';
+      setBadgeImage(pinned, activeBadge.code);
       pinned.alt = activeBadge.name;
       pinned.hidden = false;
       if (emptyPin) emptyPin.hidden = true;
@@ -332,7 +348,7 @@
     const frame = document.createElement('span');
     frame.className = 'badge-art-frame';
     const art = document.createElement('img');
-    art.src = './assets/badges/' + encodeURIComponent(badge.code) + '.svg';
+    setBadgeImage(art, badge.code);
     art.alt = '';
     art.loading = 'lazy';
     frame.appendChild(art);
