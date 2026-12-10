@@ -120,18 +120,23 @@
     sessionToken = response.data.token;
   }
 
-  function sharedImageUrl(code) {
-    return './assets/badges/uploads/' + encodeURIComponent(code) + '.png?v=' + Date.now();
-  }
-
   function showSharedImage() {
-    const code = list.value;
-    const fallback = './assets/badges/' + encodeURIComponent(code) + '.svg';
+    const code = encodeURIComponent(list.value);
+    const stamp = Date.now();
+    const base = './assets/badges/uploads/' + code;
     preview.onerror = () => {
-      preview.onerror = null;
-      preview.src = fallback;
+      if (preview.dataset.format === 'jpg') {
+        preview.dataset.format = 'png';
+        preview.src = base + '.png?v=' + stamp;
+      } else if (preview.dataset.format === 'png') {
+        preview.dataset.format = 'svg';
+        preview.src = './assets/badges/' + code + '.svg';
+      } else {
+        preview.onerror = null;
+      }
     };
-    preview.src = sharedImageUrl(code);
+    preview.dataset.format = 'jpg';
+    preview.src = base + '.jpg?v=' + stamp;
   }
 
   function resetChosenFile() {
@@ -146,7 +151,7 @@
   list.addEventListener('change', () => {
     resetChosenFile();
     showSharedImage();
-    message('Загружен текущий общий арт. Можно заменить его новым PNG.');
+    message('Загружен текущий общий арт. Можно заменить его новым PNG или JPG.');
   });
 
   fileInput.addEventListener('change', () => {
@@ -154,9 +159,13 @@
     chosenFile = file || null;
     if (!chosenFile) return;
 
-    if (chosenFile.type !== 'image/png' || !chosenFile.name.toLowerCase().endsWith('.png')) {
+    const fileName = chosenFile.name.toLowerCase();
+    const isPng = fileName.endsWith('.png') && (!chosenFile.type || chosenFile.type === 'image/png');
+    const isJpeg = /\\.jpe?g$/.test(fileName) &&
+      (!chosenFile.type || chosenFile.type === 'image/jpeg' || chosenFile.type === 'image/jpg');
+    if (!isPng && !isJpeg) {
       resetChosenFile();
-      message('Нужен файл PNG.', true);
+      message('Поддерживаются только PNG и JPG/JPEG.', true);
       return;
     }
     if (chosenFile.size > MAX_FILE_SIZE) {
@@ -188,13 +197,13 @@
 
   save.addEventListener('click', async () => {
     if (!chosenFile) {
-      message('Сначала выбери PNG-файл.', true);
+      message('Сначала выбери PNG- или JPG-файл.', true);
       return;
     }
     save.disabled = true;
     remove.disabled = true;
     try {
-      message('Отправляю PNG в GitHub…');
+      message('Отправляю изображение в GitHub…');
       const contentBase64 = await readFileAsBase64(chosenFile);
       const response = await callBridge('upload_art', {
         code: list.value,
@@ -207,7 +216,8 @@
         const messages = {
           github_token_not_configured: 'Нужно один раз добавить GITHUB_TOKEN в настройки Apps Script.',
           access_denied: 'Доступ владельца истёк. Закрой страницу и открой её снова из Telegram.',
-          invalid_or_too_large_png: 'PNG не прошёл проверку или превышает 4 МБ.',
+          invalid_or_too_large_image: 'Изображение не прошло проверку или превышает 4 МБ.',
+          unsupported_image_format: 'Файл не распознан как PNG или JPEG.',
           github_upload_failed: 'GitHub не принял файл. Проверь права токена и повтори попытку.'
         };
         throw new Error(messages[error] || 'Не удалось опубликовать изображение.');
@@ -266,7 +276,7 @@
       showSharedImage();
       save.disabled = false;
       remove.disabled = false;
-      message('Доступ подтверждён. Загружай PNG — он будет общим для сайта.');
+      message('Доступ подтверждён. Загружай PNG или JPG — арт будет общим для сайта.');
     } catch (error) {
       message(error.message || 'Не удалось проверить доступ.', true);
       fileInput.disabled = true;
