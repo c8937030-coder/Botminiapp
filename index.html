@@ -4,17 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
-  <title>Достижения — RekBot</title>
+  <title>Достижения — AdminRatingBot</title>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <div class="brand-mark" aria-hidden="true"><span>R</span></div>
-      <div class="topbar-copy"><div class="eyebrow">REKBOT · КОЛЛЕКЦИЯ</div><h1>Достижения</h1></div>
+      <div class="brand-mark" aria-hidden="true"><span>A</span></div>
+      <div class="topbar-copy"><div class="eyebrow">ADMINRATINGBOT</div><h1>Достижения</h1></div>
       <div class="demo-label"><span class="demo-dot"></span> Закрытый просмотр</div>
     </header>
 
+    <section class="profile-strip" aria-label="Профиль Telegram">
+      <img id="profile-avatar" class="profile-avatar" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23252339'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='27' fill='%23c9bfff'%3E?%3C/text%3E%3C/svg%3E">
+      <div class="profile-copy"><span class="profile-caption">ПРОФИЛЬ</span><strong id="profile-name">Загрузка профиля…</strong></div>
+      <div class="profile-pin" id="profile-pin" aria-label="Активный бейдж" title="Активный бейдж"><img id="profile-active-badge" alt="" hidden><span id="profile-pin-empty" class="profile-pin-empty"></span></div>
+    </section>
     <section class="selected-card" aria-live="polite">
       <div class="selected-art-wrap"><img id="selected-art" class="selected-art" src="./assets/badges/promoter_junior.svg" alt="Значок выбранного достижения"></div>
       <div class="selected-content">
@@ -27,9 +32,9 @@
       <div class="active-mark" id="active-mark" hidden>АКТИВНО</div>
     </section>
 
-    <div class="collection-heading"><div><div class="eyebrow">ТВОЙ ПУТЬ</div><h2>Коллекция</h2></div><div class="collection-count" id="collection-count">0 / 15 получено</div></div>
+    <div class="collection-heading"><div><h2>Коллекция</h2></div><div class="collection-count" id="collection-count">0 / 15 получено</div></div>
     <div id="categories" class="categories"></div>
-    <footer class="page-footer">Mini App RekBot · Достижения загружаются из базы бота</footer>
+    <footer class="page-footer">Достижения загружаются из базы бота</footer>
   </main>
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js"></script>
