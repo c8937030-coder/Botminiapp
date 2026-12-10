@@ -287,7 +287,7 @@
     ui.art.alt = 'Бейдж: ' + badge.name;
     ui.group.textContent = badge.group;
     ui.state.textContent = badge.owned ? 'Получено' : 'Не получено';
-    ui.name.textContent = (badge.emoji ? badge.emoji + ' ' : '') + badge.name;
+    ui.name.textContent = badge.name;
     ui.objective.textContent = badge.objective;
     ui.lore.textContent = badge.lore;
     ui.activeMark.hidden = currentData.active_badge !== badge.code;
