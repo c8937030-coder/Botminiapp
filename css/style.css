@@ -42,3 +42,10 @@
 .objective-block p{font-weight:700;color:#f0eef9}
 .selected-content h2{font-weight:850}
 @media(max-width:430px){.profile-strip{padding:10px 12px;margin-bottom:14px}.profile-avatar{width:42px;height:42px}.profile-pin{width:43px;height:43px;flex-basis:43px}.profile-pin img{width:38px;height:38px}.badge-art-frame{max-width:58px;max-height:58px}.badge-tile{padding:3px}}
+
+/* Detailed badge artwork sizing */
+.badge-art-frame{max-width:84px;max-height:84px;padding:3px}
+.badge-art-frame img{padding:0;object-fit:cover}
+.selected-art{padding:0;object-fit:cover}
+@media(max-width:760px){.badge-art-frame{max-width:68px;max-height:68px}}
+@media(max-width:430px){.badge-art-frame{max-width:62px;max-height:62px}}
