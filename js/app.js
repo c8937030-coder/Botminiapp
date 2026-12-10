@@ -52,7 +52,7 @@
   const bridgePending = new Map();
   let bridgeRequestNumber = 0;
 
-  if (BRIDGE_URL !== 'https://script.google.com/macros/s/AKfycbzB49gjuDxYRxAEWN5XQNxSI-4abCMOjBoLkbSxuFtDz0UZxDh0VNeBCeQj95xU5FWp/exec') {
+  if (BRIDGE_URL) {
     bridgeFrame.src = BRIDGE_URL;
     document.body.appendChild(bridgeFrame);
   }
@@ -77,7 +77,7 @@
 
   async function callBridge(action, payload) {
     // Keep the original Render route working until the Apps Script bridge is deployed.
-    if (BRIDGE_URL === 'https://script.google.com/macros/s/AKfycbzB49gjuDxYRxAEWN5XQNxSI-4abCMOjBoLkbSxuFtDz0UZxDh0VNeBCeQj95xU5FWp/exec') {
+    if (!BRIDGE_URL) {
       const headers = {'Content-Type': 'application/json'};
       if (sessionToken) headers.Authorization = 'Bearer ' + sessionToken;
       const directResponse = await fetch(API_BASE + ({
