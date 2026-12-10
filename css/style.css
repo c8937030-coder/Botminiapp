@@ -13,3 +13,32 @@
 .badge-action:disabled{opacity:.55;cursor:wait}
 .badge-action[hidden]{display:none!important}
 .access-notice{margin:18px 0;padding:16px 18px;border:1px solid #4a405f;border-radius:12px;background:#1a1827;color:#c9c3dc;font-size:13px;line-height:1.55}
+
+/* AdminRatingBot collection refresh */
+.profile-strip{display:flex;align-items:center;gap:13px;margin:0 0 18px;padding:12px 15px;border:1px solid #343047;border-radius:16px;background:linear-gradient(110deg,#1d1b2b,#14141f)}
+.profile-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#242236;border:1px solid #51496b}
+.profile-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.profile-caption{font-size:9px;letter-spacing:.16em;font-weight:800;color:#8f89a9}
+.profile-copy strong{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-pin{margin-left:auto;width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border-radius:50%;background:#10101a;border:1px solid #4b4561;box-shadow:0 0 0 3px #ffffff08}
+.profile-pin img{width:42px;height:42px;object-fit:contain;border-radius:50%}
+.profile-pin-empty{width:28px;height:28px;border:1px dashed #514b65;border-radius:50%;opacity:.65}
+.selected-art-wrap{border-radius:50%;overflow:hidden;border:2px solid #f1f0fa;background:#0b0b13}
+.selected-art{width:100%;height:100%;padding:5px;object-fit:contain;border-radius:50%}
+.badge-tile{border:0;background:transparent;padding:5px;overflow:visible}
+.badge-art-frame{position:relative;display:grid;place-items:center;width:100%;height:100%;max-width:68px;max-height:68px;aspect-ratio:1;border-radius:50%;padding:3px;background:#f4f3fa;box-shadow:0 3px 12px #0007}
+.badge-art-frame img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#0b0b13;padding:2px;max-width:none;max-height:none}
+.badge-tile.rarity-rainbow .badge-art-frame{background:conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65);padding:3px}
+.badge-tile.rarity-gold .badge-art-frame{background:linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511);padding:3px}
+.badge-tile.rarity-silver .badge-art-frame{background:linear-gradient(135deg,#e8e8f0,#555568,#c9c9d4,#171722);padding:3px}
+.badge-tile.locked .badge-art-frame{filter:saturate(.45) brightness(.65)}
+.badge-tile.selected{background:transparent;box-shadow:none}
+.badge-tile.selected .badge-art-frame{box-shadow:0 0 0 2px #a897f3,0 0 18px #9989e866}
+.badge-tile .earned-dot{right:7px;top:7px;z-index:2;border:1px solid #10101a}
+.categories.is-loading{opacity:.82}
+.categories.is-loading:after{content:"Обновляем данные из базы бота…";display:block;text-align:center;color:#8f89a9;font-size:11px;padding:8px 0 0;letter-spacing:.03em}
+.collection-heading{margin-top:27px}
+.lore-block p{font-style:italic;color:#a8a4b9}
+.objective-block p{font-weight:700;color:#f0eef9}
+.selected-content h2{font-weight:850}
+@media(max-width:430px){.profile-strip{padding:10px 12px;margin-bottom:14px}.profile-avatar{width:42px;height:42px}.profile-pin{width:43px;height:43px;flex-basis:43px}.profile-pin img{width:38px;height:38px}.badge-art-frame{max-width:58px;max-height:58px}.badge-tile{padding:3px}}
