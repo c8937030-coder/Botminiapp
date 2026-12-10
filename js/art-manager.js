@@ -5,6 +5,7 @@
   const MAX_FILE_SIZE = 4 * 1024 * 1024;
   const list = document.getElementById('badge-select');
   const fileInput = document.getElementById('art-file');
+  const pickFile = document.getElementById('pick-file');
   const preview = document.getElementById('preview');
   const status = document.getElementById('status');
   const save = document.getElementById('save');
@@ -27,6 +28,16 @@
     status.textContent = text;
     status.classList.toggle('error', Boolean(isError));
   }
+
+  // Keep the native file input, but open it from a clear, large button.
+  // click() runs synchronously inside the user's tap for Android WebView compatibility.
+  pickFile.addEventListener('click', () => {
+    if (fileInput.disabled) {
+      message('Сначала дождись проверки доступа владельца.', true);
+      return;
+    }
+    fileInput.click();
+  });
 
   const bridgeFrame = document.createElement('iframe');
   bridgeFrame.name = 'badge_art_upload_bridge';
@@ -244,10 +255,13 @@
   (async () => {
     save.disabled = true;
     remove.disabled = true;
+    pickFile.disabled = false;
+    fileInput.disabled = false;
     message('Проверяю права владельца Telegram…');
     try {
       await authenticate();
       fileInput.disabled = false;
+      pickFile.disabled = false;
       list.disabled = false;
       showSharedImage();
       save.disabled = false;
@@ -256,6 +270,7 @@
     } catch (error) {
       message(error.message || 'Не удалось проверить доступ.', true);
       fileInput.disabled = true;
+      pickFile.disabled = true;
       list.disabled = true;
     }
   })();
