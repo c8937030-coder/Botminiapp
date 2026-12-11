@@ -23,6 +23,89 @@
 
   if (!ui.categories || !ui.count || !ui.art || !ui.action) return;
 
+  const navButtons = Array.from(document.querySelectorAll('[data-view-target]'));
+  const collectionView = document.getElementById('collection-view');
+  const statsView = document.getElementById('stats-view');
+  const statsList = document.getElementById('stats-list');
+  const statsSummary = document.getElementById('stats-summary');
+  let statsLoaded = false;
+
+  function switchView(view) {
+    const showStats = view === 'stats';
+    if (collectionView) collectionView.hidden = showStats;
+    if (statsView) statsView.hidden = !showStats;
+    navButtons.forEach(button => {
+      const active = button.dataset.viewTarget === view;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (showStats && !statsLoaded) loadStats();
+  }
+
+  function renderStats(participants) {
+    if (!statsList) return;
+    statsList.replaceChildren();
+    if (!participants.length) {
+      statsSummary.textContent = 'Пока нет участников рейтинга';
+      return;
+    }
+    statsSummary.textContent = participants.length + ' участников';
+    participants.forEach(person => {
+      const row = document.createElement('article');
+      row.className = 'stats-row';
+
+      const rank = document.createElement('span');
+      rank.className = 'stats-rank';
+      rank.textContent = String(person.rank);
+
+      const badge = document.createElement('span');
+      badge.className = 'stats-badge';
+      if (person.active_badge) {
+        const image = document.createElement('img');
+        image.alt = person.badge_name || 'Активный бейдж';
+        image.loading = 'lazy';
+        setBadgeImage(image, person.active_badge);
+        badge.appendChild(image);
+      } else {
+        badge.classList.add('stats-no-badge');
+        badge.textContent = '—';
+      }
+
+      const name = document.createElement('span');
+      name.className = 'stats-name';
+      name.textContent = person.name || 'Участник';
+
+      const points = document.createElement('strong');
+      points.className = 'stats-points';
+      points.textContent = Number(person.points || 0).toLocaleString('ru-RU');
+
+      row.append(rank, badge, name, points);
+      statsList.appendChild(row);
+    });
+  }
+
+  async function loadStats() {
+    if (!statsList) return;
+    statsList.replaceChildren();
+    const loading = document.createElement('p');
+    loading.className = 'stats-message';
+    loading.textContent = 'Загружаем рейтинг…';
+    statsList.appendChild(loading);
+    try {
+      const result = await apiRequest('/api/rekbot/miniapp/stats');
+      renderStats(Array.isArray(result.participants) ? result.participants : []);
+      statsLoaded = true;
+    } catch (error) {
+      statsList.replaceChildren();
+      const notice = document.createElement('p');
+      notice.className = 'stats-message';
+      notice.textContent = error.message || 'Не удалось загрузить статистику.';
+      statsList.appendChild(notice);
+    }
+  }
+
+  navButtons.forEach(button => button.addEventListener('click', () => switchView(button.dataset.viewTarget)));
+
   let currentData = null;
   let selectedCode = null;
   let saving = false;
@@ -74,11 +157,19 @@
         avatar.onerror = null;
         avatar.src = fallback;
       };
-      if (user && typeof user.photo_url === 'string' && /^https:\/\//i.test(user.photo_url)) {
-        avatar.src = user.photo_url;
-      } else {
-        avatar.src = fallback;
-      }
+      avatar.dataset.fallback = fallback;
+      avatar.dataset.serverTried = '0';
+      avatar.src = user && typeof user.photo_url === 'string' && /^https:\/\//i.test(user.photo_url)
+        ? user.photo_url : fallback;
+      avatar.onerror = () => {
+        if (avatar.dataset.serverTried !== '1' && sessionToken) {
+          avatar.dataset.serverTried = '1';
+          loadServerAvatar().catch(() => { avatar.src = fallback; });
+        } else {
+          avatar.onerror = null;
+          avatar.src = fallback;
+        }
+      };
     }
     currentUserKey = user && user.id ? String(user.id) : 'guest';
   }
@@ -134,7 +225,9 @@
       const directResponse = await fetch(API_BASE + ({
         auth: '/api/rekbot/miniapp/auth',
         data: '/api/rekbot/miniapp/data',
-        select: '/api/rekbot/miniapp/select'
+        select: '/api/rekbot/miniapp/select',
+        stats: '/api/rekbot/miniapp/stats',
+        avatar: '/api/rekbot/miniapp/avatar'
       })[action], {
         method: action === 'data' ? 'GET' : 'POST',
         headers,
@@ -203,6 +296,8 @@
     const action = path.endsWith('/auth') ? 'auth'
       : path.endsWith('/data') ? 'data'
       : path.endsWith('/select') ? 'select'
+      : path.endsWith('/stats') ? 'stats'
+      : path.endsWith('/avatar') ? 'avatar'
       : null;
     if (!action) throw new Error('Неизвестный запрос Mini App.');
 
@@ -263,6 +358,23 @@
     sessionToken = result.token;
     if (tg.ready) tg.ready();
     if (tg.expand) tg.expand();
+    if (!userPhotoAvailable(tg.initDataUnsafe && tg.initDataUnsafe.user)) {
+      loadServerAvatar().catch(() => {});
+    }
+  }
+
+  function userPhotoAvailable(user) {
+    return Boolean(user && typeof user.photo_url === 'string' && /^https:\/\//i.test(user.photo_url));
+  }
+
+  async function loadServerAvatar() {
+    const avatar = document.getElementById('profile-avatar');
+    if (!avatar || !sessionToken) return;
+    const result = await apiRequest('/api/rekbot/miniapp/avatar');
+    if (result.data_uri) {
+      avatar.onerror = () => { avatar.onerror = null; avatar.src = avatar.dataset.fallback || avatar.src; };
+      avatar.src = result.data_uri;
+    }
   }
 
   function normalizeData(data) {
