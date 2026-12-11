@@ -231,7 +231,7 @@
       })[action], {
         method: ['data', 'stats', 'avatar'].includes(action) ? 'GET' : 'POST',
         headers,
-        body: action === 'data' ? undefined : JSON.stringify(payload || {}),
+        body: ['data', 'stats', 'avatar'].includes(action) ? undefined : JSON.stringify(payload || {}),
         cache: 'no-store',
         credentials: 'omit'
       });
