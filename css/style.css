@@ -918,3 +918,14 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
   padding: 1px !important;
   background: linear-gradient(135deg,#e8e8f0,#777789,#d8d8e2,#777789) !important;
 }
+
+
+/* Standard active badges in the statistics list/profile also need a visible white rim.
+   In particular this covers the ordinary "Люди!" badge (promoter_middle). */
+.stats-avatar-badge:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver),
+.stats-profile-badge:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) {
+  box-sizing: border-box !important;
+  padding: 1.5px !important;
+  border: 0 !important;
+  background: #f4f3fa !important;
+}
