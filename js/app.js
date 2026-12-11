@@ -52,23 +52,36 @@
     statsSummary.textContent = participants.length + ' участников';
     participants.forEach(person => {
       const row = document.createElement('article');
-      row.className = 'stats-row';
+      row.className = 'stats-row' + (Number(person.rank) === 1 ? ' stats-first-place' : '');
 
       const rank = document.createElement('span');
       rank.className = 'stats-rank';
       rank.textContent = String(person.rank);
 
-      const badge = document.createElement('span');
-      badge.className = 'stats-badge';
+      const avatarWrap = document.createElement('span');
+      avatarWrap.className = 'stats-avatar-wrap';
+      const avatar = document.createElement('img');
+      avatar.className = 'stats-avatar';
+      avatar.alt = 'Аватар ' + (person.name || 'участника');
+      avatar.loading = 'lazy';
+      avatar.decoding = 'async';
+      const initial = Array.from(String(person.name || 'У')).find(char => /[\p{L}\p{N}]/u.test(char)) || 'У';
+      const fallbackSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#29263d"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" fill="#eee9ff">' + initial.replace(/[&<>"]/g, '') + '</text></svg>';
+      avatar.src = person.avatar_data_uri || ('data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(fallbackSvg));
+      avatar.onerror = () => {
+        avatar.onerror = null;
+        avatar.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(fallbackSvg);
+      };
+      avatarWrap.appendChild(avatar);
+
       if (person.active_badge) {
-        const image = document.createElement('img');
-        image.alt = person.badge_name || 'Активный бейдж';
-        image.loading = 'lazy';
-        setBadgeImage(image, person.active_badge);
-        badge.appendChild(image);
-      } else {
-        badge.classList.add('stats-no-badge');
-        badge.textContent = '—';
+        const badge = document.createElement('img');
+        badge.className = 'stats-avatar-badge';
+        badge.alt = person.badge_name || 'Активный бейдж';
+        badge.title = person.badge_name || 'Активный бейдж';
+        badge.loading = 'lazy';
+        setBadgeImage(badge, person.active_badge);
+        avatarWrap.appendChild(badge);
       }
 
       const name = document.createElement('span');
@@ -79,7 +92,7 @@
       points.className = 'stats-points';
       points.textContent = Number(person.points || 0).toLocaleString('ru-RU');
 
-      row.append(rank, badge, name, points);
+      row.append(rank, avatarWrap, name, points);
       statsList.appendChild(row);
     });
   }
