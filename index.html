@@ -78,6 +78,11 @@
           <p id="stats-profile-rank"></p>
           <p id="stats-profile-badge-name" class="profile-active-badge-name" hidden></p>
         </div>
+        <div id="bot-management" class="bot-management" hidden>
+          <label for="bot-name-input">Отображаемое имя бота</label>
+          <input id="bot-name-input" type="text" maxlength="32" autocomplete="off" placeholder="Имя бота">
+          <button id="bot-name-save" class="badge-action" type="button" hidden>Сохранить имя</button>
+        </div>
         <div id="profile-details" class="profile-details">
           <div class="profile-stat-grid">
             <div class="profile-stat"><span>Пригласил</span><strong id="profile-invited">—</strong></div>
@@ -99,6 +104,6 @@
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js"></script>
   <input id="bot-avatar-file" type="file" accept="image/png,image/jpeg" hidden>
-  <script src="./js/app.js?v=20261211-profile-error-debug-2"></script>
+  <script src="./js/app.js?v=20261212-bot-admin-controls-1"></script>
 </body>
 </html>
