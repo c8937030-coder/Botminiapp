@@ -822,3 +822,36 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
     box-sizing: border-box !important;
   }
 }
+
+
+/* Mobile: give the active badge beside the nickname a visible outline. */
+@media (max-width: 760px) {
+  #profile-pin {
+    box-sizing: border-box !important;
+    padding: 2px !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #f4f3fa !important;
+    box-shadow: none !important;
+  }
+  #profile-pin img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    background: #0b0b13 !important;
+  }
+  #profile-pin.rarity-rainbow {
+    padding: 1px !important;
+    background: conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65) !important;
+  }
+  #profile-pin.rarity-gold {
+    padding: 1px !important;
+    background: linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511) !important;
+  }
+  #profile-pin.rarity-silver {
+    padding: 1px !important;
+    background: linear-gradient(135deg,#e8e8f0,#777789,#d8d8e2,#777789) !important;
+  }
+}
