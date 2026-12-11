@@ -855,3 +855,66 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
     background: linear-gradient(135deg,#e8e8f0,#777789,#d8d8e2,#777789) !important;
   }
 }
+
+
+/* Final badge outline fix: ordinary badges (including "Люди!") keep a white rim
+   in the collection and beside the nickname on both desktop and mobile. */
+.badge-art-frame:not(.badge-art-fallback) {
+  box-sizing: border-box !important;
+  background: #f4f3fa !important;
+  padding: 3px !important;
+  box-shadow: 0 3px 12px #0007 !important;
+}
+.badge-art-frame:not(.badge-art-fallback) img {
+  display: block;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  background: #0b0b13 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+/* Preserve the special colored rims for rare badges in the collection. */
+.badge-tile.rarity-rainbow .badge-art-frame {
+  background: conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65) !important;
+}
+.badge-tile.rarity-gold .badge-art-frame {
+  background: linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511) !important;
+}
+.badge-tile.rarity-silver .badge-art-frame {
+  background: linear-gradient(135deg,#e8e8f0,#777789,#d8d8e2,#777789) !important;
+}
+
+/* Active badge next to the nickname: leave visible room for the white outline. */
+#profile-pin {
+  box-sizing: border-box !important;
+  padding: 2px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #f4f3fa !important;
+  box-shadow: none !important;
+}
+#profile-pin img {
+  display: block;
+  box-sizing: border-box !important;
+  width: calc(100% - 4px) !important;
+  height: calc(100% - 4px) !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #0b0b13 !important;
+  object-fit: cover !important;
+}
+/* Keep colored rims for rare active badges, still with a narrow border. */
+#profile-pin.rarity-rainbow {
+  padding: 1px !important;
+  background: conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65) !important;
+}
+#profile-pin.rarity-gold {
+  padding: 1px !important;
+  background: linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511) !important;
+}
+#profile-pin.rarity-silver {
+  padding: 1px !important;
+  background: linear-gradient(135deg,#e8e8f0,#777789,#d8d8e2,#777789) !important;
+}
