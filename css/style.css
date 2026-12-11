@@ -710,3 +710,7 @@ html[data-theme="light"] .profile-stat span,html[data-theme="light"] .profile-re
 html[data-theme="light"] .profile-stat strong,html[data-theme="light"] .profile-records strong,html[data-theme="light"] .profile-records h3{color:#302943}
 html[data-theme="light"] .profile-records{background:#faf9fd;border-color:#ded8eb}
 html[data-theme="light"] .participant-role{color:#65558e}
+
+.profile-active-badge-name{margin:7px 0 0!important;color:#c9bfff!important;font-size:12px!important;font-weight:750}
+.profile-active-badge-name[hidden]{display:none!important}
+html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
