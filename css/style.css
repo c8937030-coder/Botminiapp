@@ -611,3 +611,13 @@ html[data-theme="light"] .settings-gear{background:#fff!important;color:#5d527b!
 /* Restore a more readable active-badge icon size in the leaderboard. */
 .stats-avatar-badge{width:20px!important;height:20px!important;right:-2px!important;bottom:-2px!important}
 @media(max-width:430px){.stats-avatar-badge{width:18px!important;height:18px!important;right:-2px!important;bottom:-2px!important}}
+
+
+/* Increase badge artwork in the collection list by 4px. */
+.badge-art-frame{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important;flex-basis:52px!important}
+@media(max-width:760px){.badge-art-frame{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important;flex-basis:52px!important}}
+@media(max-width:430px){.badge-art-frame{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important;flex-basis:46px!important}}
+
+/* Make active badge marks in leaderboard clearly visible. */
+.stats-avatar-badge{width:26px!important;height:26px!important;right:-3px!important;bottom:-3px!important}
+@media(max-width:430px){.stats-avatar-badge{width:24px!important;height:24px!important;right:-3px!important;bottom:-3px!important}}
