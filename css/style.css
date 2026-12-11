@@ -463,6 +463,34 @@
 }
 
 
+/* Compact preview opened from participant avatars: avatar, badge and nickname only. */
+.stats-profile-modal.participant-preview .stats-profile-panel{
+  width:min(360px,100%);min-height:0;max-height:none;
+  grid-template-columns:104px minmax(0,1fr);
+  gap:15px 20px;padding:30px 24px;
+}
+.stats-profile-modal.participant-preview .stats-profile-art{
+  width:104px;height:104px;flex-basis:104px;
+}
+.stats-profile-modal.participant-preview .stats-profile-avatar{width:104px;height:104px}
+.stats-profile-modal.participant-preview .stats-profile-badge{
+  width:42px;height:42px;right:-7px;bottom:-5px;
+}
+.stats-profile-modal.participant-preview .stats-profile-copy p{display:none}
+@media(max-width:430px){
+  .stats-profile-modal.participant-preview .stats-profile-panel{
+    width:min(330px,100%);grid-template-columns:82px minmax(0,1fr);
+    gap:12px 15px;padding:28px 18px 20px;
+  }
+  .stats-profile-modal.participant-preview .stats-profile-art{
+    width:82px;height:82px;flex-basis:82px;
+  }
+  .stats-profile-modal.participant-preview .stats-profile-avatar{width:82px;height:82px}
+  .stats-profile-modal.participant-preview .stats-profile-badge{
+    width:36px;height:36px;right:-6px;bottom:-4px;
+  }
+}
+
 /* Circular rarity frames for active badges in the leaderboard and preview. */
 .stats-avatar-badge,
 .stats-profile-badge{
