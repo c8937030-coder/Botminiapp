@@ -521,3 +521,26 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
 .profile-strip{width:auto;max-width:calc(100% - 48px);flex:0 1 auto}
 .settings-gear{align-self:flex-end;margin-bottom:4px}
 @media(max-width:760px){.topbar{flex-wrap:nowrap;row-gap:0}.profile-strip{width:auto;max-width:calc(100% - 44px)}}
+
+
+/* Refined, unmistakable settings cog. */
+.topbar{flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}
+.profile-strip{width:auto!important;max-width:calc(100% - 48px)!important;flex:0 1 auto!important;min-width:0!important}
+.settings-gear{
+  appearance:none;-webkit-appearance:none;
+  width:40px;height:40px;min-width:40px;flex:0 0 40px;
+  display:grid;place-items:center;
+  margin:0 0 0 auto;padding:0;
+  border:1px solid #49435f;border-radius:12px;
+  background:linear-gradient(145deg,#242137,#191725);
+  color:#d5caff;cursor:pointer;
+  box-shadow:0 3px 10px #0003;
+  transition:background .16s,border-color .16s,color .16s;
+}
+.settings-gear svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.settings-gear:hover,.settings-gear:focus-visible{background:#302a49;border-color:#9b8add;color:#fff;outline:none}
+.settings-gear:focus-visible{box-shadow:0 0 0 3px #9989e855}
+html[data-theme="light"] .settings-gear{background:#fff;border-color:#d6d0e4;color:#5d527b;box-shadow:0 3px 10px #25203b12}
+html[data-theme="light"] .settings-gear:hover{background:#eee9f8;border-color:#9989c8;color:#40345f}
+@media(max-width:430px){.settings-gear{width:36px;height:36px;min-width:36px;flex-basis:36px}.settings-gear svg{width:23px;height:23px}}
+html[data-theme="light"]{color-scheme:light}
