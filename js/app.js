@@ -8,6 +8,7 @@
 
   const ui = {
     categories: document.getElementById('categories'),
+    selectedCard: document.querySelector('.selected-card'),
     count: document.getElementById('collection-count'),
     art: document.getElementById('selected-art'),
     group: document.getElementById('selected-group'),
