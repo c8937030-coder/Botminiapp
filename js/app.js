@@ -266,7 +266,14 @@
     if (!data || data.ok !== true || !Array.isArray(data.badges)) {
       throw new Error('Сервер вернул некорректный список достижений.');
     }
-    const badges = data.badges.map(item => ({
+    const sourceBadges = data.badges.slice();
+    // Keep the built-in "Владелец" badge visible even if the API omits its
+    // secret entry for a user who has not unlocked it yet.
+    if (!sourceBadges.some(item => item.code === 'owner')) {
+      const ownerMeta = (window.BADGES_DATA || []).find(item => item.code === 'owner');
+      if (ownerMeta) sourceBadges.push({...ownerMeta, owned: false, active: false, locked: true});
+    }
+    const badges = sourceBadges.map(item => ({
       code: String(item.code || ''),
       name: String(item.name || item.code || 'Достижение'),
       emoji: '',
@@ -305,6 +312,15 @@
       }
       categories = Array.from(grouped, ([name, items]) => ({name, badges: items}));
     }
+    const ownerBadge = badges.find(item => item.code === 'owner');
+    if (ownerBadge && !categories.some(category => category.badges.some(item => item.code === 'owner'))) {
+      let adminCategory = categories.find(category => category.name === 'Админ');
+      if (!adminCategory) {
+        adminCategory = {name: 'Админ', badges: []};
+        categories.push(adminCategory);
+      }
+      adminCategory.badges.push(ownerBadge);
+    }
 
     return {
       user_id: data.user_id,
@@ -325,7 +341,11 @@
     const activeBadge = currentData && currentData.badges.find(item => item.code === currentData.active_badge);
     if (!pinned || !pin) return;
     if (activeBadge) {
-      setBadgeImage(pinned, activeBadge.code);
+      // Do not reset the pinned image when the user merely opens another badge.
+      if (pinned.dataset.badgeCode !== activeBadge.code) {
+        setBadgeImage(pinned, activeBadge.code);
+        pinned.dataset.badgeCode = activeBadge.code;
+      }
       pinned.alt = activeBadge.name;
       pinned.hidden = false;
       pin.hidden = false;
@@ -427,13 +447,15 @@
     ui.count.textContent = earnedCount + ' / ' + countable.length + ' получено';
 
     for (const category of currentData.categories) {
-      const groupBadges = category.badges.filter(badge => (!badge.is_past || badge.owned) && (!badge.secret || badge.owned));
+      const groupBadges = category.badges.filter(badge =>
+        (!badge.is_past || badge.owned) && (!badge.secret || badge.owned || badge.code === 'owner')
+      );
       if (!groupBadges.length) continue;
 
       // Секретная и административная категории скрыты,
       // пока пользователь не получил хотя бы один бейдж из группы.
       if ((category.name === 'Секретные' || category.name === 'Админ') &&
-          !groupBadges.some(badge => badge.owned)) continue;
+          !groupBadges.some(badge => badge.owned || badge.code === 'owner')) continue;
 
       const section = document.createElement('section');
       section.className = 'category';
@@ -509,7 +531,7 @@
 
   function renderLoadingList() {
     const source = Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : [];
-    const available = source.filter(item => !item.is_past && !item.secret);
+    const available = source.filter(item => !item.is_past && (!item.secret || item.code === 'owner'));
     const grouped = new Map();
     for (const item of available) {
       const group = item.group || 'Основное';
