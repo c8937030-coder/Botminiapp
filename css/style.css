@@ -461,3 +461,35 @@
   .stats-profile-copy h2{font-size:18px}
   .stats-profile-copy p{font-size:12px}
 }
+
+
+/* Circular rarity frames for active badges in the leaderboard and preview. */
+.stats-avatar-badge,
+.stats-profile-badge{
+  display:block;
+  border-radius:50%!important;
+  object-fit:cover;
+  box-sizing:border-box;
+  padding:2px;
+  background:#171521;
+  border:0!important;
+}
+.stats-avatar-badge.rarity-rainbow,
+.stats-profile-badge.rarity-rainbow{
+  padding:3px;
+  background:conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65);
+}
+.stats-avatar-badge.rarity-gold,
+.stats-profile-badge.rarity-gold{
+  padding:3px;
+  background:linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511);
+}
+.stats-avatar-badge.rarity-silver,
+.stats-profile-badge.rarity-silver{
+  padding:3px;
+  background:linear-gradient(135deg,#e8e8f0,#555568,#c9c9d4,#171722);
+}
+.stats-profile-badge{width:96px;height:96px;right:-20px;bottom:-12px}
+.stats-avatar-trigger{
+  appearance:none;-webkit-appearance:none;outline-offset:3px;
+}
