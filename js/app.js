@@ -11,6 +11,7 @@
     selectedCard: document.querySelector('.selected-card'),
     count: document.getElementById('collection-count'),
     art: document.getElementById('selected-art'),
+    artWrap: document.querySelector('.selected-art-wrap'),
     group: document.getElementById('selected-group'),
     state: document.getElementById('selected-state'),
     name: document.getElementById('selected-name'),
@@ -383,6 +384,16 @@
 
     setBadgeImage(ui.art, badge.code);
     ui.art.alt = 'Бейдж: ' + badge.name;
+    if (ui.artWrap) {
+      ui.artWrap.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+      if (['promoter_first_round','recruit_100','daily_invite_10','daily_points_100'].includes(badge.code)) {
+        ui.artWrap.classList.add('rarity-rainbow');
+      } else if (badge.code === 'hult_crown') {
+        ui.artWrap.classList.add('rarity-gold');
+      } else if (['owner','creator'].includes(badge.code)) {
+        ui.artWrap.classList.add('rarity-silver');
+      }
+    }
     ui.group.textContent = badge.group;
     ui.state.textContent = badge.owned ? 'Получено' : 'Не получено';
     ui.name.textContent = badge.name;
