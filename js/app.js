@@ -29,6 +29,46 @@
   const statsList = document.getElementById('stats-list');
   const statsSummary = document.getElementById('stats-summary');
   let statsLoaded = false;
+  const statsProfileModal = document.getElementById('stats-profile-modal');
+  const statsProfileAvatar = document.getElementById('stats-profile-avatar');
+  const statsProfileBadge = document.getElementById('stats-profile-badge');
+  const statsProfileName = document.getElementById('stats-profile-name');
+  const statsProfileRank = document.getElementById('stats-profile-rank');
+  let lastStatsAvatarTrigger = null;
+
+  function closeStatsProfile() {
+    if (!statsProfileModal) return;
+    statsProfileModal.hidden = true;
+    if (lastStatsAvatarTrigger) lastStatsAvatarTrigger.focus();
+  }
+
+  function openStatsProfile(person, avatarSrc, trigger) {
+    if (!statsProfileModal || !statsProfileAvatar) return;
+    lastStatsAvatarTrigger = trigger;
+    statsProfileAvatar.src = avatarSrc;
+    statsProfileAvatar.alt = 'Аватар ' + (person.name || 'участника');
+    statsProfileName.textContent = person.name || 'Участник';
+    statsProfileRank.textContent = 'Место в рейтинге: ' + (person.rank || '—');
+    statsProfileBadge.hidden = !person.active_badge;
+    if (person.active_badge) {
+      statsProfileBadge.alt = person.badge_name || 'Активный бейдж';
+      setBadgeImage(statsProfileBadge, person.active_badge);
+    } else {
+      statsProfileBadge.removeAttribute('src');
+    }
+    statsProfileModal.hidden = false;
+    const closeButton = statsProfileModal.querySelector('[data-stats-profile-close]');
+    if (closeButton) closeButton.focus();
+  }
+
+  if (statsProfileModal) {
+    statsProfileModal.addEventListener('click', event => {
+      if (event.target === statsProfileModal || event.target.closest('[data-stats-profile-close]')) closeStatsProfile();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !statsProfileModal.hidden) closeStatsProfile();
+    });
+  }
 
   function switchView(view) {
     const showStats = view === 'stats';
@@ -59,7 +99,10 @@
       rank.textContent = String(person.rank);
 
       const avatarWrap = document.createElement('span');
-      avatarWrap.className = 'stats-avatar-wrap';
+      avatarWrap.className = 'stats-avatar-trigger';
+      avatarWrap.type = 'button';
+      avatarWrap.setAttribute('aria-label', 'Открыть аватар и активный бейдж участника ' + (person.name || ''));
+      avatarWrap.addEventListener('click', () => openStatsProfile(person, avatar.src, avatarWrap));
       const avatar = document.createElement('img');
       avatar.className = 'stats-avatar';
       avatar.alt = 'Аватар ' + (person.name || 'участника');
