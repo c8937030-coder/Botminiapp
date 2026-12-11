@@ -5,8 +5,10 @@ const ROUTES = {
   auth:   { method: "post", path: "/api/rekbot/miniapp/auth" },
   data:   { method: "get",  path: "/api/rekbot/miniapp/data" },
   select: { method: "post", path: "/api/rekbot/miniapp/select" },
-  stats:  { method: "get",  path: "/api/rekbot/miniapp/stats" },
-  avatar: { method: "get",  path: "/api/rekbot/miniapp/avatar" }
+  stats:        { method: "get",  path: "/api/rekbot/miniapp/stats" },
+  participants: { method: "get",  path: "/api/rekbot/miniapp/participants" },
+  profile:      { method: "post", path: "/api/rekbot/miniapp/profile" },
+  avatar:       { method: "get",  path: "/api/rekbot/miniapp/avatar" }
 };
 
 const GITHUB_OWNER = "c8937030-coder";
@@ -45,6 +47,8 @@ function doPost(e) {
         result = uploadBadgeArt(payload, token);
       } else if (action === "delete_art") {
         result = deleteBadgeArt(payload, token);
+      } else if (action === "upload_bot_avatar") {
+        result = uploadBotAvatar(payload, token);
       } else {
         result = proxyRequest(action, payload, token);
       }
@@ -247,6 +251,76 @@ function deleteBadgeArt(payload, token) {
     return {
       status: message === "github_token_not_configured" ? 503 : 502,
       data: { ok: false, error: message === "github_token_not_configured" ? message : "art_delete_failed" }
+    };
+  }
+}
+
+
+function getBotAvatarFile_(extension) {
+  const path = "assets/profile/bot-avatar." + extension;
+  const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
+    "/contents/" + path.split("/").map(encodeURIComponent).join("/") +
+    "?ref=" + encodeURIComponent(GITHUB_BRANCH);
+  const response = githubRequest_("get", apiPath);
+  if (response.status === 404) return { path: path, sha: null };
+  if (response.status !== 200) throw new Error("github_lookup_failed_" + response.status);
+  const data = JSON.parse(response.text);
+  return { path: path, sha: data.sha || null };
+}
+
+function deleteBotAvatarFile_(file) {
+  if (!file || !file.sha) return false;
+  const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
+    "/contents/" + file.path.split("/").map(encodeURIComponent).join("/");
+  const response = githubRequest_("delete", apiPath, {
+    message: "Remove replaced AdminRatingBot profile artwork",
+    sha: file.sha,
+    branch: GITHUB_BRANCH
+  });
+  if (response.status !== 200) throw new Error("github_delete_failed_" + response.status);
+  return true;
+}
+
+function uploadBotAvatar(payload, token) {
+  if (!verifyArtManager(token)) {
+    return { status: 403, data: { ok: false, error: "access_denied" } };
+  }
+  const content = String(payload.contentBase64 || "");
+  if (!content || content.length > 5600000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(content)) {
+    return { status: 413, data: { ok: false, error: "invalid_or_too_large_image" } };
+  }
+  const extension = content.startsWith("iVBORw0KGgo") ? "png"
+    : content.startsWith("/9j/") ? "jpg" : "";
+  if (!extension) {
+    return { status: 400, data: { ok: false, error: "unsupported_image_format" } };
+  }
+  try {
+    const file = getBotAvatarFile_(extension);
+    const other = getBotAvatarFile_(extension === "png" ? "jpg" : "png");
+    const apiPath = "/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO +
+      "/contents/" + file.path.split("/").map(encodeURIComponent).join("/");
+    const body = {
+      message: "Update shared AdminRatingBot profile artwork",
+      content: content,
+      branch: GITHUB_BRANCH
+    };
+    if (file.sha) body.sha = file.sha;
+    const response = githubRequest_("put", apiPath, body);
+    if (response.status !== 200 && response.status !== 201) {
+      console.error("Bot avatar upload failed: " + response.status + " " + response.text.slice(0, 500));
+      return { status: 502, data: { ok: false, error: "github_upload_failed_" + response.status } };
+    }
+    if (other.sha) deleteBotAvatarFile_(other);
+    return {
+      status: 200,
+      data: { ok: true, path: file.path, format: extension, imageUrl: "./" + file.path }
+    };
+  } catch (error) {
+    const message = String(error && error.message || error);
+    console.error("Bot avatar upload failed: " + message);
+    return {
+      status: message === "github_token_not_configured" ? 503 : 502,
+      data: { ok: false, error: /^[a-z0-9_]+$/.test(message) ? message : "bot_avatar_upload_failed" }
     };
   }
 }
