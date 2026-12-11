@@ -288,6 +288,14 @@
       is_past: Boolean(item.is_past),
       secret: Boolean(item.secret)
     })).filter(item => item.code);
+    if (isBotOwner) {
+      const ownerBadge = badges.find(item => item.code === 'owner');
+      if (ownerBadge) {
+        ownerBadge.owned = true;
+        ownerBadge.locked = false;
+        ownerBadge.secret = false;
+      }
+    }
 
     const ownedNow = badges.filter(item => item.owned).map(item => item.code);
     const snapshotKey = 'adminratingbot_owned_' + currentUserKey;
