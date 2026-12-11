@@ -250,3 +250,46 @@
  .profile-copy{max-width:calc(100% - 84px)}
  .profile-pin{flex-basis:36px;width:36px;height:36px}
 }
+
+
+/* Final consistency: earned and locked badges share identical tile geometry. */
+.categories.is-loading:after{content:none!important;display:none!important}
+.badge-grid{grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;justify-items:stretch;column-gap:12px;row-gap:12px}
+.badge-tile,.badge-tile.earned,.badge-tile.locked{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:76px!important;
+  min-width:0!important;
+  min-height:76px!important;
+  max-height:76px!important;
+  aspect-ratio:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.badge-art-frame{
+  box-sizing:border-box!important;
+  width:64px!important;height:64px!important;
+  min-width:64px!important;min-height:64px!important;
+  max-width:64px!important;max-height:64px!important;
+  flex:0 0 64px!important;
+}
+.badge-tile .earned-dot{right:calc(50% - 34px)!important;top:calc(50% - 34px)!important}
+@media(max-width:760px){
+  .badge-grid{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:8px;row-gap:10px}
+  .badge-tile,.badge-tile.earned,.badge-tile.locked{height:58px!important;min-height:58px!important;max-height:58px!important}
+  .badge-art-frame{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;max-width:48px!important;max-height:48px!important;flex-basis:48px!important}
+  .badge-tile .earned-dot{right:calc(50% - 26px)!important;top:calc(50% - 26px)!important}
+}
+@media(max-width:430px){
+  .badge-grid{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:6px;row-gap:9px}
+  .badge-tile,.badge-tile.earned,.badge-tile.locked{height:52px!important;min-height:52px!important;max-height:52px!important}
+  .badge-art-frame{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;flex-basis:42px!important}
+  .badge-tile .earned-dot{right:calc(50% - 23px)!important;top:calc(50% - 23px)!important}
+}
+.page-footer{margin-top:24px}
+#art-manager-link[hidden]{display:none!important}
