@@ -91,8 +91,9 @@
   .profile-pin img{width:32px;height:32px}
 }
 
-/* Match profile name height more closely to the avatar. */
-.profile-copy strong{font-size:29px;line-height:1;font-weight:850}
+/* Make the Telegram username a prominent part of the profile header. */
+.profile-copy{flex:0 1 auto;min-width:0}
+.profile-copy strong{font-size:36px;line-height:1;font-weight:900;max-width:min(42vw,520px)}
 @media(max-width:430px){
-  .profile-copy strong{font-size:23px;line-height:1;max-width:34vw}
+  .profile-copy strong{font-size:29px;line-height:1;max-width:42vw}
 }
