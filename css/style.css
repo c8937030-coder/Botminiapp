@@ -929,3 +929,38 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
   border: 0 !important;
   background: #f4f3fa !important;
 }
+
+
+/* Final consistent badge treatment:
+   - every badge rim is 2px thick;
+   - unearned artwork is only darkened, with no rarity-colored tint/effect. */
+.badge-art-frame:not(.badge-art-fallback),
+.badge-tile.rarity-rainbow .badge-art-frame,
+.badge-tile.rarity-gold .badge-art-frame,
+.badge-tile.rarity-silver .badge-art-frame {
+  box-sizing: border-box !important;
+  padding: 2px !important;
+}
+.badge-tile.locked img,
+.badge-tile.locked:hover img {
+  filter: brightness(.42) !important;
+  opacity: 1 !important;
+}
+.stats-avatar-badge,
+.stats-profile-badge {
+  box-sizing: border-box !important;
+  padding: 2px !important;
+}
+#profile-pin {
+  box-sizing: border-box !important;
+  padding: 2px !important;
+}
+#profile-pin img {
+  width: calc(100% - 4px) !important;
+  height: calc(100% - 4px) !important;
+}
+#profile-pin.rarity-rainbow,
+#profile-pin.rarity-gold,
+#profile-pin.rarity-silver {
+  padding: 2px !important;
+}
