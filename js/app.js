@@ -356,8 +356,17 @@
         pinned.dataset.badgeCode = activeBadge.code;
       }
       pinned.alt = activeBadge.name;
-      pinned.hidden = false;
-      pin.hidden = false;
+      // Reveal the badge only after its artwork has actually loaded.
+      pin.hidden = true;
+      const revealBadge = () => {
+        if (currentData && currentData.active_badge === activeBadge.code &&
+            pinned.dataset.badgeCode === activeBadge.code && pinned.naturalWidth > 0) {
+          pinned.hidden = false;
+          pin.hidden = false;
+        }
+      };
+      pinned.onload = revealBadge;
+      if (pinned.complete && pinned.naturalWidth > 0) revealBadge();
     } else {
       pinned.hidden = true;
       pin.hidden = true;
