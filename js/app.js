@@ -301,9 +301,12 @@
       avatar.loading = 'lazy';
       avatar.decoding = 'async';
       const fallback = fallbackAvatar(person.name);
-      if (person.is_bot) setBotAvatarImage(avatar, person.avatar_data_uri || fallback);
-      else avatar.src = person.avatar_data_uri || fallback;
-      avatar.onerror = () => { avatar.onerror = null; avatar.src = fallback; };
+      if (person.is_bot) {
+        setBotAvatarImage(avatar, person.avatar_data_uri || fallback);
+      } else {
+        avatar.src = person.avatar_data_uri || fallback;
+        avatar.onerror = () => { avatar.onerror = null; avatar.src = fallback; };
+      }
       avatarWrap.appendChild(avatar);
       avatarWrap.addEventListener('click', () => openProfile(person.user_id, avatarWrap, person));
       if (person.active_badge) {
