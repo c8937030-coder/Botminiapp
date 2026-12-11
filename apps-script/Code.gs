@@ -4,7 +4,9 @@ const PARENT_ORIGIN = "https://c8937030-coder.github.io";
 const ROUTES = {
   auth:   { method: "post", path: "/api/rekbot/miniapp/auth" },
   data:   { method: "get",  path: "/api/rekbot/miniapp/data" },
-  select: { method: "post", path: "/api/rekbot/miniapp/select" }
+  select: { method: "post", path: "/api/rekbot/miniapp/select" },
+  stats:  { method: "get",  path: "/api/rekbot/miniapp/stats" },
+  avatar: { method: "get",  path: "/api/rekbot/miniapp/avatar" }
 };
 
 const GITHUB_OWNER = "c8937030-coder";
