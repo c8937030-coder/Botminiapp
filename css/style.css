@@ -385,3 +385,32 @@
   .stats-name{font-size:13px}
   .stats-points{font-size:14px}
 }
+
+
+/* Leaderboard: avatar is primary; active badge is a small overlay. */
+.stats-table-head{display:none!important}
+.stats-row{
+  grid-template-columns:38px 46px minmax(0,1fr) 76px;
+  column-gap:12px;
+}
+.stats-rank{color:#fff}
+.stats-row:nth-child(2) .stats-rank,
+.stats-row:nth-child(3) .stats-rank{color:#fff}
+.stats-first-place{border-color:#8e7137;background:linear-gradient(110deg,#211d19,#17151b)}
+.stats-first-place .stats-rank{color:#f0ca70}
+.stats-name{color:#fff}
+.stats-points{color:#fff}
+.stats-avatar-wrap{position:relative;width:44px;height:44px;display:block;flex:0 0 44px}
+.stats-avatar{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#29263d}
+.stats-avatar-badge{
+  position:absolute;right:-4px;bottom:-3px;
+  width:19px;height:19px;border-radius:50%;
+  object-fit:cover;background:#171521;
+  border:2px solid #171521;
+  box-sizing:border-box;
+}
+@media(max-width:430px){
+  .stats-row{grid-template-columns:30px 38px minmax(0,1fr) 54px;column-gap:8px}
+  .stats-avatar-wrap,.stats-avatar{width:36px;height:36px;flex-basis:36px}
+  .stats-avatar-badge{width:16px;height:16px;right:-3px;bottom:-2px;border-width:1.5px}
+}
