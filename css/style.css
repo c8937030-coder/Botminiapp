@@ -761,3 +761,29 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
 .stats-profile-badge.rarity-rainbow,
 .stats-profile-badge.rarity-gold,
 .stats-profile-badge.rarity-silver{padding:1px!important}
+
+
+/* Enforce a 1px rarity outline everywhere badges are rendered. */
+.badge-art-frame,
+.badge-tile.rarity-rainbow .badge-art-frame,
+.badge-tile.rarity-gold .badge-art-frame,
+.badge-tile.rarity-silver .badge-art-frame,
+.profile-pin.rarity-rainbow,
+.profile-pin.rarity-gold,
+.profile-pin.rarity-silver,
+.stats-avatar-badge.rarity-rainbow,
+.stats-avatar-badge.rarity-gold,
+.stats-avatar-badge.rarity-silver,
+.stats-profile-badge.rarity-rainbow,
+.stats-profile-badge.rarity-gold,
+.stats-profile-badge.rarity-silver {
+  padding: 1px !important;
+  box-sizing: border-box !important;
+}
+.stats-profile-badge.badge-art-fallback,
+.stats-avatar-badge.badge-art-fallback,
+.profile-pin img.badge-art-fallback {
+  border-width: 1px !important;
+  padding: 1px !important;
+  box-sizing: border-box !important;
+}
