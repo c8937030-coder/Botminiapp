@@ -15,6 +15,7 @@
         <div class="profile-copy"><strong id="profile-name">Загрузка профиля…</strong></div>
         <div class="profile-pin" id="profile-pin" aria-label="Активный бейдж" title="Активный бейдж"><img id="profile-active-badge" alt="" hidden></div>
       </section>
+      <button id="settings-gear" class="settings-gear" type="button" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-3.2l-.2-1.5a7.9 7.9 0 0 1-1.5-.9l-1.4.5-1.6-2.8 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.6-2.8 1.4.5a7.9 7.9 0 0 1 1.5-.9l.2-1.5h3.2l.2 1.5a7.9 7.9 0 0 1 1.5.9l1.4-.5 1.6 2.8-1.1.9a7.2 7.2 0 0 1 0 1.8Z"/></svg></button>
     </header>
     <nav class="view-switch" aria-label="Разделы Mini App">
       <button type="button" class="view-switch-button active" data-view-target="collection" aria-pressed="true">Достижения</button>
@@ -36,6 +37,19 @@
     <div class="collection-heading"><div><h2>Достижения</h2></div><div class="collection-count" id="collection-count">0 / 15 получено</div></div>
     <div id="categories" class="categories"></div>
     <footer class="page-footer"><a id="art-manager-link" href="./art-manager.html" hidden style="color:#bdb0ff">Управление артами</a></footer>
+    </section>
+    <section id="settings-view" class="settings-view" hidden>
+      <div class="stats-heading"><div><h2 data-i18n="settingsTitle">Настройки</h2><p data-i18n="settingsSubtitle">Настрой интерфейс под себя</p></div></div>
+      <div class="settings-group"><h3 data-i18n="appearance">Внешний вид</h3>
+        <label class="settings-label" for="theme-select" data-i18n="theme">Тема оформления</label>
+        <select id="theme-select" class="settings-select"><option value="dark" data-i18n="darkTheme">Тёмная</option><option value="light" data-i18n="lightTheme">Светлая</option><option value="system" data-i18n="systemTheme">Как в системе</option></select>
+        <label class="settings-label" for="language-select" data-i18n="language">Язык</label>
+        <select id="language-select" class="settings-select"><option value="ru">Русский</option><option value="en">English</option></select>
+      </div>
+      <div class="settings-group"><h3 data-i18n="effects">Эффекты</h3>
+        <label class="settings-toggle"><span data-i18n="animations">Анимации интерфейса</span><input id="animations-toggle" type="checkbox" checked><span class="settings-check"></span></label>
+      </div>
+      <button id="settings-reset" class="settings-reset" type="button" data-i18n="resetSettings">Сбросить настройки</button>
     </section>
     <section id="stats-view" class="stats-view" hidden>
       <div class="stats-heading">
