@@ -414,3 +414,50 @@
   .stats-avatar-wrap,.stats-avatar{width:36px;height:36px;flex-basis:36px}
   .stats-avatar-badge{width:20px;height:20px;right:-3px;bottom:-2px;border-width:1.5px}
 }
+
+
+/* Profile preview opened by tapping only the leaderboard avatar. */
+.stats-avatar-trigger{
+  position:relative;display:block;width:46px;height:46px;flex:0 0 46px;
+  padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.stats-avatar-trigger .stats-avatar{width:100%;height:100%}
+.stats-avatar-trigger:focus-visible{outline:2px solid #b9a7ff;outline-offset:3px}
+.stats-profile-modal{
+  position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+  padding:20px;background:rgba(5,5,12,.78);backdrop-filter:blur(8px);
+}
+.stats-profile-modal[hidden]{display:none!important}
+.stats-profile-panel{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:26px;
+  width:min(440px,100%);min-height:220px;padding:34px 28px;
+  border:1px solid #39334e;border-radius:22px;
+  background:linear-gradient(145deg,#211e30,#14131e);
+  box-shadow:0 24px 80px rgba(0,0,0,.5);
+}
+.stats-profile-close{
+  position:absolute;top:10px;right:13px;width:34px;height:34px;
+  border:0;border-radius:50%;background:#302b40;color:#eee9ff;
+  font-size:25px;line-height:1;cursor:pointer;
+}
+.stats-profile-art{position:relative;flex:0 0 164px;width:164px;height:164px}
+.stats-profile-avatar{
+  display:block;width:164px;height:164px;border-radius:50%;
+  object-fit:cover;background:#29263d;border:3px solid #51466d;
+}
+.stats-profile-badge{
+  position:absolute;right:-20px;bottom:-12px;width:92px;height:92px;
+  object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.55));
+}
+.stats-profile-copy{min-width:0}
+.stats-profile-copy h2{margin:0;color:#fff;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.stats-profile-copy p{margin:9px 0 0;color:#aaa2bd;font-size:14px}
+@media(max-width:430px){
+  .stats-profile-panel{gap:20px;min-height:170px;padding:34px 20px 26px}
+  .stats-profile-art{flex-basis:124px;width:124px;height:124px}
+  .stats-profile-avatar{width:124px;height:124px}
+  .stats-profile-badge{width:72px;height:72px;right:-15px;bottom:-9px}
+  .stats-profile-copy h2{font-size:18px}
+  .stats-profile-copy p{font-size:12px}
+}
