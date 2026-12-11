@@ -80,10 +80,49 @@
     img.src = sources[index];
   }
 
+  function openParticipantCard(person, trigger) {
+    if (!statsProfileModal || !statsProfileAvatar || !person) return;
+    lastStatsAvatarTrigger = trigger || null;
+    statsProfileModal.classList.add('participant-preview');
+    statsProfileModal.hidden = false;
+    statsProfileName.textContent = person.name || 'Участник';
+    statsProfileRank.hidden = true;
+    statsProfileRank.textContent = '';
+    const details = document.getElementById('profile-details');
+    if (details) details.hidden = true;
+    if (profileUploadMessage) profileUploadMessage.hidden = true;
+    if (botAvatarEdit) botAvatarEdit.hidden = true;
+    statsProfileAvatar.alt = 'Аватар ' + (person.name || 'участника');
+    statsProfileAvatar.onerror = () => {
+      statsProfileAvatar.onerror = null;
+      statsProfileAvatar.src = fallbackAvatar(person.name);
+    };
+    statsProfileAvatar.src = person.avatar_data_uri || fallbackAvatar(person.name);
+    const badgeName = document.getElementById('stats-profile-badge-name');
+    if (badgeName) { badgeName.textContent = ''; badgeName.hidden = true; }
+    statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+    statsProfileBadge.hidden = !person.active_badge;
+    if (person.active_badge) {
+      statsProfileBadge.alt = person.badge_name || 'Активный бейдж';
+      const rarity = getBadgeRarityClass(person.active_badge);
+      if (rarity) statsProfileBadge.classList.add(rarity);
+      setBadgeImage(statsProfileBadge, person.active_badge);
+    } else {
+      statsProfileBadge.removeAttribute('src');
+    }
+    const closeButton = statsProfileModal.querySelector('[data-stats-profile-close]');
+    if (closeButton) closeButton.focus();
+  }
+
   async function openProfile(targetId, trigger, fallbackPerson) {
     if (!statsProfileModal || !statsProfileAvatar || !sessionToken) return;
     lastStatsAvatarTrigger = trigger || null;
+    statsProfileModal.classList.remove('participant-preview');
     statsProfileModal.hidden = false;
+    statsProfileRank.hidden = false;
+    const details = document.getElementById('profile-details');
+    if (details) details.hidden = false;
+    if (profileUploadMessage) profileUploadMessage.hidden = false;
     statsProfileName.textContent = fallbackPerson && fallbackPerson.name || 'Загрузка профиля…';
     statsProfileRank.textContent = 'Загружаем статистику…';
     if (profileUploadMessage) profileUploadMessage.textContent = '';
@@ -232,7 +271,7 @@
       avatarWrap.type = 'button';
       avatarWrap.className = 'stats-avatar-trigger';
       avatarWrap.setAttribute('aria-label', 'Открыть аватар и активный бейдж участника ' + (person.name || ''));
-      avatarWrap.addEventListener('click', () => openProfile(person.user_id, avatarWrap, person));
+      avatarWrap.addEventListener('click', () => openParticipantCard(person, avatarWrap));
       const avatar = document.createElement('img');
       avatar.className = 'stats-avatar';
       avatar.alt = 'Аватар ' + (person.name || 'участника');
@@ -319,7 +358,7 @@
         avatar.onerror = () => { avatar.onerror = null; avatar.src = fallback; };
       }
       avatarWrap.appendChild(avatar);
-      avatarWrap.addEventListener('click', () => openProfile(person.user_id, avatarWrap, person));
+      avatarWrap.addEventListener('click', () => openParticipantCard(person, avatarWrap));
       if (person.active_badge) {
         const badge = document.createElement('img');
         badge.className = 'stats-avatar-badge ' + getBadgeRarityClass(person.active_badge);
