@@ -629,3 +629,9 @@ html[data-theme="light"] .settings-gear{background:#fff!important;color:#5d527b!
 .badge-tile.rarity-gold .badge-art-frame,
 .badge-tile.rarity-silver .badge-art-frame{padding:2px!important}
 @media(max-width:430px){.badge-art-frame{padding:2px!important}}
+
+
+/* Thin rarity outline on the small badge overlay in leaderboard rows. */
+.stats-avatar-badge.rarity-rainbow,
+.stats-avatar-badge.rarity-gold,
+.stats-avatar-badge.rarity-silver{padding:1px!important}
