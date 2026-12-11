@@ -985,3 +985,33 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
 .stats-profile-badge[hidden] {
   display: none !important;
 }
+
+
+/* Owner-only controls shown inside the bot's participant card. */
+.bot-management{
+  grid-column:1 / -1;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  min-width:0;
+  width:100%;
+}
+.bot-management[hidden]{display:none!important}
+.bot-management label{
+  color:#aaa2bd;
+  font-size:12px;
+  font-weight:600;
+}
+.bot-management input{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  border:1px solid #51466d;
+  border-radius:12px;
+  padding:11px 12px;
+  background:#171521;
+  color:#fff;
+  font:inherit;
+  outline:none;
+}
+.bot-management input:focus{border-color:#a88bff}
