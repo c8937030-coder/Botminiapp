@@ -404,7 +404,7 @@
 .stats-avatar{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#29263d}
 .stats-avatar-badge{
   position:absolute;right:-4px;bottom:-3px;
-  width:19px;height:19px;border-radius:50%;
+  width:24px;height:24px;border-radius:50%;
   object-fit:cover;background:#171521;
   border:2px solid #171521;
   box-sizing:border-box;
@@ -412,5 +412,5 @@
 @media(max-width:430px){
   .stats-row{grid-template-columns:30px 38px minmax(0,1fr) 54px;column-gap:8px}
   .stats-avatar-wrap,.stats-avatar{width:36px;height:36px;flex-basis:36px}
-  .stats-avatar-badge{width:16px;height:16px;right:-3px;bottom:-2px;border-width:1.5px}
+  .stats-avatar-badge{width:20px;height:20px;right:-3px;bottom:-2px;border-width:1.5px}
 }
