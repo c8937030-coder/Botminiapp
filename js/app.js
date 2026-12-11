@@ -148,7 +148,7 @@
       });
       if (botAvatarEdit) botAvatarEdit.hidden = !(profile.is_bot && currentUserKey === '8318167529');
     } catch (error) {
-      statsProfileRank.textContent = error.message || 'Не удалось загрузить профиль.';
+      statsProfileRank.textContent = CONNECTION_ERROR_TEXT;
     }
   }
 
@@ -285,7 +285,7 @@
       statsList.replaceChildren();
       const notice = document.createElement('p');
       notice.className = 'stats-message';
-      notice.textContent = error.message || 'Не удалось загрузить статистику.';
+      notice.textContent = CONNECTION_ERROR_TEXT;
       statsList.appendChild(notice);
     }
   }
@@ -354,7 +354,7 @@
       participantsList.replaceChildren();
       const notice = document.createElement('p');
       notice.className = 'stats-message';
-      notice.textContent = error.message || 'Не удалось загрузить участников.';
+      notice.textContent = CONNECTION_ERROR_TEXT;
       participantsList.appendChild(notice);
     }
   }
@@ -379,8 +379,11 @@
     const encodedCode = encodeURIComponent(code);
     const base = './assets/badges/uploads/' + encodedCode;
     const fallback = './assets/badges/' + encodedCode + '.svg';
-    // Stable URLs let the browser reuse its HTTP cache instead of downloading
-    // the same badge again every time the collection is rendered.
+    const frame = img.closest('.badge-art-frame');
+    img.classList.remove('badge-art-fallback');
+    img.style.display = '';
+    if (frame) frame.classList.remove('badge-art-fallback');
+    img.alt = img.dataset.originalAlt || img.alt;
     // Prefer shared JPEG, then PNG, then the original project SVG.
     img.onerror = () => {
       if (img.dataset.artFormat === 'jpg') {
@@ -391,6 +394,15 @@
         img.src = fallback;
       } else {
         img.onerror = null;
+        img.removeAttribute('src');
+        img.dataset.artFailed = '1';
+        img.alt = '';
+        if (frame) {
+          frame.classList.add('badge-art-fallback');
+          img.style.display = 'none';
+        } else {
+          img.classList.add('badge-art-fallback');
+        }
       }
     };
     img.dataset.artFormat = 'jpg';
@@ -492,17 +504,19 @@
     currentUserKey = user && user.id ? String(user.id) : 'guest';
   }
 
-  function showError(message) {
+  const CONNECTION_ERROR_TEXT = 'Не удалось подключиться. Включите или отключите VPN.';
+
+  function showError() {
     ui.categories.replaceChildren();
     const notice = document.createElement('div');
     notice.className = 'access-notice';
-    notice.textContent = message;
+    notice.textContent = CONNECTION_ERROR_TEXT;
     ui.categories.appendChild(notice);
     ui.count.textContent = 'Нет подключения';
-    ui.state.textContent = 'Доступ закрыт';
-    ui.name.textContent = 'Не удалось открыть достижения';
-    ui.objective.textContent = message;
-    ui.lore.textContent = 'Открой Mini App из личного меню Telegram после настройки сервера AdminRatingBot.';
+    ui.state.textContent = 'Нет подключения';
+    ui.name.textContent = 'Не удалось загрузить достижения';
+    ui.objective.textContent = CONNECTION_ERROR_TEXT;
+    ui.lore.textContent = '';
     ui.action.hidden = true;
     ui.activeMark.hidden = true;
   }
@@ -788,7 +802,10 @@
     const activeBadge = currentData && currentData.badges.find(item => item.code === currentData.active_badge);
     if (!pinned || !pin) return;
     if (activeBadge) {
-      // Do not reset the pinned image when the user merely opens another badge.
+      // Keep rarity as a thin outline around the artwork, never as a filled disk.
+      pin.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+      const rarity = getBadgeRarityClass(activeBadge.code);
+      if (rarity) pin.classList.add(rarity);
       if (pinned.dataset.badgeCode !== activeBadge.code) {
         setBadgeImage(pinned, activeBadge.code);
         pinned.dataset.badgeCode = activeBadge.code;
@@ -808,6 +825,7 @@
     } else {
       pinned.hidden = true;
       pin.hidden = true;
+      pin.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
     }
   }
 
@@ -1027,9 +1045,7 @@
       await loadData();
     } catch (error) {
       ui.categories.classList.remove('is-loading');
-      showError(error && error.message
-        ? error.message
-        : 'Не удалось подключиться к AdminRatingBot.');
+      showError();
     }
   }
 
