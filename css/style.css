@@ -648,3 +648,9 @@ html[data-theme="light"] .settings-gear{background:#fff!important;color:#5d527b!
 /* Final leaderboard badge size adjustment. */
 .stats-avatar-badge{width:30px!important;height:30px!important;right:-4px!important;bottom:-4px!important}
 @media(max-width:430px){.stats-avatar-badge{width:27px!important;height:27px!important;right:-4px!important;bottom:-4px!important}}
+
+
+/* Do not reserve empty space for a profile badge that is not visible. */
+.profile-pin[hidden]{display:none!important}
+.profile-copy{flex:1 1 auto!important;max-width:none!important;min-width:0!important}
+.profile-copy strong{max-width:100%!important}
