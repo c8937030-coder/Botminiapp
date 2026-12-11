@@ -229,3 +229,24 @@
 .profile-pin{flex:0 0 44px;width:44px;height:44px;margin:0;align-self:flex-end}
 @media(max-width:760px){.profile-strip{gap:10px}.profile-avatar{flex-basis:42px;width:42px;height:42px}.profile-copy{max-width:calc(100% - 104px)}.profile-pin{flex-basis:40px;width:40px;height:40px}}
 @media(max-width:430px){.profile-strip{gap:8px}.profile-avatar{flex-basis:40px;width:40px;height:40px}.profile-copy{max-width:calc(100% - 92px)}.profile-pin{flex-basis:36px;width:36px;height:36px}}
+
+
+/* Final profile sizing: use the actual remaining row width, without pushing the badge away. */
+.profile-strip{display:flex;width:100%;max-width:100%;justify-content:flex-start;align-items:flex-end;gap:12px;min-width:0}
+.profile-avatar{flex:0 0 48px;width:48px;height:48px}
+.profile-copy{flex:0 1 auto;width:auto;min-width:0;max-width:calc(100% - 104px);overflow:hidden}
+.profile-copy strong{display:block;width:auto;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-pin{display:grid;flex:0 0 44px;width:44px;height:44px;margin:0;align-self:flex-end}
+.profile-pin[hidden]{display:none!important}
+@media(max-width:760px){
+ .profile-strip{gap:10px}
+ .profile-avatar{flex-basis:42px;width:42px;height:42px}
+ .profile-copy{max-width:calc(100% - 94px)}
+ .profile-pin{flex-basis:40px;width:40px;height:40px}
+}
+@media(max-width:430px){
+ .profile-strip{gap:8px}
+ .profile-avatar{flex-basis:40px;width:40px;height:40px}
+ .profile-copy{max-width:calc(100% - 84px)}
+ .profile-pin{flex-basis:36px;width:36px;height:36px}
+}
