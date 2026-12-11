@@ -197,3 +197,25 @@
  .badge-art-frame{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;flex-basis:44px}
  .badge-tile .earned-dot{right:calc(50% - 25px);top:calc(50% - 25px)}
 }
+
+
+/* Profile sizing: reserve a fixed slot for the active badge and truncate long names before it. */
+.profile-strip{width:100%;display:flex;align-items:flex-end;gap:12px;min-width:0}
+.profile-avatar{width:48px;height:48px;flex:0 0 48px}
+.profile-copy{flex:1 1 0;min-width:0;max-width:none;overflow:hidden}
+.profile-copy strong{display:block;width:100%;max-width:100%;min-width:0;font-size:44px;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-pin{margin-left:0;flex:0 0 44px;width:44px;height:44px;align-self:flex-end}
+.profile-pin img{width:42px;height:42px}
+@media(max-width:760px){
+  .profile-avatar{width:42px;height:42px;flex-basis:42px}
+  .profile-copy strong{font-size:36px}
+  .profile-pin{width:40px;height:40px;flex-basis:40px}
+  .profile-pin img{width:38px;height:38px}
+}
+@media(max-width:430px){
+  .profile-strip{gap:9px}
+  .profile-avatar{width:40px;height:40px;flex-basis:40px}
+  .profile-copy strong{font-size:32px}
+  .profile-pin{width:36px;height:36px;flex-basis:36px}
+  .profile-pin img{width:34px;height:34px}
+}
