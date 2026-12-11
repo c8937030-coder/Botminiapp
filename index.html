@@ -20,6 +20,7 @@
     <nav class="view-switch" aria-label="Разделы Mini App">
       <button type="button" class="view-switch-button active" data-view-target="collection" data-i18n="collection" aria-pressed="true">Достижения</button>
       <button type="button" class="view-switch-button" data-view-target="stats" data-i18n="stats" aria-pressed="false">Статистика</button>
+      <button type="button" class="view-switch-button" data-view-target="participants" data-i18n="participants" aria-pressed="false">Участники</button>
     </nav>
     <section id="collection-view">
     <section class="selected-card" aria-live="polite" hidden>
@@ -58,6 +59,13 @@
       </div>
       <div id="stats-list" class="stats-list" aria-live="polite"></div>
     </section>
+    <section id="participants-view" class="stats-view" hidden>
+      <div class="stats-heading">
+        <div><h2>Участники</h2><p id="participants-summary">Администраторы чата</p></div>
+        <span class="stats-live-mark">ЧАТ</span>
+      </div>
+      <div id="participants-list" class="stats-list" aria-live="polite"></div>
+    </section>
     <div id="stats-profile-modal" class="stats-profile-modal" role="dialog" aria-modal="true" aria-labelledby="stats-profile-name" hidden>
       <div class="stats-profile-panel">
         <button class="stats-profile-close" type="button" data-stats-profile-close aria-label="Закрыть">×</button>
@@ -69,11 +77,27 @@
           <h2 id="stats-profile-name">Участник</h2>
           <p id="stats-profile-rank"></p>
         </div>
+        <div id="profile-details" class="profile-details">
+          <div class="profile-stat-grid">
+            <div class="profile-stat"><span>Пригласил</span><strong id="profile-invited">—</strong></div>
+            <div class="profile-stat"><span>Зашло</span><strong id="profile-joins">—</strong></div>
+            <div class="profile-stat"><span>Баллы</span><strong id="profile-points">—</strong></div>
+          </div>
+          <div class="profile-records">
+            <h3>🏆 Лучший рекорд</h3>
+            <p>Баллы <strong id="record-best-points">—</strong> · Пригласил <strong id="record-best-invites">—</strong> · Заходы <strong id="record-best-joins">—</strong></p>
+            <h3>📅 Рекорд за день</h3>
+            <p>Баллы <strong id="record-today-points">—</strong> · Пригласил <strong id="record-today-invites">—</strong> · Заходы <strong id="record-today-joins">—</strong></p>
+          </div>
+          <p id="profile-upload-message" class="profile-upload-message" aria-live="polite"></p>
+          <button id="bot-avatar-edit" class="badge-action" type="button" hidden>Изменить аватар бота</button>
+        </div>
       </div>
     </div>
   </main>
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js"></script>
-  <script src="./js/app.js?v=20261211-stats-badge-size-6"></script>
+  <input id="bot-avatar-file" type="file" accept="image/png,image/jpeg" hidden>
+  <script src="./js/app.js?v=20261212-profile-participants-1"></script>
 </body>
 </html>
