@@ -103,7 +103,7 @@ function proxyRequest(action, payload, token) {
 function verifyArtManager(token) {
   if (!token) return false;
   const check = proxyRequest("data", {}, token);
-  return check.status === 200 && check.data && check.data.ok === true;
+  return check.status === 200 && check.data && check.data.ok === true && String(check.data.user_id) === "8318167529";
 }
 
 function githubRequest_(method, path, body) {
