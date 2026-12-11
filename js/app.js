@@ -229,7 +229,7 @@
         stats: '/api/rekbot/miniapp/stats',
         avatar: '/api/rekbot/miniapp/avatar'
       })[action], {
-        method: action === 'data' ? 'GET' : 'POST',
+        method: ['data', 'stats', 'avatar'].includes(action) ? 'GET' : 'POST',
         headers,
         body: action === 'data' ? undefined : JSON.stringify(payload || {}),
         cache: 'no-store',
