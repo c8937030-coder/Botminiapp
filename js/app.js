@@ -26,6 +26,9 @@
   const navButtons = Array.from(document.querySelectorAll('[data-view-target]'));
   const collectionView = document.getElementById('collection-view');
   const statsView = document.getElementById('stats-view');
+  const participantsView = document.getElementById('participants-view');
+  const participantsList = document.getElementById('participants-list');
+  const participantsSummary = document.getElementById('participants-summary');
   const settingsView = document.getElementById('settings-view');
   const settingsGear = document.getElementById('settings-gear');
   const themeSelect = document.getElementById('theme-select');
@@ -35,7 +38,12 @@
   const statsList = document.getElementById('stats-list');
   const statsSummary = document.getElementById('stats-summary');
   let statsLoaded = false;
+  let participantsLoaded = false;
   const statsProfileModal = document.getElementById('stats-profile-modal');
+  const profileUploadMessage = document.getElementById('profile-upload-message');
+  const botAvatarEdit = document.getElementById('bot-avatar-edit');
+  const botAvatarFile = document.getElementById('bot-avatar-file');
+  let openedProfile = null;
   const statsProfileAvatar = document.getElementById('stats-profile-avatar');
   const statsProfileBadge = document.getElementById('stats-profile-badge');
   const statsProfileName = document.getElementById('stats-profile-name');
@@ -48,25 +56,89 @@
     if (lastStatsAvatarTrigger) lastStatsAvatarTrigger.focus();
   }
 
-  function openStatsProfile(person, avatarSrc, trigger) {
-    if (!statsProfileModal || !statsProfileAvatar) return;
-    lastStatsAvatarTrigger = trigger;
-    statsProfileAvatar.src = avatarSrc;
-    statsProfileAvatar.alt = 'Аватар ' + (person.name || 'участника');
-    statsProfileName.textContent = person.name || 'Участник';
-    statsProfileRank.textContent = 'Место в рейтинге: ' + (person.rank || '—');
-    statsProfileBadge.hidden = !person.active_badge;
-    if (person.active_badge) {
-      statsProfileBadge.alt = person.badge_name || 'Активный бейдж';
-      statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
-      statsProfileBadge.classList.add(getBadgeRarityClass(person.active_badge));
-      setBadgeImage(statsProfileBadge, person.active_badge);
-    } else {
-      statsProfileBadge.removeAttribute('src');
-    }
+  function fallbackAvatar(name) {
+    const initial = Array.from(String(name || 'У')).find(char => /[\\p{L}\\p{N}]/u.test(char)) || 'У';
+    const safeInitial = initial.replace(/[&<>"']/g, '');
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#29263d"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" fill="#eee9ff">' + safeInitial + '</text></svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
+  function setBotAvatarImage(img, fallback) {
+    const sources = [
+      './assets/profile/bot-avatar.jpg?v=' + Date.now(),
+      './assets/profile/bot-avatar.png?v=' + Date.now()
+    ];
+    let index = 0;
+    img.onerror = () => {
+      index += 1;
+      if (index < sources.length) img.src = sources[index];
+      else {
+        img.onerror = null;
+        img.src = fallback || fallbackAvatar('AdminRatingBot');
+      }
+    };
+    img.src = sources[index];
+  }
+
+  async function openProfile(targetId, trigger, fallbackPerson) {
+    if (!statsProfileModal || !statsProfileAvatar || !sessionToken) return;
+    lastStatsAvatarTrigger = trigger || null;
     statsProfileModal.hidden = false;
+    statsProfileName.textContent = fallbackPerson && fallbackPerson.name || 'Загрузка профиля…';
+    statsProfileRank.textContent = 'Загружаем статистику…';
+    if (profileUploadMessage) profileUploadMessage.textContent = '';
+    if (botAvatarEdit) botAvatarEdit.hidden = true;
+    statsProfileAvatar.src = fallbackPerson && fallbackPerson.avatar_data_uri || fallbackAvatar(fallbackPerson && fallbackPerson.name);
+    statsProfileBadge.hidden = true;
     const closeButton = statsProfileModal.querySelector('[data-stats-profile-close]');
     if (closeButton) closeButton.focus();
+    try {
+      const profile = await apiRequest('/api/rekbot/miniapp/profile', {
+        method: 'POST',
+        body: JSON.stringify({user_id: Number(targetId)})
+      });
+      openedProfile = profile;
+      statsProfileName.textContent = profile.name || 'Участник';
+      statsProfileRank.textContent = profile.is_bot ? 'Профиль бота' : profile.is_self ? 'Твой профиль' : (fallbackPerson && fallbackPerson.rank ? 'Место в рейтинге: ' + fallbackPerson.rank : 'Администратор чата');
+      statsProfileAvatar.alt = 'Аватар ' + (profile.name || 'участника');
+      if (profile.is_bot) {
+        setBotAvatarImage(statsProfileAvatar, profile.avatar_data_uri);
+      } else {
+        statsProfileAvatar.onerror = () => {
+          statsProfileAvatar.onerror = null;
+          statsProfileAvatar.src = fallbackAvatar(profile.name);
+        };
+        statsProfileAvatar.src = profile.avatar_data_uri || fallbackAvatar(profile.name);
+      }
+      statsProfileBadge.hidden = !profile.active_badge;
+      if (profile.active_badge) {
+        statsProfileBadge.alt = profile.badge_name || 'Активный бейдж';
+        statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+        const rarity = getBadgeRarityClass(profile.active_badge);
+        if (rarity) statsProfileBadge.classList.add(rarity);
+        setBadgeImage(statsProfileBadge, profile.active_badge);
+      } else {
+        statsProfileBadge.removeAttribute('src');
+      }
+      const values = {
+        'profile-invited': profile.invited,
+        'profile-joins': profile.joins,
+        'profile-points': profile.points,
+        'record-best-points': profile.records && profile.records.best_points,
+        'record-best-invites': profile.records && profile.records.best_invites,
+        'record-best-joins': profile.records && profile.records.best_joins,
+        'record-today-points': profile.records && profile.records.today_points,
+        'record-today-invites': profile.records && profile.records.today_invites,
+        'record-today-joins': profile.records && profile.records.today_joins
+      };
+      Object.entries(values).forEach(([id, value]) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = Number(value || 0).toLocaleString('ru-RU');
+      });
+      if (botAvatarEdit) botAvatarEdit.hidden = !(profile.is_bot && currentUserKey === '8318167529');
+    } catch (error) {
+      statsProfileRank.textContent = error.message || 'Не удалось загрузить профиль.';
+    }
   }
 
   if (statsProfileModal) {
@@ -80,8 +152,8 @@
 
   const settingDefaults = {theme:'system', language:'ru', animations:true};
   const translations = {
-    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика'},
-    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics'}
+    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика',participants:'Участники'},
+    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
   };
   function readSettings(){try{return {...settingDefaults,...JSON.parse(localStorage.getItem('adminratingbot_settings')||'{}')}}catch(_){return {...settingDefaults}}}
   let appSettings = readSettings();
@@ -113,9 +185,11 @@
   if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;saveSettings()});
   function switchView(view) {
     const showStats = view === 'stats';
+    const showParticipants = view === 'participants';
     const showSettings = view === 'settings';
-    if (collectionView) collectionView.hidden = showStats || showSettings;
+    if (collectionView) collectionView.hidden = showStats || showSettings || showParticipants;
     if (statsView) statsView.hidden = !showStats;
+    if (participantsView) participantsView.hidden = !showParticipants;
     if (settingsView) settingsView.hidden = !showSettings;
     navButtons.forEach(button => {
       const active = button.dataset.viewTarget === view;
@@ -123,6 +197,7 @@
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     if (showStats && !statsLoaded) loadStats();
+    if (showParticipants && !participantsLoaded) loadParticipants();
   }
   if(settingsGear)settingsGear.addEventListener('click',()=>switchView(settingsView && !settingsView.hidden?'collection':'settings'));
 
@@ -146,7 +221,7 @@
       avatarWrap.type = 'button';
       avatarWrap.className = 'stats-avatar-trigger';
       avatarWrap.setAttribute('aria-label', 'Открыть аватар и активный бейдж участника ' + (person.name || ''));
-      avatarWrap.addEventListener('click', () => openStatsProfile(person, avatar.src, avatarWrap));
+      avatarWrap.addEventListener('click', () => openProfile(person.user_id, avatarWrap, person));
       const avatar = document.createElement('img');
       avatar.className = 'stats-avatar';
       avatar.alt = 'Аватар ' + (person.name || 'участника');
@@ -204,6 +279,72 @@
     }
   }
 
+
+  function renderParticipants(participants) {
+    if (!participantsList) return;
+    participantsList.replaceChildren();
+    if (!participants.length) {
+      if (participantsSummary) participantsSummary.textContent = 'В чате пока не найдены администраторы';
+      return;
+    }
+    if (participantsSummary) participantsSummary.textContent = participants.length + ' участников чата';
+    participants.forEach(person => {
+      const row = document.createElement('article');
+      row.className = 'stats-row participant-row';
+      const avatarWrap = document.createElement('button');
+      avatarWrap.type = 'button';
+      avatarWrap.className = 'stats-avatar-trigger';
+      avatarWrap.setAttribute('aria-label', 'Открыть профиль ' + (person.name || 'участника'));
+      const avatar = document.createElement('img');
+      avatar.className = 'stats-avatar';
+      avatar.alt = '';
+      avatar.loading = 'lazy';
+      avatar.decoding = 'async';
+      const fallback = fallbackAvatar(person.name);
+      if (person.is_bot) setBotAvatarImage(avatar, person.avatar_data_uri || fallback);
+      else avatar.src = person.avatar_data_uri || fallback;
+      avatar.onerror = () => { avatar.onerror = null; avatar.src = fallback; };
+      avatarWrap.appendChild(avatar);
+      avatarWrap.addEventListener('click', () => openProfile(person.user_id, avatarWrap, person));
+      if (person.active_badge) {
+        const badge = document.createElement('img');
+        badge.className = 'stats-avatar-badge ' + getBadgeRarityClass(person.active_badge);
+        badge.alt = person.badge_name || 'Активный бейдж';
+        badge.title = person.badge_name || 'Активный бейдж';
+        setBadgeImage(badge, person.active_badge);
+        avatarWrap.appendChild(badge);
+      }
+      const name = document.createElement('span');
+      name.className = 'stats-name';
+      name.textContent = person.name || 'Участник';
+      const label = document.createElement('span');
+      label.className = 'participant-role';
+      label.textContent = person.is_bot ? 'БОТ' : 'АДМИН';
+      row.append(avatarWrap, name, label);
+      participantsList.appendChild(row);
+    });
+  }
+
+  async function loadParticipants() {
+    if (!participantsList) return;
+    participantsList.replaceChildren();
+    const loading = document.createElement('p');
+    loading.className = 'stats-message';
+    loading.textContent = 'Загружаем участников чата…';
+    participantsList.appendChild(loading);
+    try {
+      const result = await apiRequest('/api/rekbot/miniapp/participants');
+      renderParticipants(Array.isArray(result.participants) ? result.participants : []);
+      participantsLoaded = true;
+    } catch (error) {
+      participantsList.replaceChildren();
+      const notice = document.createElement('p');
+      notice.className = 'stats-message';
+      notice.textContent = error.message || 'Не удалось загрузить участников.';
+      participantsList.appendChild(notice);
+    }
+  }
+
   navButtons.forEach(button => button.addEventListener('click', () => switchView(button.dataset.viewTarget)));
 
   let currentData = null;
@@ -240,6 +381,62 @@
     };
     img.dataset.artFormat = 'jpg';
     img.src = base + '.jpg';
+  }
+
+
+  const ownProfileAvatar = document.getElementById('profile-avatar');
+  if (ownProfileAvatar) {
+    ownProfileAvatar.setAttribute('role', 'button');
+    ownProfileAvatar.setAttribute('tabindex', '0');
+    ownProfileAvatar.setAttribute('aria-label', 'Открыть свой профиль');
+    ownProfileAvatar.addEventListener('click', () => {
+      if (telegramUser && telegramUser.id) openProfile(telegramUser.id, ownProfileAvatar);
+    });
+    ownProfileAvatar.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && telegramUser && telegramUser.id) {
+        event.preventDefault();
+        openProfile(telegramUser.id, ownProfileAvatar);
+      }
+    });
+  }
+
+  if (botAvatarEdit && botAvatarFile) {
+    botAvatarEdit.addEventListener('click', () => botAvatarFile.click());
+    botAvatarFile.addEventListener('change', async () => {
+      const file = botAvatarFile.files && botAvatarFile.files[0];
+      if (!file) return;
+      if (!['image/png', 'image/jpeg'].includes(file.type) || file.size > 4 * 1024 * 1024) {
+        if (profileUploadMessage) profileUploadMessage.textContent = 'Нужен PNG или JPG размером до 4 МБ.';
+        botAvatarFile.value = '';
+        return;
+      }
+      botAvatarEdit.disabled = true;
+      if (profileUploadMessage) profileUploadMessage.textContent = 'Загружаем общий аватар…';
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('Не удалось прочитать изображение.'));
+          reader.readAsDataURL(file);
+        });
+        const contentBase64 = dataUrl.split(',')[1] || '';
+        const result = await callBridge('upload_bot_avatar', {contentBase64});
+        if (!result || result.status < 200 || result.status >= 300 || !result.data || result.data.ok !== true) {
+          throw new Error('Не удалось сохранить аватар. Проверь доступ владельца и настройки загрузки.');
+        }
+        if (profileUploadMessage) profileUploadMessage.textContent = 'Аватар обновлён. Он появится у всех после обновления сайта.';
+        if (openedProfile && openedProfile.is_bot) setBotAvatarImage(statsProfileAvatar, openedProfile.avatar_data_uri || fallbackAvatar('AdminRatingBot'));
+        if (participantsLoaded) {
+          participantsLoaded = false;
+          loadParticipants();
+        }
+      } catch (error) {
+        if (profileUploadMessage) profileUploadMessage.textContent = error.message || 'Ошибка загрузки аватара.';
+      } finally {
+        botAvatarEdit.disabled = false;
+        botAvatarFile.value = '';
+      }
+    });
   }
 
   function updateProfile(user) {
@@ -334,11 +531,13 @@
         data: '/api/rekbot/miniapp/data',
         select: '/api/rekbot/miniapp/select',
         stats: '/api/rekbot/miniapp/stats',
+        participants: '/api/rekbot/miniapp/participants',
+        profile: '/api/rekbot/miniapp/profile',
         avatar: '/api/rekbot/miniapp/avatar'
       })[action], {
-        method: ['data', 'stats', 'avatar'].includes(action) ? 'GET' : 'POST',
+        method: ['data', 'stats', 'participants', 'avatar'].includes(action) ? 'GET' : 'POST',
         headers,
-        body: ['data', 'stats', 'avatar'].includes(action) ? undefined : JSON.stringify(payload || {}),
+        body: ['data', 'stats', 'participants', 'avatar'].includes(action) ? undefined : JSON.stringify(payload || {}),
         cache: 'no-store',
         credentials: 'omit'
       });
@@ -404,6 +603,10 @@
       : path.endsWith('/data') ? 'data'
       : path.endsWith('/select') ? 'select'
       : path.endsWith('/stats') ? 'stats'
+      : path.endsWith('/participants') ? 'participants'
+      : path.endsWith('/profile') ? 'profile'
+      : path.endsWith('/participants') ? 'participants'
+      : path.endsWith('/profile') ? 'profile'
       : path.endsWith('/avatar') ? 'avatar'
       : null;
     if (!action) throw new Error('Неизвестный запрос Mini App.');
@@ -424,7 +627,8 @@
       const messages = {
         access_denied: 'Сессия Mini App истекла или у аккаунта нет доступа. Закрой и заново открой Mini App из Telegram.',
         badge_not_owned: 'Этот бейдж ещё не получен.',
-        user_not_found: 'Пользователь не найден в базе AdminRatingBot.'
+        user_not_found: 'Пользователь не найден в базе AdminRatingBot.',
+        profile_not_available: 'Профиль этого пользователя недоступен.'
       };
       throw new Error(messages[data.error] || ('Ошибка API AdminRatingBot (' + response.status + ').'));
     }
