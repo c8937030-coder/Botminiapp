@@ -261,8 +261,8 @@
     const resultPromise = new Promise((resolve, reject) => {
       const timeout = setTimeout(() => {
         bridgePending.delete(id);
-        reject(new Error('Google Apps Script не вернул ответ. Проверь повторное развертывание веб-приложения.'));
-      }, 45000);
+        reject(new Error('Сервер не ответил за 90 секунд. Возможно, Render запускается после простоя. Попробуй открыть раздел ещё раз.'));
+      }, 90000);
       bridgePending.set(id, {
         resolve: result => {
           clearTimeout(timeout);
