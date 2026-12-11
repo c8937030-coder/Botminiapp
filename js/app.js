@@ -328,7 +328,7 @@
 
     if (response.status < 200 || response.status >= 300 || data.ok !== true) {
       const messages = {
-        access_denied: 'Доступ разрешён только владельцу AdminRatingBot.',
+        access_denied: 'Сессия Mini App истекла или у аккаунта нет доступа. Закрой и заново открой Mini App из Telegram.',
         badge_not_owned: 'Этот бейдж ещё не получен.',
         user_not_found: 'Пользователь не найден в базе AdminRatingBot.'
       };
