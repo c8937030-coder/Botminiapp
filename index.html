@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
   <title>AdminRatingBot</title>
-  <link rel="stylesheet" href="./css/style.css?v=20261211-stats-6">
+  <link rel="stylesheet" href="./css/style.css?v=20261211-avatar-preview-1">
 </head>
 <body>
   <main class="app-shell">
@@ -44,9 +44,22 @@
       </div>
       <div id="stats-list" class="stats-list" aria-live="polite"></div>
     </section>
+    <div id="stats-profile-modal" class="stats-profile-modal" role="dialog" aria-modal="true" aria-labelledby="stats-profile-name" hidden>
+      <div class="stats-profile-panel">
+        <button class="stats-profile-close" type="button" data-stats-profile-close aria-label="Закрыть">×</button>
+        <div class="stats-profile-art">
+          <img id="stats-profile-avatar" class="stats-profile-avatar" alt="">
+          <img id="stats-profile-badge" class="stats-profile-badge" alt="Активный бейдж" hidden>
+        </div>
+        <div class="stats-profile-copy">
+          <h2 id="stats-profile-name">Участник</h2>
+          <p id="stats-profile-rank"></p>
+        </div>
+      </div>
+    </div>
   </main>
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js"></script>
-  <script src="./js/app.js?v=20261211-stats-6"></script>
+  <script src="./js/app.js?v=20261211-avatar-preview-1"></script>
 </body>
 </html>
