@@ -61,7 +61,7 @@
     if (artManagerLink) artManagerLink.hidden = !user || String(user.id) !== '8318167529';
     if (nameNode) nameNode.textContent = name;
     if (avatar) {
-      const initial = (name.trim().charAt(0) || '?').toUpperCase();
+      const initial = (Array.from(name.trim())[0] || '?').toUpperCase();
       const fallback = 'data:image/svg+xml,' + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#252339"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" fill="#c9bfff">' +
         initial + '</text></svg>'
