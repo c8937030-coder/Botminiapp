@@ -57,6 +57,8 @@
       (user && user.username ? '@' + user.username : 'Пользователь Telegram');
     const nameNode = document.getElementById('profile-name');
     const avatar = document.getElementById('profile-avatar');
+    const artManagerLink = document.getElementById('art-manager-link');
+    if (artManagerLink) artManagerLink.hidden = !user || String(user.id) !== '8318167529';
     if (nameNode) nameNode.textContent = name;
     if (avatar) {
       const initial = (name.trim().charAt(0) || '?').toUpperCase();
@@ -457,6 +459,7 @@
   }
 
   function render() {
+    ui.categories.classList.remove('is-loading');
     ui.categories.replaceChildren();
 
     const badges = currentData.badges;
