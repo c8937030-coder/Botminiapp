@@ -979,3 +979,9 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
 #profile-pin.rarity-silver {
   padding: 1px !important;
 }
+
+
+/* Hide the profile badge element completely when no badge is selected. */
+.stats-profile-badge[hidden] {
+  display: none !important;
+}
