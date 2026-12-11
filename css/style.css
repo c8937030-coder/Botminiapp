@@ -152,3 +152,48 @@
   .badge-tile{padding:1px}
   .badge-art-frame{width:min(100%,40px);max-width:40px;max-height:40px;padding:2px}
 }
+
+
+/* Definitive badge circles: fixed equal dimensions, clipped at every layer. */
+.badge-grid{grid-template-columns:repeat(9,minmax(0,1fr));column-gap:12px;row-gap:12px;justify-items:center;align-items:center}
+.badge-tile{
+  width:100%;height:auto;aspect-ratio:1/1;min-width:0;min-height:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:0;border:0;border-radius:50%;background:transparent;
+  overflow:visible;box-shadow:none;
+}
+.badge-tile:hover,.badge-tile.selected{background:transparent;box-shadow:none}
+.badge-art-frame{
+  display:block;position:relative;
+  width:64px;height:64px;min-width:64px;min-height:64px;
+  max-width:64px;max-height:64px;flex:0 0 64px;
+  aspect-ratio:1/1;box-sizing:border-box;
+  border-radius:50%;overflow:hidden;padding:3px;
+  clip-path:circle(50%);
+}
+.badge-art-frame img{
+  display:block;width:100%;height:100%;
+  min-width:100%;min-height:100%;max-width:100%;max-height:100%;
+  aspect-ratio:1/1;object-fit:cover;
+  border-radius:50%;overflow:hidden;padding:0;
+  clip-path:circle(50%);
+}
+.badge-tile.selected .badge-art-frame{box-shadow:0 0 0 1px #a897f3,0 0 9px #9989e855}
+.badge-tile .earned-dot{right:calc(50% - 34px);top:calc(50% - 34px)}
+
+.profile-avatar{width:64px;height:64px;flex:0 0 64px}
+.profile-copy strong{font-size:44px;line-height:1;max-width:min(58vw,700px)}
+@media(max-width:760px){
+ .profile-avatar{width:52px;height:52px;flex-basis:52px}
+ .profile-copy strong{font-size:38px;max-width:55vw}
+ .badge-grid{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:8px;row-gap:10px}
+ .badge-art-frame{width:48px;height:48px;min-width:48px;min-height:48px;max-width:48px;max-height:48px;flex-basis:48px}
+ .badge-tile .earned-dot{right:calc(50% - 26px);top:calc(50% - 26px)}
+}
+@media(max-width:430px){
+ .profile-avatar{width:52px;height:52px;flex-basis:52px}
+ .profile-copy strong{font-size:36px;max-width:54vw}
+ .badge-grid{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:8px;row-gap:10px}
+ .badge-art-frame{width:46px;height:46px;min-width:46px;min-height:46px;max-width:46px;max-height:46px;flex-basis:46px}
+ .badge-tile .earned-dot{right:calc(50% - 25px);top:calc(50% - 25px)}
+}
