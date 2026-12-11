@@ -114,6 +114,11 @@
         };
         statsProfileAvatar.src = profile.avatar_data_uri || fallbackAvatar(profile.name);
       }
+      const badgeNameNode = document.getElementById('stats-profile-badge-name');
+      if (badgeNameNode) {
+        badgeNameNode.textContent = profile.active_badge ? (profile.badge_name || 'Активный бейдж') : '';
+        badgeNameNode.hidden = !profile.active_badge;
+      }
       statsProfileBadge.hidden = !profile.active_badge;
       if (profile.active_badge) {
         statsProfileBadge.alt = profile.badge_name || 'Активный бейдж';
