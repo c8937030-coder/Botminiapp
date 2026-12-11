@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
   <title>AdminRatingBot</title>
-  <link rel="stylesheet" href="./css/style.css?v=20261211-avatar-preview-3">
+  <link rel="stylesheet" href="./css/style.css?v=20261211-settings-1">
 </head>
 <body>
   <main class="app-shell">
@@ -18,8 +18,8 @@
       <button id="settings-gear" class="settings-gear" type="button" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-3.2l-.2-1.5a7.9 7.9 0 0 1-1.5-.9l-1.4.5-1.6-2.8 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.6-2.8 1.4.5a7.9 7.9 0 0 1 1.5-.9l.2-1.5h3.2l.2 1.5a7.9 7.9 0 0 1 1.5.9l1.4-.5 1.6 2.8-1.1.9a7.2 7.2 0 0 1 0 1.8Z"/></svg></button>
     </header>
     <nav class="view-switch" aria-label="Разделы Mini App">
-      <button type="button" class="view-switch-button active" data-view-target="collection" aria-pressed="true">Достижения</button>
-      <button type="button" class="view-switch-button" data-view-target="stats" aria-pressed="false">Статистика</button>
+      <button type="button" class="view-switch-button active" data-view-target="collection" data-i18n="collection" aria-pressed="true">Достижения</button>
+      <button type="button" class="view-switch-button" data-view-target="stats" data-i18n="stats" aria-pressed="false">Статистика</button>
     </nav>
     <section id="collection-view">
     <section class="selected-card" aria-live="polite" hidden>
@@ -74,6 +74,6 @@
   </main>
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js"></script>
-  <script src="./js/app.js?v=20261211-avatar-preview-2"></script>
+  <script src="./js/app.js?v=20261211-settings-1"></script>
 </body>
 </html>
