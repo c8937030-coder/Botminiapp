@@ -78,7 +78,7 @@
     });
   }
 
-  const settingDefaults = {theme:'dark', language:'ru', animations:true};
+  const settingDefaults = {theme:'system', language:'ru', animations:true};
   const translations = {
     ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика'},
     en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics'}
@@ -88,7 +88,13 @@
   function applyTheme(){
     const theme=appSettings.theme==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):appSettings.theme;
     document.documentElement.dataset.theme=theme;
+    document.documentElement.style.colorScheme=theme;
     document.documentElement.classList.toggle('no-animations',!appSettings.animations);
+  }
+  if(window.matchMedia){
+    const systemTheme=window.matchMedia('(prefers-color-scheme: light)');
+    if(systemTheme.addEventListener)systemTheme.addEventListener('change',()=>{if(appSettings.theme==='system')applyTheme()});
+    else if(systemTheme.addListener)systemTheme.addListener(()=>{if(appSettings.theme==='system')applyTheme()});
   }
   function applyLanguage(){
     const lang=translations[appSettings.language]?appSettings.language:'ru';
