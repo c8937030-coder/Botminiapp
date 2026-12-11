@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
   <title>AdminRatingBot</title>
-  <link rel="stylesheet" href="./css/style.css?v=20261211-profile-size-4">
+  <link rel="stylesheet" href="./css/style.css?v=20261211-stats-1">
 </head>
 <body>
   <main class="app-shell">
@@ -16,6 +16,11 @@
         <div class="profile-pin" id="profile-pin" aria-label="Активный бейдж" title="Активный бейдж"><img id="profile-active-badge" alt="" hidden></div>
       </section>
     </header>
+    <nav class="view-switch" aria-label="Разделы Mini App">
+      <button type="button" class="view-switch-button active" data-view-target="collection" aria-pressed="true">Коллекция</button>
+      <button type="button" class="view-switch-button" data-view-target="stats" aria-pressed="false">Статистика</button>
+    </nav>
+    <section id="collection-view">
     <section class="selected-card" aria-live="polite" hidden>
       <div class="selected-art-wrap"><img id="selected-art" class="selected-art" src="./assets/badges/promoter_junior.svg" alt="Бейдж выбранного достижения"></div>
       <div class="selected-content">
@@ -31,9 +36,18 @@
     <div class="collection-heading"><div><h2>Коллекция</h2></div><div class="collection-count" id="collection-count">0 / 15 получено</div></div>
     <div id="categories" class="categories"></div>
     <footer class="page-footer"><a id="art-manager-link" href="./art-manager.html" hidden style="color:#bdb0ff">Управление артами</a></footer>
+    </section>
+    <section id="stats-view" class="stats-view" hidden>
+      <div class="stats-heading">
+        <div><h2>Статистика</h2><p id="stats-summary">Рейтинг участников</p></div>
+        <span class="stats-live-mark">РЕЙТИНГ</span>
+      </div>
+      <div class="stats-table-head"><span>Место</span><span>Бейдж</span><span>Участник</span><span>Баллы</span></div>
+      <div id="stats-list" class="stats-list" aria-live="polite"></div>
+    </section>
   </main>
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js"></script>
-  <script src="./js/app.js?v=20261211-detail-rarity-1"></script>
+  <script src="./js/app.js?v=20261211-stats-1"></script>
 </body>
 </html>
