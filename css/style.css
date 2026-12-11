@@ -964,3 +964,18 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
 #profile-pin.rarity-silver {
   padding: 2px !important;
 }
+
+
+/* Main menu header badge beside the nickname: 1px outline only. */
+#profile-pin {
+  padding: 1px !important;
+}
+#profile-pin img {
+  width: calc(100% - 2px) !important;
+  height: calc(100% - 2px) !important;
+}
+#profile-pin.rarity-rainbow,
+#profile-pin.rarity-gold,
+#profile-pin.rarity-silver {
+  padding: 1px !important;
+}
