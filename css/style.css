@@ -582,3 +582,23 @@ html[data-theme="light"] .profile-avatar{border-color:#d8d1e8}
 html[data-theme="light"] .stats-rank{font-size:20px;font-weight:850}
 .stats-rank{font-size:19px;font-weight:850}
 .stats-first-place .stats-rank{font-size:21px}
+
+/* Final light-mode first-place treatment */
+html[data-theme="light"] .stats-first-place{
+  background:linear-gradient(110deg,#fff8e6 0%,#fffdf7 100%)!important;
+  border-color:#e8c979!important;
+  box-shadow:0 5px 18px rgba(153,112,30,.10)!important;
+}
+html[data-theme="light"] .stats-first-place .stats-rank{color:#8a6416!important}
+html[data-theme="light"] .stats-first-place .stats-name,
+html[data-theme="light"] .stats-first-place .stats-points{color:#453719!important}
+
+/* Symmetric gear button */
+.settings-gear{
+  width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;
+  border-radius:12px!important;padding:0!important;display:grid!important;place-items:center!important;
+}
+.settings-gear svg{width:24px!important;height:24px!important;display:block!important;overflow:visible}
+.settings-gear svg .gear-body{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+html[data-theme="light"] .settings-gear{background:#fff!important;color:#5d527b!important;border-color:#d6d0e4!important}
+@media(max-width:430px){.settings-gear{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}}
