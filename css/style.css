@@ -293,3 +293,28 @@
 }
 .page-footer{margin-top:24px}
 #art-manager-link[hidden]{display:none!important}
+
+
+/* Match the detailed badge frame to the rarity frame used in the collection. */
+.selected-art-wrap{
+  box-sizing:border-box;
+  padding:3px;
+  border:0;
+  background:#f4f3fa;
+}
+.selected-art-wrap .selected-art{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+.selected-art-wrap.rarity-rainbow{
+  background:conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65);
+}
+.selected-art-wrap.rarity-gold{
+  background:linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511);
+}
+.selected-art-wrap.rarity-silver{
+  background:linear-gradient(135deg,#e8e8f0,#555568,#c9c9d4,#171722);
+}
