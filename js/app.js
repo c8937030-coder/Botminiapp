@@ -608,8 +608,6 @@
       : path.endsWith('/stats') ? 'stats'
       : path.endsWith('/participants') ? 'participants'
       : path.endsWith('/profile') ? 'profile'
-      : path.endsWith('/participants') ? 'participants'
-      : path.endsWith('/profile') ? 'profile'
       : path.endsWith('/avatar') ? 'avatar'
       : null;
     if (!action) throw new Error('Неизвестный запрос Mini App.');
