@@ -43,6 +43,9 @@
   const profileUploadMessage = document.getElementById('profile-upload-message');
   const botAvatarEdit = document.getElementById('bot-avatar-edit');
   const botAvatarFile = document.getElementById('bot-avatar-file');
+  const botManagement = document.getElementById('bot-management');
+  const botNameInput = document.getElementById('bot-name-input');
+  const botNameSave = document.getElementById('bot-name-save');
   let openedProfile = null;
   const statsProfileAvatar = document.getElementById('stats-profile-avatar');
   const statsProfileBadge = document.getElementById('stats-profile-badge');
@@ -90,14 +93,29 @@
     statsProfileRank.textContent = '';
     const details = document.getElementById('profile-details');
     if (details) details.hidden = true;
-    if (profileUploadMessage) profileUploadMessage.hidden = true;
-    if (botAvatarEdit) botAvatarEdit.hidden = true;
+    const canManageBot = Boolean(person.is_bot && currentUserKey === '8318167529');
+    if (botManagement) botManagement.hidden = !canManageBot;
+    if (profileUploadMessage) {
+      profileUploadMessage.hidden = !canManageBot;
+      profileUploadMessage.textContent = '';
+    }
+    if (botAvatarEdit) botAvatarEdit.hidden = !canManageBot;
+    if (botNameInput) {
+      botNameInput.value = person.name || '';
+      botNameInput.disabled = !canManageBot;
+    }
+    if (botNameSave) botNameSave.hidden = !canManageBot;
+    openedProfile = person.is_bot ? {is_bot: true, name: person.name} : null;
     statsProfileAvatar.alt = 'Аватар ' + (person.name || 'участника');
-    statsProfileAvatar.onerror = () => {
-      statsProfileAvatar.onerror = null;
-      statsProfileAvatar.src = fallbackAvatar(person.name);
-    };
-    statsProfileAvatar.src = person.avatar_data_uri || fallbackAvatar(person.name);
+    if (person.is_bot) {
+      setBotAvatarImage(statsProfileAvatar, fallbackAvatar(person.name || 'AdminRatingBot'));
+    } else {
+      statsProfileAvatar.onerror = () => {
+        statsProfileAvatar.onerror = null;
+        statsProfileAvatar.src = fallbackAvatar(person.name);
+      };
+      statsProfileAvatar.src = person.avatar_data_uri || fallbackAvatar(person.name);
+    }
     const badgeName = document.getElementById('stats-profile-badge-name');
     if (badgeName) { badgeName.textContent = ''; badgeName.hidden = true; }
     statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
@@ -123,6 +141,7 @@
     const details = document.getElementById('profile-details');
     if (details) details.hidden = false;
     if (profileUploadMessage) profileUploadMessage.hidden = false;
+    if (botManagement) botManagement.hidden = true;
     statsProfileName.textContent = fallbackPerson && fallbackPerson.name || 'Загрузка профиля…';
     statsProfileRank.textContent = 'Загружаем статистику…';
     if (profileUploadMessage) profileUploadMessage.textContent = '';
@@ -468,6 +487,40 @@
     });
   }
 
+  if (botNameSave && botNameInput) {
+    botNameSave.addEventListener('click', async () => {
+      const name = botNameInput.value.trim();
+      if (!name || name.length > 32) {
+        if (profileUploadMessage) {
+          profileUploadMessage.hidden = false;
+          profileUploadMessage.textContent = 'Имя должно содержать от 1 до 32 символов.';
+        }
+        return;
+      }
+      botNameSave.disabled = true;
+      if (profileUploadMessage) {
+        profileUploadMessage.hidden = false;
+        profileUploadMessage.textContent = 'Сохраняем имя бота…';
+      }
+      try {
+        const result = await callBridge('bot_name', {name});
+        if (!result || result.status < 200 || result.status >= 300 || !result.data || result.data.ok !== true) {
+          throw new Error(result && result.data && result.data.error === 'access_denied'
+            ? 'Изменять имя может только владелец Mini App.'
+            : 'Не удалось сохранить имя бота.');
+        }
+        statsProfileName.textContent = result.data.name;
+        if (profileUploadMessage) profileUploadMessage.textContent = 'Имя бота сохранено.';
+        participantsLoaded = false;
+        await loadParticipants();
+      } catch (error) {
+        if (profileUploadMessage) profileUploadMessage.textContent = error.message || 'Ошибка сохранения имени.';
+      } finally {
+        botNameSave.disabled = false;
+      }
+    });
+  }
+
   if (botAvatarEdit && botAvatarFile) {
     botAvatarEdit.addEventListener('click', () => botAvatarFile.click());
     botAvatarFile.addEventListener('change', async () => {
@@ -493,7 +546,7 @@
           throw new Error('Не удалось сохранить аватар. Проверь доступ владельца и настройки загрузки.');
         }
         if (profileUploadMessage) profileUploadMessage.textContent = 'Аватар обновлён. Он появится у всех после обновления сайта.';
-        if (openedProfile && openedProfile.is_bot) setBotAvatarImage(statsProfileAvatar, openedProfile.avatar_data_uri || fallbackAvatar('AdminRatingBot'));
+        if (openedProfile && openedProfile.is_bot) setBotAvatarImage(statsProfileAvatar, fallbackAvatar(openedProfile.name || 'AdminRatingBot'));
         if (participantsLoaded) {
           participantsLoaded = false;
           loadParticipants();
@@ -603,7 +656,8 @@
         stats: '/api/rekbot/miniapp/stats',
         participants: '/api/rekbot/miniapp/participants',
         profile: '/api/rekbot/miniapp/profile',
-        avatar: '/api/rekbot/miniapp/avatar'
+        avatar: '/api/rekbot/miniapp/avatar',
+        bot_name: '/api/rekbot/miniapp/bot-name'
       })[action], {
         method: ['data', 'stats', 'participants', 'avatar'].includes(action) ? 'GET' : 'POST',
         headers,
