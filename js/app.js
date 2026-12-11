@@ -318,10 +318,27 @@
     };
   }
 
+  function renderActiveProfileBadge() {
+    const pinned = document.getElementById('profile-active-badge');
+    const pin = document.getElementById('profile-pin');
+    const activeBadge = currentData && currentData.badges.find(item => item.code === currentData.active_badge);
+    if (!pinned || !pin) return;
+    if (activeBadge) {
+      setBadgeImage(pinned, activeBadge.code);
+      pinned.alt = activeBadge.name;
+      pinned.hidden = false;
+      pin.hidden = false;
+    } else {
+      pinned.hidden = true;
+      pin.hidden = true;
+    }
+  }
+
   function setSelectedBadge(code) {
     const badge = currentData.badges.find(item => item.code === code);
     if (!badge) return;
     selectedCode = code;
+    ui.selectedCard.hidden = false;
 
     setBadgeImage(ui.art, badge.code);
     ui.art.alt = 'Бейдж: ' + badge.name;
@@ -337,18 +354,7 @@
     ui.action.textContent = currentData.active_badge === badge.code
       ? 'Снять активный бейдж'
       : 'Активировать бейдж';
-    const pinned = document.getElementById('profile-active-badge');
-    const emptyPin = document.getElementById('profile-pin-empty');
-    const activeBadge = currentData.badges.find(item => item.code === currentData.active_badge);
-    if (pinned && activeBadge) {
-      setBadgeImage(pinned, activeBadge.code);
-      pinned.alt = activeBadge.name;
-      pinned.hidden = false;
-      if (emptyPin) emptyPin.hidden = true;
-    } else if (pinned) {
-      pinned.hidden = true;
-      if (emptyPin) emptyPin.hidden = false;
-    }
+    renderActiveProfileBadge();
 
     ui.categories.querySelectorAll('.badge-tile').forEach(tile => {
       const selected = tile.dataset.code === badge.code;
@@ -459,9 +465,11 @@
       return;
     }
 
-    const preferred = currentData.active_badge ||
-      (badges.find(badge => badge.owned) || badges[0]).code;
-    setSelectedBadge(preferred);
+    // При входе не выбираем достижение автоматически: подробности появятся
+    // только после нажатия пользователя на конкретный бейдж.
+    selectedCode = null;
+    ui.selectedCard.hidden = true;
+    renderActiveProfileBadge();
   }
 
   async function loadData() {
