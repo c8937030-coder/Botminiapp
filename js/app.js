@@ -90,6 +90,10 @@
     if (botAvatarEdit) botAvatarEdit.hidden = true;
     statsProfileAvatar.src = fallbackPerson && fallbackPerson.avatar_data_uri || fallbackAvatar(fallbackPerson && fallbackPerson.name);
     statsProfileBadge.hidden = true;
+    ['profile-invited','profile-joins','profile-points','record-best-points','record-best-invites','record-best-joins','record-today-points','record-today-invites','record-today-joins'].forEach(id => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = '—';
+    });
     const closeButton = statsProfileModal.querySelector('[data-stats-profile-close]');
     if (closeButton) closeButton.focus();
     try {
