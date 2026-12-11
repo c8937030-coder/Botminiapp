@@ -403,16 +403,16 @@
 .stats-avatar-wrap{position:relative;width:44px;height:44px;display:block;flex:0 0 44px}
 .stats-avatar{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#29263d}
 .stats-avatar-badge{
-  position:absolute;right:-4px;bottom:-3px;
-  width:24px;height:24px;border-radius:50%;
+  position:absolute;right:-2px;bottom:-2px;
+  width:16px;height:16px;border-radius:50%;
   object-fit:cover;background:#171521;
-  border:2px solid #171521;
+  border:1.5px solid #171521;
   box-sizing:border-box;
 }
 @media(max-width:430px){
   .stats-row{grid-template-columns:30px 38px minmax(0,1fr) 54px;column-gap:8px}
   .stats-avatar-wrap,.stats-avatar{width:36px;height:36px;flex-basis:36px}
-  .stats-avatar-badge{width:20px;height:20px;right:-3px;bottom:-2px;border-width:1.5px}
+  .stats-avatar-badge{width:14px;height:14px;right:-2px;bottom:-2px;border-width:1px}
 }
 
 
@@ -457,7 +457,7 @@
   .stats-profile-panel{gap:20px;min-height:170px;padding:34px 20px 26px}
   .stats-profile-art{flex-basis:124px;width:124px;height:124px}
   .stats-profile-avatar{width:124px;height:124px}
-  .stats-profile-badge{width:72px;height:72px;right:-15px;bottom:-9px}
+  .stats-profile-badge{width:42px;height:42px;right:-7px;bottom:-5px}
   .stats-profile-copy h2{font-size:18px}
   .stats-profile-copy p{font-size:12px}
 }
@@ -489,7 +489,7 @@
   padding:3px;
   background:linear-gradient(135deg,#e8e8f0,#555568,#c9c9d4,#171722);
 }
-.stats-profile-badge{width:96px;height:96px;right:-20px;bottom:-12px}
+.stats-profile-badge{width:54px;height:54px;right:-9px;bottom:-6px}
 .stats-avatar-trigger{
   appearance:none;-webkit-appearance:none;outline-offset:3px;
 }
