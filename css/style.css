@@ -787,3 +787,38 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
   padding: 1px !important;
   box-sizing: border-box !important;
 }
+
+
+/* Desktop-only badge corrections: restore the white catalog frame and slim active-badge rings.
+   Mobile badge styling is intentionally left unchanged. */
+@media (min-width: 761px) {
+  /* Ordinary badges in the collection must retain their white outline. */
+  .badge-art-frame:not(.badge-art-fallback) {
+    background: #f4f3fa !important;
+    padding: 3px !important;
+    box-shadow: 0 3px 12px #0007 !important;
+  }
+  .badge-art-frame:not(.badge-art-fallback) img {
+    background: #0b0b13 !important;
+  }
+  /* Rare catalog badges keep their colored outline, but only 1px thick. */
+  .badge-tile.rarity-rainbow .badge-art-frame,
+  .badge-tile.rarity-gold .badge-art-frame,
+  .badge-tile.rarity-silver .badge-art-frame {
+    padding: 1px !important;
+    box-shadow: 0 3px 12px #0007 !important;
+  }
+  /* The small badge shown at the right of the user's profile/avatar. */
+  .profile-pin.rarity-rainbow,
+  .profile-pin.rarity-gold,
+  .profile-pin.rarity-silver,
+  .stats-avatar-badge.rarity-rainbow,
+  .stats-avatar-badge.rarity-gold,
+  .stats-avatar-badge.rarity-silver,
+  .stats-profile-badge.rarity-rainbow,
+  .stats-profile-badge.rarity-gold,
+  .stats-profile-badge.rarity-silver {
+    padding: 1px !important;
+    box-sizing: border-box !important;
+  }
+}
