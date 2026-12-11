@@ -493,3 +493,25 @@
 .stats-avatar-trigger{
   appearance:none;-webkit-appearance:none;outline-offset:3px;
 }
+
+
+/* Compact gear and dedicated settings screen. */
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.settings-gear{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;padding:7px;margin:0 2px 3px auto;border:1px solid #302c43;border-radius:50%;background:#191725;color:#aaa2c2;cursor:pointer;transition:color .18s,border-color .18s,transform .18s}
+.settings-gear:hover{color:#e8e0ff;border-color:#7666a8;transform:rotate(25deg)}
+.settings-gear svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.settings-view{padding:4px 0 30px}.settings-view[hidden]{display:none!important}
+.settings-group{margin:0 0 14px;padding:18px;border:1px solid #29263a;border-radius:16px;background:linear-gradient(110deg,#191725,#151420)}
+.settings-group h3{margin:0 0 16px;color:#eee9ff;font-size:16px}.settings-label{display:block;margin:13px 0 8px;color:#aaa3bc;font-size:13px}
+.settings-select{display:block;width:100%;padding:12px 13px;border:1px solid #39334e;border-radius:11px;background:#211e30;color:#f0edf8;font:inherit;font-size:14px;outline:none}
+.settings-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e7e3ef;font-size:14px;cursor:pointer}.settings-toggle input{width:19px;height:19px;accent-color:#9989e8}
+.settings-reset{width:100%;padding:12px;border:1px solid #39334e;border-radius:12px;background:#211e30;color:#c9c1dc;font:inherit;font-size:14px;cursor:pointer}
+html[data-theme="light"] body{background:#f3f1f8;color:#29243a}
+html[data-theme="light"] .view-switch,html[data-theme="light"] .settings-group,html[data-theme="light"] .stats-row{background:#fff;border-color:#ded9eb}
+html[data-theme="light"] .view-switch-button{color:#746d86}html[data-theme="light"] .view-switch-button.active{background:#e8e2f8;color:#3d315e}
+html[data-theme="light"] .settings-group h3,html[data-theme="light"] .stats-heading h2,html[data-theme="light"] .stats-name,html[data-theme="light"] .stats-points{color:#29243a}
+html[data-theme="light"] .settings-label,html[data-theme="light"] .stats-heading p{color:#716a80}
+html[data-theme="light"] .settings-select,html[data-theme="light"] .settings-reset{background:#f8f6fc;color:#29243a;border-color:#d8d1e8}
+html[data-theme="light"] .settings-gear{background:#fff;color:#655b7e;border-color:#ded9eb}
+html.no-animations *,html.no-animations *::before,html.no-animations *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:430px){.settings-gear{width:32px;height:32px;flex-basis:32px;padding:6px}.settings-group{padding:15px}}
