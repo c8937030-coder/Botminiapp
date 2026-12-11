@@ -52,6 +52,8 @@
     statsProfileBadge.hidden = !person.active_badge;
     if (person.active_badge) {
       statsProfileBadge.alt = person.badge_name || 'Активный бейдж';
+      statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+      statsProfileBadge.classList.add(getBadgeRarityClass(person.active_badge));
       setBadgeImage(statsProfileBadge, person.active_badge);
     } else {
       statsProfileBadge.removeAttribute('src');
@@ -98,9 +100,9 @@
       rank.className = 'stats-rank';
       rank.textContent = String(person.rank);
 
-      const avatarWrap = document.createElement('span');
-      avatarWrap.className = 'stats-avatar-trigger';
+      const avatarWrap = document.createElement('button');
       avatarWrap.type = 'button';
+      avatarWrap.className = 'stats-avatar-trigger';
       avatarWrap.setAttribute('aria-label', 'Открыть аватар и активный бейдж участника ' + (person.name || ''));
       avatarWrap.addEventListener('click', () => openStatsProfile(person, avatar.src, avatarWrap));
       const avatar = document.createElement('img');
@@ -119,7 +121,7 @@
 
       if (person.active_badge) {
         const badge = document.createElement('img');
-        badge.className = 'stats-avatar-badge';
+        badge.className = 'stats-avatar-badge ' + getBadgeRarityClass(person.active_badge);
         badge.alt = person.badge_name || 'Активный бейдж';
         badge.title = person.badge_name || 'Активный бейдж';
         badge.loading = 'lazy';
@@ -168,6 +170,13 @@
   let sessionToken = null;
   let telegramUser = null;
   let currentUserKey = 'guest';
+
+  function getBadgeRarityClass(code) {
+    if (['promoter_first_round','recruit_100','daily_invite_10','daily_points_100'].includes(code)) return 'rarity-rainbow';
+    if (code === 'hult_crown') return 'rarity-gold';
+    if (['owner','creator'].includes(code)) return 'rarity-silver';
+    return '';
+  }
 
   function setBadgeImage(img, code) {
     const encodedCode = encodeURIComponent(code);
