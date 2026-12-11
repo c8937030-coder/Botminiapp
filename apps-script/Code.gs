@@ -8,7 +8,8 @@ const ROUTES = {
   stats:        { method: "get",  path: "/api/rekbot/miniapp/stats" },
   participants: { method: "get",  path: "/api/rekbot/miniapp/participants" },
   profile:      { method: "post", path: "/api/rekbot/miniapp/profile" },
-  avatar:       { method: "get",  path: "/api/rekbot/miniapp/avatar" }
+  avatar:       { method: "get",  path: "/api/rekbot/miniapp/avatar" },
+  bot_name:     { method: "post", path: "/api/rekbot/miniapp/bot-name" }
 };
 
 const GITHUB_OWNER = "c8937030-coder";
