@@ -267,11 +267,12 @@
       throw new Error('Сервер вернул некорректный список достижений.');
     }
     const sourceBadges = data.badges.slice();
-    // Keep the built-in "Владелец" badge visible even if the API omits its
-    // secret entry for a user who has not unlocked it yet.
-    if (!sourceBadges.some(item => item.code === 'owner')) {
+    // The owner-only badge is always present for the actual bot owner,
+    // but is never injected into other users' collections.
+    const isBotOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
+    if (isBotOwner && !sourceBadges.some(item => item.code === 'owner')) {
       const ownerMeta = (window.BADGES_DATA || []).find(item => item.code === 'owner');
-      if (ownerMeta) sourceBadges.push({...ownerMeta, owned: false, active: false, locked: true});
+      if (ownerMeta) sourceBadges.push({...ownerMeta, owned: true, active: false, locked: false, secret: false});
     }
     const badges = sourceBadges.map(item => ({
       code: String(item.code || ''),
@@ -312,7 +313,7 @@
       }
       categories = Array.from(grouped, ([name, items]) => ({name, badges: items}));
     }
-    const ownerBadge = badges.find(item => item.code === 'owner');
+    const ownerBadge = isBotOwner ? badges.find(item => item.code === 'owner') : null;
     if (ownerBadge && !categories.some(category => category.badges.some(item => item.code === 'owner'))) {
       let adminCategory = categories.find(category => category.name === 'Админ');
       if (!adminCategory) {
@@ -448,14 +449,14 @@
 
     for (const category of currentData.categories) {
       const groupBadges = category.badges.filter(badge =>
-        (!badge.is_past || badge.owned) && (!badge.secret || badge.owned || badge.code === 'owner')
+        (!badge.is_past || badge.owned) && (!badge.secret || badge.owned)
       );
       if (!groupBadges.length) continue;
 
       // Секретная и административная категории скрыты,
       // пока пользователь не получил хотя бы один бейдж из группы.
       if ((category.name === 'Секретные' || category.name === 'Админ') &&
-          !groupBadges.some(badge => badge.owned || badge.code === 'owner')) continue;
+          !groupBadges.some(badge => badge.owned)) continue;
 
       const section = document.createElement('section');
       section.className = 'category';
