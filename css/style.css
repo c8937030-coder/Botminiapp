@@ -602,3 +602,7 @@ html[data-theme="light"] .stats-first-place .stats-points{color:#453719!importan
 .settings-gear svg .gear-body{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 html[data-theme="light"] .settings-gear{background:#fff!important;color:#5d527b!important;border-color:#d6d0e4!important}
 @media(max-width:430px){.settings-gear{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}}
+
+
+/* Statistics: move nicknames slightly right and make them bold. */
+.stats-name{margin-left:10px;font-weight:800!important}
