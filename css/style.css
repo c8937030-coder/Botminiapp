@@ -101,7 +101,7 @@
 .lore-block p{color:#c0bbd1}
 /* Keep the collection tiles at their previous, compact size. */
 .badge-tile{aspect-ratio:auto;min-height:0}
-.badge-art-frame{width:68px;height:68px;max-width:68px;max-height:68px;flex:0 0 68px}
+.badge-art-frame{width:100%;height:100%;max-width:68px;max-height:68px;flex:0 0 auto}
 .badge-art-frame img{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){
   .profile-avatar{width:58px;height:58px;flex-basis:58px}
