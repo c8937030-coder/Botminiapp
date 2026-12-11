@@ -187,7 +187,10 @@
       });
       if (botAvatarEdit) botAvatarEdit.hidden = !(profile.is_bot && currentUserKey === '8318167529');
     } catch (error) {
-      statsProfileRank.textContent = CONNECTION_ERROR_TEXT;
+      console.error('Не удалось загрузить профиль Mini App:', error);
+      statsProfileRank.textContent = error && error.message
+        ? 'Не удалось загрузить профиль: ' + error.message
+        : CONNECTION_ERROR_TEXT;
     }
   }
 
