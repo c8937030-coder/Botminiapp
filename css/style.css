@@ -193,7 +193,7 @@
 @media(max-width:430px){
  .profile-avatar{width:52px;height:52px;flex-basis:52px}
  .profile-copy strong{font-size:36px;max-width:54vw}
- .badge-grid{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:8px;row-gap:10px}
- .badge-art-frame{width:46px;height:46px;min-width:46px;min-height:46px;max-width:46px;max-height:46px;flex-basis:46px}
+ .badge-grid{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:6px;row-gap:10px}
+ .badge-art-frame{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;flex-basis:44px}
  .badge-tile .earned-dot{right:calc(50% - 25px);top:calc(50% - 25px)}
 }
