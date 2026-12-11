@@ -714,3 +714,16 @@ html[data-theme="light"] .participant-role{color:#65558e}
 .profile-active-badge-name{margin:7px 0 0!important;color:#c9bfff!important;font-size:12px!important;font-weight:750}
 .profile-active-badge-name[hidden]{display:none!important}
 html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
+
+
+/* Rarity is a thin outline only; do not paint a solid disk behind badge art. */
+.badge-art-frame{background:transparent!important;padding:1px!important;box-shadow:none!important}
+.badge-tile.rarity-rainbow .badge-art-frame{background:conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65)!important;padding:1px!important}
+.badge-tile.rarity-gold .badge-art-frame{background:linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511)!important;padding:1px!important}
+.badge-tile.rarity-silver .badge-art-frame{background:linear-gradient(135deg,#e8e8f0,#777789,#d8d8e2,#777789)!important;padding:1px!important}
+.badge-art-frame img{background:transparent!important}
+.badge-art-frame.badge-art-fallback{background:linear-gradient(135deg,#e8e8f0,#777789,#d8d8e2,#777789)!important;padding:1px!important}
+.profile-pin.rarity-rainbow,.profile-pin.rarity-gold,.profile-pin.rarity-silver{padding:1px!important;border-radius:50%;background:conic-gradient(#c9c9d4,#777789,#e8e8f0,#777789,#c9c9d4)!important}
+.profile-pin.rarity-rainbow{background:conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65)!important}
+.profile-pin.rarity-gold{background:linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511)!important}
+.profile-pin img.badge-art-fallback,.stats-profile-badge.badge-art-fallback,.stats-avatar-badge.badge-art-fallback{background:transparent!important;border:1px solid #c9c9d4!important;padding:1px!important;object-fit:contain}
