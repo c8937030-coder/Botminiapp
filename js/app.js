@@ -26,6 +26,12 @@
   const navButtons = Array.from(document.querySelectorAll('[data-view-target]'));
   const collectionView = document.getElementById('collection-view');
   const statsView = document.getElementById('stats-view');
+  const settingsView = document.getElementById('settings-view');
+  const settingsGear = document.getElementById('settings-gear');
+  const themeSelect = document.getElementById('theme-select');
+  const languageSelect = document.getElementById('language-select');
+  const animationsToggle = document.getElementById('animations-toggle');
+  const settingsReset = document.getElementById('settings-reset');
   const statsList = document.getElementById('stats-list');
   const statsSummary = document.getElementById('stats-summary');
   let statsLoaded = false;
@@ -72,10 +78,39 @@
     });
   }
 
+  const settingDefaults = {theme:'dark', language:'ru', animations:true};
+  const translations = {
+    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика'},
+    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics'}
+  };
+  function readSettings(){try{return {...settingDefaults,...JSON.parse(localStorage.getItem('adminratingbot_settings')||'{}')}}catch(_){return {...settingDefaults}}}
+  let appSettings = readSettings();
+  function applyTheme(){
+    const theme=appSettings.theme==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):appSettings.theme;
+    document.documentElement.dataset.theme=theme;
+    document.documentElement.classList.toggle('no-animations',!appSettings.animations);
+  }
+  function applyLanguage(){
+    const lang=translations[appSettings.language]?appSettings.language:'ru';
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-i18n]').forEach(node=>{const key=node.dataset.i18n;if(translations[lang][key])node.textContent=translations[lang][key]});
+    if(settingsGear){settingsGear.setAttribute('aria-label',translations[lang].settingsTitle);settingsGear.title=translations[lang].settingsTitle}
+  }
+  function saveSettings(){try{localStorage.setItem('adminratingbot_settings',JSON.stringify(appSettings))}catch(_){}applyTheme();applyLanguage()}
+  if(themeSelect)themeSelect.value=appSettings.theme;
+  if(languageSelect)languageSelect.value=appSettings.language;
+  if(animationsToggle)animationsToggle.checked=appSettings.animations;
+  applyTheme();applyLanguage();
+  if(themeSelect)themeSelect.addEventListener('change',()=>{appSettings.theme=themeSelect.value;saveSettings()});
+  if(languageSelect)languageSelect.addEventListener('change',()=>{appSettings.language=languageSelect.value;saveSettings()});
+  if(animationsToggle)animationsToggle.addEventListener('change',()=>{appSettings.animations=animationsToggle.checked;saveSettings()});
+  if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;saveSettings()});
   function switchView(view) {
     const showStats = view === 'stats';
-    if (collectionView) collectionView.hidden = showStats;
+    const showSettings = view === 'settings';
+    if (collectionView) collectionView.hidden = showStats || showSettings;
     if (statsView) statsView.hidden = !showStats;
+    if (settingsView) settingsView.hidden = !showSettings;
     navButtons.forEach(button => {
       const active = button.dataset.viewTarget === view;
       button.classList.toggle('active', active);
@@ -83,6 +118,7 @@
     });
     if (showStats && !statsLoaded) loadStats();
   }
+  if(settingsGear)settingsGear.addEventListener('click',()=>switchView(settingsView && !settingsView.hidden?'collection':'settings'));
 
   function renderStats(participants) {
     if (!statsList) return;
