@@ -606,3 +606,8 @@ html[data-theme="light"] .settings-gear{background:#fff!important;color:#5d527b!
 
 /* Statistics: move nicknames slightly right and make them bold. */
 .stats-name{margin-left:10px;font-weight:800!important}
+
+
+/* Restore a more readable active-badge icon size in the leaderboard. */
+.stats-avatar-badge{width:20px!important;height:20px!important;right:-2px!important;bottom:-2px!important}
+@media(max-width:430px){.stats-avatar-badge{width:18px!important;height:18px!important;right:-2px!important;bottom:-2px!important}}
