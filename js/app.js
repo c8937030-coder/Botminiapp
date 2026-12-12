@@ -380,7 +380,8 @@
       return;
     }
     if (participantsSummary) participantsSummary.textContent = participants.length + ' участников чата';
-    participants.forEach(person => {
+    // Keep human participants first and move bot accounts to the bottom.
+    [...participants].sort((a, b) => Number(Boolean(a.is_bot)) - Number(Boolean(b.is_bot))).forEach(person => {
       const row = document.createElement('article');
       row.className = 'stats-row participant-row';
       const avatarWrap = document.createElement('button');
