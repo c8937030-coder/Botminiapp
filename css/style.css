@@ -1143,3 +1143,17 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
 #profile-pin.rarity-silver img {
   border-radius:50%!important;
 }
+
+
+/* The active badge beside the user's profile name uses a 1px rarity ring. */
+#profile-pin.rarity-rainbow,
+#profile-pin.rarity-gold,
+#profile-pin.rarity-silver {
+  border-width:1px!important;
+}
+#profile-pin.rarity-rainbow img,
+#profile-pin.rarity-gold img,
+#profile-pin.rarity-silver img {
+  width:calc(100% - 2px)!important;
+  height:calc(100% - 2px)!important;
+}
