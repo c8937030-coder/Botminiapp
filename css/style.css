@@ -1052,3 +1052,27 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
   width: calc(100% - 2px) !important;
   height: calc(100% - 2px) !important;
 }
+
+
+/* Special rarity badges: show only a thin colored ring, not an oversized disk. */
+.badge-tile.rarity-rainbow .badge-art-frame,
+.badge-tile.rarity-gold .badge-art-frame,
+.badge-tile.rarity-silver .badge-art-frame {
+  box-sizing: border-box !important;
+  padding: 1px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+.badge-tile.rarity-rainbow .badge-art-frame img,
+.badge-tile.rarity-gold .badge-art-frame img,
+.badge-tile.rarity-silver .badge-art-frame img {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  object-fit: cover !important;
+}
