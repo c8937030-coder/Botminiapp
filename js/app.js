@@ -312,23 +312,34 @@
     'Если ты видишь это достижение — значит ты сам его и придумал.':'If you can see this achievement, you came up with it yourself.',
     'Получите первое место в Неделе рекрутинга 2026.':'Take first place in Recruitment Week 2026.'
   };
+  const russianText = Object.fromEntries(Object.entries(englishText).map(([ru, en]) => [en, ru]));
   function translateText(value) {
     const source = String(value == null ? '' : value);
-    if (appSettings.language !== 'en') return source;
     const trimmed = source.trim();
-    if (englishText[trimmed]) return source.replace(trimmed, englishText[trimmed]);
-    let match = trimmed.match(/^(\d+) участников чата$/);
-    if (match) return match[1] + (match[1] === '1' ? ' chat participant' : ' chat participants');
-    match = trimmed.match(/^(\d+) участников$/);
-    if (match) return match[1] + (match[1] === '1' ? ' participant' : ' participants');
-    match = trimmed.match(/^(\d+) \/ (\d+) получено$/);
-    if (match) return match[1] + ' / ' + match[2] + ' unlocked';
-    match = trimmed.match(/^Место в рейтинге: (.+)$/);
-    if (match) return 'Rank: ' + match[1];
+    if (appSettings.language === 'en') {
+      if (englishText[trimmed]) return source.replace(trimmed, englishText[trimmed]);
+      let match = trimmed.match(/^(\d+) участников чата$/);
+      if (match) return match[1] + (match[1] === '1' ? ' chat participant' : ' chat participants');
+      match = trimmed.match(/^(\d+) участников$/);
+      if (match) return match[1] + (match[1] === '1' ? ' participant' : ' participants');
+      match = trimmed.match(/^(\d+) \/ (\d+) получено$/);
+      if (match) return match[1] + ' / ' + match[2] + ' unlocked';
+      match = trimmed.match(/^Место в рейтинге: (.+)$/);
+      if (match) return 'Rank: ' + match[1];
+    } else {
+      if (russianText[trimmed]) return source.replace(trimmed, russianText[trimmed]);
+      let match = trimmed.match(/^(\d+) chat participants?$/);
+      if (match) return match[1] + ' участников чата';
+      match = trimmed.match(/^(\d+) participants?$/);
+      if (match) return match[1] + ' участников';
+      match = trimmed.match(/^(\d+) \/ (\d+) unlocked$/);
+      if (match) return match[1] + ' / ' + match[2] + ' получено';
+      match = trimmed.match(/^Rank: (.+)$/);
+      if (match) return 'Место в рейтинге: ' + match[1];
+    }
     return source;
   }
   function translateVisibleDom() {
-    if (appSettings.language !== 'en') return;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -374,7 +385,7 @@
   if(animationsToggle)animationsToggle.checked=appSettings.animations;
   applyTheme();applyLanguage();
   const languageObserver = new MutationObserver(() => {
-    if (appSettings.language === 'en') translateVisibleDom();
+    translateVisibleDom();
   });
   languageObserver.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['aria-label','title','placeholder','alt']});
   if(themeSelect)themeSelect.addEventListener('change',()=>{appSettings.theme=themeSelect.value;saveSettings()});
