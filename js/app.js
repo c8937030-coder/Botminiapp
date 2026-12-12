@@ -68,7 +68,7 @@
   }
 
   function fallbackAvatar(name) {
-    const initial = Array.from(String(name || 'Участник').trim()).find(char => /[\\p{L}\\p{N}]/u.test(char)) || 'У';
+    const initial = Array.from(String(name || 'Участник').trim()).find(char => /[\p{L}\p{N}]/u.test(char)) || 'У';
     const safeInitial = initial.replace(/[&<>"']/g, '');
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#29263d"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" fill="#eee9ff">' + safeInitial + '</text></svg>';
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -176,9 +176,9 @@
       profileCache.set(cacheKey, {data: profile, savedAt: Date.now()});
       openedProfile = profile;
       if (String(currentUserKey) === cacheKey && profile.avatar_data_uri) applyHeaderAvatar(profile.avatar_data_uri);
-      statsProfileName.textContent = profile.name || 'Участник';
+      statsProfileName.textContent = getPersonName(profile);
       statsProfileRank.textContent = profile.is_bot ? 'Профиль бота' : profile.is_self ? 'Твой профиль' : (fallbackPerson && fallbackPerson.rank ? 'Место в рейтинге: ' + fallbackPerson.rank : 'Администратор чата');
-      statsProfileAvatar.alt = 'Аватар ' + (profile.name || 'участника');
+      statsProfileAvatar.alt = 'Аватар ' + getPersonName(profile);
       if (profile.is_bot) {
         setBotAvatarImage(statsProfileAvatar, profile.avatar_data_uri);
       } else {
