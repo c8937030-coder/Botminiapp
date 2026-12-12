@@ -1183,13 +1183,9 @@ html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-g
 }
 
 
-/* Keep the selected badge panel the same size for earned and locked badges. */
-.selected-card .badge-action{
-  position:absolute;
-  right:28px;
-  bottom:25px;
-  margin-top:0;
-}
-@media(max-width:430px){
-  .selected-card .badge-action{right:13px;bottom:15px}
+/* Give locked badge details the same reserved action space as earned badges. */
+.selected-card:has(#badge-action[hidden]) .selected-content::after{
+  content:"";
+  display:block;
+  height:49px;
 }
