@@ -243,6 +243,110 @@
     ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика',participants:'Участники'},
     en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
   };
+  const englishText = {
+    'Аватар':'Avatar','Аватар выбранного достижения':'Selected achievement badge',
+    'Загрузка профиля…':'Loading profile…','Подключаем Telegram…':'Connecting to Telegram…',
+    'Настройки':'Settings','Настрой интерфейс под себя':'Customize your interface',
+    'Внешний вид':'Appearance','Тема оформления':'Theme','Тёмная':'Dark','Светлая':'Light','Как в системе':'System',
+    'Язык':'Language','Эффекты':'Effects','Анимации интерфейса':'Interface animations','Сбросить настройки':'Reset settings',
+    'Достижения':'Achievements','Статистика':'Statistics','Участники':'Participants',
+    'Основное':'General','Наследие':'Legacy','Админ':'Admin','Секретные':'Secret',
+    'Подключение':'Loading','Получено':'Unlocked','Не получено':'Locked','АКТИВНО':'ACTIVE',
+    'Описание достижения.':'Achievement description.','Как получить достижение.':'How to unlock this achievement.',
+    'Управление артами':'Artwork management','Рейтинг участников':'Participant ranking','РЕЙТИНГ':'RANKING','ЧАТ':'CHAT',
+    'Администраторы чата':'Chat administrators','Закрыть':'Close','Участник':'Participant',
+    'Отображаемое имя бота':'Bot display name','Имя бота':'Bot name','Сохранить имя':'Save name','Изменить аватар бота':'Change bot avatar',
+    'Пригласил':'Invited','Зашло':'Joined','Баллы':'Points','Заходы':'Joins','Лучший рекорд':'Best record','Рекорд за день':'Daily record',
+    'Пока нет участников рейтинга':'No ranking participants yet','Загружаем рейтинг…':'Loading ranking…',
+    'Не удалось загрузить рейтинг. Попробуй открыть раздел ещё раз.':'Could not load the ranking. Try opening this section again.',
+    'В чате пока не найдены администраторы':'No chat administrators found yet','Загружаем участников чата…':'Loading chat participants…',
+    'Не удалось загрузить участников. Попробуй открыть раздел ещё раз.':'Could not load participants. Try opening this section again.',
+    'АДМИН':'ADMIN','БОТ':'BOT','Открыть свой профиль':'Open your profile',
+    'Имя должно содержать от 1 до 32 символов.':'The name must contain 1 to 32 characters.',
+    'Сохраняем имя бота…':'Saving bot name…','Изменять имя может только владелец Mini App.':'Only the Mini App owner can change the name.',
+    'Не удалось сохранить имя бота.':'Could not save the bot name.','Имя бота сохранено.':'Bot name saved.',
+    'Ошибка сохранения имени.':'Error saving the name.','Нужен PNG или JPG размером до 4 МБ.':'PNG or JPG image up to 4 MB required.',
+    'Загружаем общий аватар…':'Uploading shared avatar…','Не удалось прочитать изображение.':'Could not read the image.',
+    'Не удалось сохранить аватар. Проверь доступ владельца и настройки загрузки.':'Could not save the avatar. Check owner access and upload settings.',
+    'Аватар обновлён. Он появится у всех после обновления сайта.':'Avatar updated. It will appear for everyone after the site is refreshed.',
+    'Ошибка загрузки аватара.':'Avatar upload error.','Пользователь':'User','Пользователь Telegram':'Telegram user',
+    'Превышено время ожидания. Попробуйте ещё раз.':'Request timed out. Please try again.',
+    'Не удалось загрузить достижения. Попробуй открыть Mini App ещё раз.':'Could not load achievements. Try opening the Mini App again.',
+    'Нет подключения':'No connection','Не удалось загрузить достижения':'Could not load achievements',
+    'Нет подключения':'No connection','Сохраняю…':'Saving…','Не удалось сохранить':'Could not save',
+    'Синхронизация…':'Synchronizing…','В базе пока нет достижений для отображения.':'There are no achievements to display yet.',
+    'Снять активный бейдж':'Unequip badge','Активировать бейдж':'Equip badge','Бейдж':'Badge',
+    'Активный бейдж':'Active badge','Этот бейдж ещё не получен.':'You have not unlocked this badge yet.',
+    'Пользователь не найден в базе AdminRatingBot.':'User not found in the AdminRatingBot database.',
+    'Профиль этого пользователя недоступен.':'This user profile is unavailable.',
+    'Сессия Mini App истекла или у аккаунта нет доступа. Закрой и заново открой Mini App из Telegram.':'The Mini App session expired or this account has no access. Close and reopen the Mini App from Telegram.',
+    'Неизвестный запрос Mini App.':'Unknown Mini App request.','Некорректные данные запроса Mini App.':'Invalid Mini App request data.',
+    'Render вернул некорректный ответ.':'Render returned an invalid response.',
+    'Google Apps Script вернул некорректный ответ.':'Google Apps Script returned an invalid response.',
+    'Ошибка API AdminRatingBot':'AdminRatingBot API error',
+    'не определена':'unknown','SDK Telegram не загрузился на странице.':'Telegram SDK did not load on the page.',
+    'SDK загружен, но объект WebApp отсутствует.':'SDK loaded, but the WebApp object is missing.',
+    'Объект WebApp есть, но initData пустой.':'WebApp object exists, but initData is empty.',
+    'Диагностика входа:':'Login diagnostics:','Платформа:':'Platform:','Версия:':'Version:',
+    'Это поможет определить, что именно не передаёт Telegram.':'This will help identify what Telegram is not providing.',
+    'Render не выдал токен входа. Проверь обновление rek26bot.py на Render.':'Render did not issue an authentication token. Check the rek26bot.py deployment on Render.',
+    'Сервер вернул некорректный список достижений.':'The server returned an invalid achievement list.',
+    'Достижение':'Achievement','Получено':'Unlocked','Не получено':'Locked',
+    'Младший промоутер':'Junior Promoter','Люди!':'People!','Овердрайв':'Overdrive','Первый круг':'First Lap',
+    'Пополнение':'Reinforcements','Стонкс':'Stonks','Инфекция':'Infection','Хорошая смена':'Good Shift',
+    'Абсолютный рекорд':'Absolute Record','Выработка':'Productivity','Фабрика':'Factory','Не проходите мимо':'Don’t Walk Past',
+    'Владелец':'Owner','Создатель':'Creator',
+    'Получите 100 баллов.':'Earn 100 points.','Получите 200 баллов.':'Earn 200 points.','Получите 500 баллов.':'Earn 500 points.',
+    'Получите 1000 баллов.':'Earn 1,000 points.','Приведи 10 человек.':'Invite 10 people.','Приведи 25 человек.':'Invite 25 people.',
+    'Приведи 50 человек.':'Invite 50 people.','Приведи 100 человек.':'Invite 100 people.','Получи 50 баллов за сутки.':'Earn 50 points in one day.',
+    'Получи 100 баллов за сутки.':'Earn 100 points in one day.','Приведи 5 человек за сутки.':'Invite 5 people in one day.',
+    'Приведи 10 человек за сутки.':'Invite 10 people in one day.',
+    'А когда зарплата?':'And where’s the paycheck?','Работать работать и ещё раз работать':'Work, work, and work some more',
+    'Я не чувствую своих пальцев':'I can’t feel my fingers','Они приёмные':'They’re adopted',
+    'Чем больше тем больше':'The more, the merrier','Хорошо что мне их считать не надо':'Good thing I don’t have to count them',
+    'О боже, здесь столько...':'Oh my, there are so many…','Сегодня в ударе':'On fire today',
+    'Превзошёл сам себя':'Outdid yourself','Старания не напрасны':'Hard work pays off',
+    'Биологическое производство':'Biological production','Сколько их здесь?':'How many are there?',
+    'Стань владельцом канала.':'Become the channel owner.','Что-то твой подвалыш с ботом разбунтовался...':'Looks like your little bot basement has started a rebellion…',
+    'Ты сам себе его выдал 🤷‍♂️.':'You awarded it to yourself 🤷‍♂️.',
+    'Если ты видишь это достижение — значит ты сам его и придумал.':'If you can see this achievement, you came up with it yourself.',
+    'Получите первое место в Неделе рекрутинга 2026.':'Take first place in Recruitment Week 2026.'
+  };
+  function translateText(value) {
+    const source = String(value == null ? '' : value);
+    if (appSettings.language !== 'en') return source;
+    if (englishText[source]) return englishText[source];
+    let match = source.match(/^(\\d+) участников чата$/);
+    if (match) return match[1] + (match[1] === '1' ? ' chat participant' : ' chat participants');
+    match = source.match(/^(\\d+) участников$/);
+    if (match) return match[1] + (match[1] === '1' ? ' participant' : ' participants');
+    match = source.match(/^(\\d+) \/ (\\d+) получено$/);
+    if (match) return match[1] + ' / ' + match[2] + ' unlocked';
+    match = source.match(/^Место в рейтинге: (.+)$/);
+    if (match) return 'Rank: ' + match[1];
+    return source;
+  }
+  function translateVisibleDom() {
+    if (appSettings.language !== 'en') return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const parent = node.parentElement;
+      if (!parent || parent.closest('.stats-name, #profile-name, #stats-profile-name, #bot-name-input')) return;
+      const translated = translateText(node.nodeValue);
+      if (translated !== node.nodeValue) node.nodeValue = translated;
+    });
+    document.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(node => {
+      ['aria-label','title','placeholder','alt'].forEach(attr => {
+        if (node.hasAttribute(attr)) {
+          const value = node.getAttribute(attr);
+          const translated = translateText(value);
+          if (translated !== value) node.setAttribute(attr, translated);
+        }
+      });
+    });
+  }
   function readSettings(){try{return {...settingDefaults,...JSON.parse(localStorage.getItem('adminratingbot_settings')||'{}')}}catch(_){return {...settingDefaults}}}
   let appSettings = readSettings();
   function applyTheme(){
@@ -260,6 +364,7 @@
     const lang=translations[appSettings.language]?appSettings.language:'ru';
     document.documentElement.lang=lang;
     document.querySelectorAll('[data-i18n]').forEach(node=>{const key=node.dataset.i18n;if(translations[lang][key])node.textContent=translations[lang][key]});
+    translateVisibleDom();
     if(settingsGear){settingsGear.setAttribute('aria-label',translations[lang].settingsTitle);settingsGear.title=translations[lang].settingsTitle}
   }
   function saveSettings(){try{localStorage.setItem('adminratingbot_settings',JSON.stringify(appSettings))}catch(_){}applyTheme();applyLanguage()}
@@ -267,6 +372,10 @@
   if(languageSelect)languageSelect.value=appSettings.language;
   if(animationsToggle)animationsToggle.checked=appSettings.animations;
   applyTheme();applyLanguage();
+  const languageObserver = new MutationObserver(() => {
+    if (appSettings.language === 'en') translateVisibleDom();
+  });
+  languageObserver.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['aria-label','title','placeholder','alt']});
   if(themeSelect)themeSelect.addEventListener('change',()=>{appSettings.theme=themeSelect.value;saveSettings()});
   if(languageSelect)languageSelect.addEventListener('change',()=>{appSettings.language=languageSelect.value;saveSettings()});
   if(animationsToggle)animationsToggle.addEventListener('change',()=>{appSettings.animations=animationsToggle.checked;saveSettings()});
