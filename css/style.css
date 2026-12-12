@@ -1015,3 +1015,40 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
   outline:none;
 }
 .bot-management input:focus{border-color:#a88bff}
+
+
+/* Special badge rarity is a narrow colored ring, not an oversized filled disk. */
+.badge-tile.rarity-rainbow .badge-art-frame,
+.badge-tile.rarity-gold .badge-art-frame,
+.badge-tile.rarity-silver .badge-art-frame {
+  padding: 1px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+.badge-tile.rarity-rainbow .badge-art-frame img,
+.badge-tile.rarity-gold .badge-art-frame img,
+.badge-tile.rarity-silver .badge-art-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+#profile-pin.rarity-rainbow,
+#profile-pin.rarity-gold,
+#profile-pin.rarity-silver,
+.stats-avatar-badge.rarity-rainbow,
+.stats-avatar-badge.rarity-gold,
+.stats-avatar-badge.rarity-silver,
+.stats-profile-badge.rarity-rainbow,
+.stats-profile-badge.rarity-gold,
+.stats-profile-badge.rarity-silver {
+  padding: 1px !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+#profile-pin.rarity-rainbow img,
+#profile-pin.rarity-gold img,
+#profile-pin.rarity-silver img {
+  width: calc(100% - 2px) !important;
+  height: calc(100% - 2px) !important;
+}
