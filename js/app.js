@@ -39,6 +39,8 @@
   const statsSummary = document.getElementById('stats-summary');
   let statsLoaded = false;
   let participantsLoaded = false;
+  let appInitialized = false;
+  let currentView = 'collection';
   const statsProfileModal = document.getElementById('stats-profile-modal');
   const profileUploadMessage = document.getElementById('profile-upload-message');
   const botAvatarEdit = document.getElementById('bot-avatar-edit');
@@ -270,6 +272,7 @@
   if(animationsToggle)animationsToggle.addEventListener('change',()=>{appSettings.animations=animationsToggle.checked;saveSettings()});
   if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;saveSettings()});
   function switchView(view) {
+    currentView = view;
     const showStats = view === 'stats';
     const showParticipants = view === 'participants';
     const showSettings = view === 'settings';
@@ -282,6 +285,9 @@
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    // Do not start section requests while authentication and the initial badge
+    // data request are still running through the same Apps Script frame.
+    if (!appInitialized) return;
     if (showStats && !statsLoaded) loadStats();
     if (showParticipants && !participantsLoaded) loadParticipants();
   }
@@ -360,7 +366,7 @@
       statsList.replaceChildren();
       const notice = document.createElement('p');
       notice.className = 'stats-message';
-      notice.textContent = CONNECTION_ERROR_TEXT;
+      notice.textContent = error && error.message ? error.message : 'Не удалось загрузить рейтинг. Попробуй открыть раздел ещё раз.';
       statsList.appendChild(notice);
     }
   }
@@ -430,7 +436,7 @@
       participantsList.replaceChildren();
       const notice = document.createElement('p');
       notice.className = 'stats-message';
-      notice.textContent = CONNECTION_ERROR_TEXT;
+      notice.textContent = error && error.message ? error.message : 'Не удалось загрузить участников. Попробуй открыть раздел ещё раз.';
       participantsList.appendChild(notice);
     }
   }
@@ -626,13 +632,13 @@
     currentUserKey = user && user.id ? String(user.id) : 'guest';
   }
 
-  const CONNECTION_ERROR_TEXT = 'Не удалось подключиться. Включите или отключите VPN.';
+  const CONNECTION_ERROR_TEXT = 'Не удалось подключиться за отведённое время ожидания. Попробуй открыть раздел ещё раз.';
 
-  function showError() {
+  function showError(error) {
     ui.categories.replaceChildren();
     const notice = document.createElement('div');
     notice.className = 'access-notice';
-    notice.textContent = CONNECTION_ERROR_TEXT;
+    notice.textContent = error && error.message ? error.message : 'Не удалось загрузить достижения. Попробуй открыть Mini App ещё раз.';
     ui.categories.appendChild(notice);
     ui.count.textContent = 'Нет подключения';
     ui.state.textContent = 'Нет подключения';
@@ -705,7 +711,7 @@
     const resultPromise = new Promise((resolve, reject) => {
       const timeout = setTimeout(() => {
         bridgePending.delete(id);
-        reject(new Error('Сервер не ответил за 90 секунд. Возможно, Render запускается после простоя. Попробуй открыть раздел ещё раз.'));
+        reject(new Error(CONNECTION_ERROR_TEXT));
       }, 90000);
       bridgePending.set(id, {
         resolve: result => {
@@ -1162,9 +1168,12 @@
     try {
       await authenticate();
       await loadData();
+      appInitialized = true;
+      if (currentView === 'stats' && !statsLoaded) loadStats();
+      if (currentView === 'participants' && !participantsLoaded) loadParticipants();
     } catch (error) {
       ui.categories.classList.remove('is-loading');
-      showError();
+      showError(error);
     }
   }
 
