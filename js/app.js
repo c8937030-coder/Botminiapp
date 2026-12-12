@@ -245,7 +245,7 @@
   };
   const englishText = {
     'Аватар':'Avatar','Аватар выбранного достижения':'Selected achievement badge','Профиль Telegram':'Telegram profile','Разделы Mini App':'Mini App sections',
-    'Загрузка профиля…':'Loading profile…','Подключаем Telegram…':'Connecting to Telegram…',
+    'Загрузка профиля…':'Loading profile…','Загрузка профиля':'Loading profile','Подключаем Telegram…':'Connecting to Telegram…',
     'Настройки':'Settings','Настрой интерфейс под себя':'Customize your interface',
     'Внешний вид':'Appearance','Тема оформления':'Theme','Тёмная':'Dark','Светлая':'Light','Как в системе':'System',
     'Язык':'Language','Эффекты':'Effects','Анимации интерфейса':'Interface animations','Сбросить настройки':'Reset settings',
@@ -256,7 +256,7 @@
     'Управление артами':'Artwork management','Рейтинг участников':'Participant ranking','РЕЙТИНГ':'RANKING','ЧАТ':'CHAT',
     'Администраторы чата':'Chat administrators','Закрыть':'Close','Участник':'Participant','Твой профиль':'Your profile','Профиль бота':'Bot profile','Администратор чата':'Chat administrator','Загружаем статистику…':'Loading statistics…','Место в рейтинге':'Rank',
     'Отображаемое имя бота':'Bot display name','Имя бота':'Bot name','Сохранить имя':'Save name','Изменить аватар бота':'Change bot avatar',
-    'Пригласил':'Invited','Зашло':'Joined','Баллы':'Points','Заходы':'Joins','Лучший рекорд':'Best record','Рекорд за день':'Daily record',
+    'Пригласил':'Invited','Зашло':'Joined','Баллы':'Points','Заходы':'Joins','Лучший рекорд':'Best record','🏆 Лучший рекорд':'🏆 Best record','Рекорд за день':'Daily record','📅 Рекорд за день':'📅 Daily record',
     'Пока нет участников рейтинга':'No ranking participants yet','Загружаем рейтинг…':'Loading ranking…',
     'Не удалось загрузить рейтинг. Попробуй открыть раздел ещё раз.':'Could not load the ranking. Try opening this section again.',
     'В чате пока не найдены администраторы':'No chat administrators found yet','Загружаем участников чата…':'Loading chat participants…',
@@ -345,7 +345,7 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
       const parent = node.parentElement;
-      if (!parent || parent.closest('.stats-name, #profile-name, #stats-profile-name, #bot-name-input')) return;
+      if (!parent || parent.closest('.stats-name, #bot-name-input')) return;
       const translated = translateText(node.nodeValue);
       if (translated !== node.nodeValue) node.nodeValue = translated;
     });
