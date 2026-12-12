@@ -1181,3 +1181,15 @@ html[data-theme="light"] .stats-avatar-badge:not(.rarity-rainbow):not(.rarity-go
 html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) img {
   background: #fff !important;
 }
+
+
+/* Keep the selected badge panel the same size for earned and locked badges. */
+.selected-card .badge-action{
+  position:absolute;
+  right:28px;
+  bottom:25px;
+  margin-top:0;
+}
+@media(max-width:430px){
+  .selected-card .badge-action{right:13px;bottom:15px}
+}
