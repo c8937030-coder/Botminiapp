@@ -244,7 +244,7 @@
     en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
   };
   const englishText = {
-    'Аватар':'Avatar','Аватар выбранного достижения':'Selected achievement badge',
+    'Аватар':'Avatar','Аватар выбранного достижения':'Selected achievement badge','Профиль Telegram':'Telegram profile','Разделы Mini App':'Mini App sections',
     'Загрузка профиля…':'Loading profile…','Подключаем Telegram…':'Connecting to Telegram…',
     'Настройки':'Settings','Настрой интерфейс под себя':'Customize your interface',
     'Внешний вид':'Appearance','Тема оформления':'Theme','Тёмная':'Dark','Светлая':'Light','Как в системе':'System',
@@ -254,7 +254,7 @@
     'Подключение':'Loading','Получено':'Unlocked','Не получено':'Locked','АКТИВНО':'ACTIVE',
     'Описание достижения.':'Achievement description.','Как получить достижение.':'How to unlock this achievement.',
     'Управление артами':'Artwork management','Рейтинг участников':'Participant ranking','РЕЙТИНГ':'RANKING','ЧАТ':'CHAT',
-    'Администраторы чата':'Chat administrators','Закрыть':'Close','Участник':'Participant',
+    'Администраторы чата':'Chat administrators','Закрыть':'Close','Участник':'Participant','Твой профиль':'Your profile','Профиль бота':'Bot profile','Администратор чата':'Chat administrator','Загружаем статистику…':'Loading statistics…','Место в рейтинге':'Rank',
     'Отображаемое имя бота':'Bot display name','Имя бота':'Bot name','Сохранить имя':'Save name','Изменить аватар бота':'Change bot avatar',
     'Пригласил':'Invited','Зашло':'Joined','Баллы':'Points','Заходы':'Joins','Лучший рекорд':'Best record','Рекорд за день':'Daily record',
     'Пока нет участников рейтинга':'No ranking participants yet','Загружаем рейтинг…':'Loading ranking…',
@@ -316,13 +316,13 @@
     const source = String(value == null ? '' : value);
     if (appSettings.language !== 'en') return source;
     if (englishText[source]) return englishText[source];
-    let match = source.match(/^(\\d+) участников чата$/);
+    let match = trimmed.match(/^(\\d+) участников чата$/);
     if (match) return match[1] + (match[1] === '1' ? ' chat participant' : ' chat participants');
-    match = source.match(/^(\\d+) участников$/);
+    match = trimmed.match(/^(\\d+) участников$/);
     if (match) return match[1] + (match[1] === '1' ? ' participant' : ' participants');
-    match = source.match(/^(\\d+) \/ (\\d+) получено$/);
+    match = trimmed.match(/^(\\d+) \/ (\\d+) получено$/);
     if (match) return match[1] + ' / ' + match[2] + ' unlocked';
-    match = source.match(/^Место в рейтинге: (.+)$/);
+    match = trimmed.match(/^Место в рейтинге: (.+)$/);
     if (match) return 'Rank: ' + match[1];
     return source;
   }
