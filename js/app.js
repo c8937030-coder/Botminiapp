@@ -632,7 +632,7 @@
     currentUserKey = user && user.id ? String(user.id) : 'guest';
   }
 
-  const CONNECTION_ERROR_TEXT = 'Не удалось подключиться за отведённое время ожидания. Попробуй открыть раздел ещё раз.';
+  const CONNECTION_ERROR_TEXT = 'Превышено время ожидания. Попробуйте ещё раз.';
 
   function showError(error) {
     ui.categories.replaceChildren();
@@ -824,8 +824,6 @@
     sessionToken = result.token;
     if (tg.ready) tg.ready();
     if (tg.expand) tg.expand();
-    // Cache a stable server-side avatar even if Telegram's temporary photo_url works.
-    loadServerAvatar().catch(() => {});
   }
 
   function userPhotoAvailable(user) {
@@ -1168,6 +1166,9 @@
     try {
       await authenticate();
       await loadData();
+      // Load the Telegram avatar after the initial badge request so both
+      // requests do not compete for the single Apps Script bridge iframe.
+      await loadServerAvatar().catch(() => {});
       appInitialized = true;
       if (currentView === 'stats' && !statsLoaded) loadStats();
       if (currentView === 'participants' && !participantsLoaded) loadParticipants();
