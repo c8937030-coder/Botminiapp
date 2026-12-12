@@ -315,12 +315,13 @@
   function translateText(value) {
     const source = String(value == null ? '' : value);
     if (appSettings.language !== 'en') return source;
-    if (englishText[source]) return englishText[source];
-    let match = trimmed.match(/^(\\d+) участников чата$/);
+    const trimmed = source.trim();
+    if (englishText[trimmed]) return source.replace(trimmed, englishText[trimmed]);
+    let match = trimmed.match(/^(\d+) участников чата$/);
     if (match) return match[1] + (match[1] === '1' ? ' chat participant' : ' chat participants');
-    match = trimmed.match(/^(\\d+) участников$/);
+    match = trimmed.match(/^(\d+) участников$/);
     if (match) return match[1] + (match[1] === '1' ? ' participant' : ' participants');
-    match = trimmed.match(/^(\\d+) \/ (\\d+) получено$/);
+    match = trimmed.match(/^(\d+) \/ (\d+) получено$/);
     if (match) return match[1] + ' / ' + match[2] + ' unlocked';
     match = trimmed.match(/^Место в рейтинге: (.+)$/);
     if (match) return 'Rank: ' + match[1];
