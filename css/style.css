@@ -1157,3 +1157,27 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
   width:calc(100% - 2px)!important;
   height:calc(100% - 2px)!important;
 }
+
+
+
+/* Light theme: ordinary badges get a subtle cool-grey edge around their white artwork. */
+html[data-theme="light"] .badge-tile:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) .badge-art-frame {
+  background: #d9d7df !important;
+  padding: 2px !important;
+  box-shadow: 0 2px 7px rgba(36,27,59,.10) !important;
+}
+html[data-theme="light"] .badge-tile:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) .badge-art-frame img {
+  background: #fff !important;
+}
+html[data-theme="light"] #profile-pin:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver),
+html[data-theme="light"] .profile-pin:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver),
+html[data-theme="light"] .stats-avatar-badge:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver),
+html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) {
+  background: #d9d7df !important;
+}
+html[data-theme="light"] #profile-pin:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) img,
+html[data-theme="light"] .profile-pin:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) img,
+html[data-theme="light"] .stats-avatar-badge:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) img,
+html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-gold):not(.rarity-silver) img {
+  background: #fff !important;
+}
