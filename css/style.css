@@ -1076,3 +1076,37 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
   background: transparent !important;
   object-fit: cover !important;
 }
+
+
+/* Restore the original 2px colored outline for special badges. Keep it as a ring around the artwork, not a larger filled disk. */
+.badge-tile.rarity-rainbow .badge-art-frame,
+.badge-tile.rarity-gold .badge-art-frame,
+.badge-tile.rarity-silver .badge-art-frame,
+.profile-pin.rarity-rainbow,
+.profile-pin.rarity-gold,
+.profile-pin.rarity-silver,
+#profile-pin.rarity-rainbow,
+#profile-pin.rarity-gold,
+#profile-pin.rarity-silver,
+.stats-avatar-badge.rarity-rainbow,
+.stats-avatar-badge.rarity-gold,
+.stats-avatar-badge.rarity-silver,
+.stats-profile-badge.rarity-rainbow,
+.stats-profile-badge.rarity-gold,
+.stats-profile-badge.rarity-silver {
+  box-sizing: border-box !important;
+  padding: 2px !important;
+  border-radius: 50% !important;
+}
+#profile-pin.rarity-rainbow img,
+#profile-pin.rarity-gold img,
+#profile-pin.rarity-silver img {
+  width: calc(100% - 4px) !important;
+  height: calc(100% - 4px) !important;
+}
+.badge-tile.rarity-rainbow .badge-art-frame img,
+.badge-tile.rarity-gold .badge-art-frame img,
+.badge-tile.rarity-silver .badge-art-frame img {
+  border-radius: 50% !important;
+  background: transparent !important;
+}
