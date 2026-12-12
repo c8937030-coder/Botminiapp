@@ -1110,3 +1110,36 @@ html[data-theme="light"] .profile-active-badge-name{color:#65558e!important}
   border-radius: 50% !important;
   background: transparent !important;
 }
+
+
+/* Rarity colors are true 2px circular borders.
+   Keep the inside dark while artwork loads; never show a full colored disk. */
+.badge-tile.rarity-rainbow .badge-art-frame,
+#profile-pin.rarity-rainbow,
+.stats-avatar-badge.rarity-rainbow,
+.stats-profile-badge.rarity-rainbow {
+  box-sizing:border-box!important;border:2px solid transparent!important;padding:0!important;border-radius:50%!important;
+  background:linear-gradient(#0b0b13,#0b0b13) padding-box,conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65) border-box!important;
+}
+.badge-tile.rarity-gold .badge-art-frame,
+#profile-pin.rarity-gold,
+.stats-avatar-badge.rarity-gold,
+.stats-profile-badge.rarity-gold {
+  box-sizing:border-box!important;border:2px solid transparent!important;padding:0!important;border-radius:50%!important;
+  background:linear-gradient(#0b0b13,#0b0b13) padding-box,linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511) border-box!important;
+}
+.badge-tile.rarity-silver .badge-art-frame,
+#profile-pin.rarity-silver,
+.stats-avatar-badge.rarity-silver,
+.stats-profile-badge.rarity-silver {
+  box-sizing:border-box!important;border:2px solid transparent!important;padding:0!important;border-radius:50%!important;
+  background:linear-gradient(#0b0b13,#0b0b13) padding-box,linear-gradient(135deg,#e8e8f0,#777789,#d8d8e2,#777789) border-box!important;
+}
+.badge-tile.rarity-rainbow .badge-art-frame img,
+.badge-tile.rarity-gold .badge-art-frame img,
+.badge-tile.rarity-silver .badge-art-frame img,
+#profile-pin.rarity-rainbow img,
+#profile-pin.rarity-gold img,
+#profile-pin.rarity-silver img {
+  border-radius:50%!important;
+}
