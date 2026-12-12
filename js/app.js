@@ -638,7 +638,7 @@
     ui.categories.replaceChildren();
     const notice = document.createElement('div');
     notice.className = 'access-notice';
-    notice.textContent = error && error.message ? error.message : 'Не удалось загрузить достижения. Попробуй открыть Mini App ещё раз.';
+    notice.textContent = typeof error === 'string' ? error : (error && error.message ? error.message : 'Не удалось загрузить достижения. Попробуй открыть Mini App ещё раз.');
     ui.categories.appendChild(notice);
     ui.count.textContent = 'Нет подключения';
     ui.state.textContent = 'Нет подключения';
