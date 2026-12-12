@@ -613,7 +613,6 @@
       try { cachedAvatar = localStorage.getItem('adminratingbot_avatar_' + String(user && user.id || 'guest')) || ''; } catch (_) {}
       avatar.src = cachedAvatar || (user && typeof user.photo_url === 'string' && /^https:\/\//i.test(user.photo_url)
         ? user.photo_url : fallback);
-        ? user.photo_url : fallback;
       avatar.onerror = () => {
         if (avatar.dataset.serverTried !== '1' && sessionToken) {
           avatar.dataset.serverTried = '1';
