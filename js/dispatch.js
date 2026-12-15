@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261215-owner-past-archive';
+    script.src = './js/app.js?v=20261215-category-order';
     document.body.appendChild(script);
   };
 
