@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
   <title>AdminRatingBot</title>
-  <link rel="stylesheet" href="./css/style.css?v=20261212-locked-panel-height">
+  <link rel="stylesheet" href="./css/style.css?v=20261215-owner-profile-original-ui">
 </head>
 <body>
   <main class="app-shell">
@@ -21,6 +21,7 @@
       <button type="button" class="view-switch-button active" data-view-target="collection" data-i18n="collection" aria-pressed="true">Достижения</button>
       <button type="button" class="view-switch-button" data-view-target="stats" data-i18n="stats" aria-pressed="false">Статистика</button>
       <button type="button" class="view-switch-button" data-view-target="participants" data-i18n="participants" aria-pressed="false">Участники</button>
+      <button type="button" class="view-switch-button" id="owner-profile-tab" data-view-target="profile" aria-pressed="false" hidden>Профиль</button>
     </nav>
     <section id="collection-view">
     <section class="selected-card" aria-live="polite" hidden>
@@ -65,6 +66,32 @@
         <span class="stats-live-mark">ЧАТ</span>
       </div>
       <div id="participants-list" class="stats-list" aria-live="polite"></div>
+    </section>
+    <section id="owner-profile-view" class="owner-profile-view" hidden>
+      <div class="stats-heading">
+        <div><h2>Профиль</h2><p id="owner-profile-status">Профиль QuestBot</p></div>
+        <span class="stats-live-mark">QUESTBOT</span>
+      </div>
+      <div class="owner-profile-hero">
+        <img id="owner-profile-avatar" class="owner-profile-avatar" alt="Аватар профиля">
+        <div class="owner-profile-identity">
+          <h3 id="owner-profile-name">Загрузка…</h3>
+          <p id="owner-profile-username">—</p>
+          <div class="owner-profile-id">Telegram ID <strong id="owner-profile-id">—</strong></div>
+        </div>
+      </div>
+      <div class="owner-profile-grid">
+        <div class="owner-profile-stat"><span>Баллы</span><strong id="owner-profile-points">—</strong></div>
+        <div class="owner-profile-stat"><span>Выполнено квестов</span><strong id="owner-profile-completed">—</strong></div>
+        <div class="owner-profile-stat"><span>Провалено квестов</span><strong id="owner-profile-failed">—</strong></div>
+        <div class="owner-profile-stat"><span>Роль</span><strong id="owner-profile-role">—</strong></div>
+        <div class="owner-profile-stat"><span>Достижения</span><strong id="owner-profile-badges">—</strong></div>
+        <div class="owner-profile-stat"><span>Подарки</span><strong id="owner-profile-gifts">—</strong></div>
+      </div>
+      <div class="owner-profile-active" id="owner-profile-active-row" hidden>
+        <img id="owner-profile-active-art" alt="">
+        <div><span>Активный бейдж</span><strong id="owner-profile-active-name"></strong></div>
+      </div>
     </section>
     <div id="stats-profile-modal" class="stats-profile-modal" role="dialog" aria-modal="true" aria-labelledby="stats-profile-name" hidden>
       <div class="stats-profile-panel">
