@@ -9,7 +9,10 @@ const ROUTES = {
   participants: { method: "get",  path: "/api/rekbot/miniapp/participants" },
   profile:      { method: "post", path: "/api/rekbot/miniapp/profile" },
   avatar:       { method: "get",  path: "/api/rekbot/miniapp/avatar" },
-  bot_name:     { method: "post", path: "/api/rekbot/miniapp/bot-name" }
+  bot_name:     { method: "post", path: "/api/rekbot/miniapp/bot-name" },
+  quest_data:   { method: "get",  path: "/api/rekbot/miniapp/quest-data" },
+  quest_preview:{ method: "post", path: "/api/rekbot/miniapp/quest-preview" },
+  quest_reroll: { method: "post", path: "/api/rekbot/miniapp/quest-reroll" }
 };
 
 const GITHUB_OWNER = "c8937030-coder";
