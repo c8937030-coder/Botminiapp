@@ -1432,3 +1432,112 @@ html.no-animations .settings-gear{transform:none!important}
   outline-offset:1px!important;
   box-shadow:0 0 9px #20d9c477!important;
 }
+
+/* Final rarity treatment: color is a narrow ring around the artwork, never a filled disk. */
+.badge-tile.rarity-white .badge-art-frame,
+.selected-art-wrap.rarity-white,
+#profile-pin.rarity-white,
+.profile-pin.rarity-white,
+.stats-avatar-badge.rarity-white,
+.stats-profile-badge.rarity-white,
+.owner-page-active-art.rarity-white,
+.owner-page-active-art-img.rarity-white {
+  box-sizing:border-box!important;
+  padding:2px!important;
+  border:0!important;
+  background:#f7f7fb!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.badge-tile.rarity-turquoise .badge-art-frame,
+.selected-art-wrap.rarity-turquoise,
+#profile-pin.rarity-turquoise,
+.profile-pin.rarity-turquoise,
+.stats-avatar-badge.rarity-turquoise,
+.stats-profile-badge.rarity-turquoise,
+.owner-page-active-art.rarity-turquoise,
+.owner-page-active-art-img.rarity-turquoise {
+  box-sizing:border-box!important;
+  padding:2px!important;
+  border:0!important;
+  background:#36e4d0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.badge-tile.rarity-rainbow .badge-art-frame,
+.selected-art-wrap.rarity-rainbow,
+#profile-pin.rarity-rainbow,
+.profile-pin.rarity-rainbow,
+.stats-avatar-badge.rarity-rainbow,
+.stats-profile-badge.rarity-rainbow,
+.owner-page-active-art.rarity-rainbow,
+.owner-page-active-art-img.rarity-rainbow {
+  box-sizing:border-box!important;
+  padding:2px!important;
+  border:0!important;
+  background:conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65)!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.badge-tile.rarity-gold .badge-art-frame,
+.selected-art-wrap.rarity-gold,
+#profile-pin.rarity-gold,
+.profile-pin.rarity-gold,
+.stats-avatar-badge.rarity-gold,
+.stats-profile-badge.rarity-gold,
+.owner-page-active-art.rarity-gold,
+.owner-page-active-art-img.rarity-gold {
+  box-sizing:border-box!important;
+  padding:2px!important;
+  border:0!important;
+  background:linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511)!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.badge-tile.rarity-white .badge-art-frame img,
+.badge-tile.rarity-turquoise .badge-art-frame img,
+.badge-tile.rarity-rainbow .badge-art-frame img,
+.badge-tile.rarity-gold .badge-art-frame img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:var(--panel,#0b0b13)!important;
+  object-fit:cover!important;
+}
+#profile-pin.rarity-white img,
+#profile-pin.rarity-turquoise img,
+#profile-pin.rarity-rainbow img,
+#profile-pin.rarity-gold img,
+.profile-pin.rarity-white img,
+.profile-pin.rarity-turquoise img,
+.profile-pin.rarity-rainbow img,
+.profile-pin.rarity-gold img {
+  width:calc(100% - 4px)!important;
+  height:calc(100% - 4px)!important;
+  margin:2px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+  background:var(--panel,#0b0b13)!important;
+}
+.stats-avatar-badge.rarity-white,
+.stats-avatar-badge.rarity-turquoise,
+.stats-avatar-badge.rarity-rainbow,
+.stats-avatar-badge.rarity-gold,
+.stats-profile-badge.rarity-white,
+.stats-profile-badge.rarity-turquoise,
+.stats-profile-badge.rarity-rainbow,
+.stats-profile-badge.rarity-gold,
+.owner-page-active-art-img.rarity-white,
+.owner-page-active-art-img.rarity-turquoise,
+.owner-page-active-art-img.rarity-rainbow,
+.owner-page-active-art-img.rarity-gold {
+  padding:2px!important;
+  object-fit:cover!important;
+  background:var(--panel,#0b0b13)!important;
+}
+
