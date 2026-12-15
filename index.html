@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
   <title>AdminRatingBot</title>
-  <link rel="stylesheet" href="./css/style.css?v=20261215-avatar-profile-quest-menu">
+  <link rel="stylesheet" href="./css/style.css?v=20261215-full-profile-shared-quests">
 </head>
 <body>
   <main class="app-shell">
@@ -23,6 +23,41 @@
       <button type="button" class="view-switch-button" data-view-target="participants" data-i18n="participants" aria-pressed="false">Участники</button>
       <button type="button" class="view-switch-button" id="owner-quests-tab" data-view-target="quests" aria-pressed="false" hidden>Квесты</button>
     </nav>
+    <section id="owner-profile-page" class="owner-profile-page" hidden>
+      <div class="owner-profile-page-heading">
+        <div>
+          <p class="owner-profile-kicker">ЛИЧНЫЙ КАБИНЕТ</p>
+          <h2>Профиль</h2>
+          <p class="owner-profile-back-hint">Нажми на аватарку вверху, чтобы вернуться.</p>
+        </div>
+        <span class="owner-profile-season">QUESTBOT</span>
+      </div>
+      <div class="owner-profile-hero">
+        <div class="owner-profile-portrait"><img id="owner-page-avatar" alt="Аватар профиля"></div>
+        <div class="owner-profile-identity">
+          <h3 id="owner-page-name">Загрузка…</h3>
+          <p id="owner-page-username">—</p>
+          <div class="owner-profile-id-line">TELEGRAM ID <strong id="owner-page-id">—</strong></div>
+          <span id="owner-page-role" class="owner-profile-role">—</span>
+        </div>
+      </div>
+      <section id="owner-page-active-badge" class="owner-page-active-badge" hidden>
+        <div class="owner-page-active-art"><img id="owner-page-active-art-img" alt=""></div>
+        <div class="owner-page-active-copy">
+          <span>АКТИВНОЕ ДОСТИЖЕНИЕ</span>
+          <strong id="owner-page-active-name"></strong>
+          <small>Бейдж отображается рядом с аватаркой.</small>
+        </div>
+      </section>
+      <div class="owner-profile-metrics">
+        <article class="owner-profile-metric owner-profile-metric-primary"><span>Баллы</span><strong id="owner-page-points">—</strong><small>Текущий сезон</small></article>
+        <article class="owner-profile-metric"><span>Выполнено</span><strong id="owner-page-completed">—</strong><small>Квестов</small></article>
+        <article class="owner-profile-metric"><span>Провалено</span><strong id="owner-page-failed">—</strong><small>Квестов</small></article>
+        <article class="owner-profile-metric"><span>Достижения</span><strong id="owner-page-badges">—</strong><small>Получено</small></article>
+        <article class="owner-profile-metric"><span>Подарки</span><strong id="owner-page-gifts">—</strong><small>В инвентаре</small></article>
+      </div>
+      <p id="owner-page-status" class="owner-profile-page-status">Подключаемся к QuestBot…</p>
+    </section>
     <section id="collection-view">
     <section class="selected-card" aria-live="polite" hidden>
       <div class="selected-art-wrap"><img id="selected-art" class="selected-art" src="./assets/badges/promoter_junior.svg" alt="Бейдж выбранного достижения"><span id="selected-art-emoji" class="badge-emoji-fallback" hidden></span></div>
@@ -60,12 +95,13 @@
             <h3>Взять квест</h3>
             <p>Получить набор из трёх обычных заданий и возможного экстра-квеста.</p>
           </div>
-          <button type="button" class="quest-action-button" disabled title="Подключение серверной части будет отдельным этапом">🎲 Получить квесты</button>
+          <button id="quest-get-offers-btn" type="button" class="quest-action-button">🎲 Получить квесты</button>
+          <div id="quest-offer-list" class="quest-card-list"></div>
           <div class="quest-dice-row">
             <span>Перебросить обычные задания</span>
-            <button type="button" class="quest-dice-button" disabled>🎲 Кубик · 3</button>
+            <button id="quest-reroll-btn" type="button" class="quest-dice-button" disabled>🎲 Кубики · 3</button>
           </div>
-          <p class="quest-disabled-note">Интерфейс меню подготовлен. Выдачу заданий и кубики подключим отдельно, чтобы случайно не менять реальные квесты во время проверки профиля и достижений.</p>
+          <p id="quest-preview-note" class="quest-disabled-note">Список и кубики используют тот же черновик и счётчик, что и /q и /quest. Аккаунт владельца — служебный, поэтому принять квест с него нельзя.</p>
         </div>
       </section>
       <section id="quest-history-panel" class="quest-panel" hidden>
@@ -139,27 +175,11 @@
             <p>Баллы <strong id="record-today-points">—</strong> · Пригласил <strong id="record-today-invites">—</strong> · Заходы <strong id="record-today-joins">—</strong></p>
           </div>
         </div>
-        <div id="owner-quest-profile-details" class="owner-quest-profile-details" hidden>
-          <div class="owner-profile-meta">
-            <div><span>Ник</span><strong id="owner-profile-username">—</strong></div>
-            <div><span>Telegram ID</span><strong id="owner-profile-id">—</strong></div>
-          </div>
-          <div class="profile-stat-grid owner-quest-stat-grid">
-            <div class="profile-stat"><span>Баллы</span><strong id="owner-profile-points">—</strong></div>
-            <div class="profile-stat"><span>Выполнено квестов</span><strong id="owner-profile-completed">—</strong></div>
-            <div class="profile-stat"><span>Провалено квестов</span><strong id="owner-profile-failed">—</strong></div>
-            <div class="profile-stat"><span>Роль</span><strong id="owner-profile-role">—</strong></div>
-            <div class="profile-stat"><span>Достижения</span><strong id="owner-profile-badges">—</strong></div>
-            <div class="profile-stat"><span>Подарки</span><strong id="owner-profile-gifts">—</strong></div>
-          </div>
-          <p id="owner-profile-status" class="owner-profile-status">Профиль QuestBot</p>
-        </div>
-      </div>
-    </div>
+
   </main>
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js?v=20261215-original-public-catalog"></script>
   <input id="bot-avatar-file" type="file" accept="image/png,image/jpeg" hidden>
-  <script src="./js/dispatch.js?v=20261215-avatar-profile-quest-menu-2"></script>
+  <script src="./js/dispatch.js?v=20261215-full-profile-shared-quests"></script>
 </body>
 </html>
