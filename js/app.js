@@ -1378,6 +1378,7 @@
       appInitialized = true;
       if (currentView === 'stats' && !statsLoaded) loadStats();
       if (currentView === 'participants' && !participantsLoaded) loadParticipants();
+      if (currentView === 'profile') loadOwnerQuestBotProfile();
     } catch (error) {
       ui.categories.classList.remove('is-loading');
       showError(error);
