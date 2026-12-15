@@ -1189,3 +1189,49 @@ html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-g
   display:block;
   height:49px;
 }
+
+
+/* Owner-only QuestBot profile: integrated into the original Mini App layout. */
+.owner-profile-view { max-width: 920px; margin: 0 auto; }
+.owner-profile-hero {
+  display:flex; align-items:center; gap:18px; padding:20px;
+  margin:18px 0 14px; border:1px solid var(--stroke); border-radius:16px;
+  background:linear-gradient(115deg,var(--panel2),var(--panel));
+}
+.owner-profile-avatar {
+  width:76px; height:76px; flex:0 0 76px; border-radius:50%;
+  object-fit:cover; background:var(--panel2); border:2px solid var(--stroke);
+}
+.owner-profile-identity { min-width:0; }
+.owner-profile-identity h3 { margin:0 0 5px; font-size:22px; line-height:1.2; overflow-wrap:anywhere; }
+.owner-profile-identity p { margin:0 0 7px; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+.owner-profile-id { color:var(--muted); font-size:11px; }
+.owner-profile-id strong { color:var(--text); font-variant-numeric:tabular-nums; margin-left:5px; }
+.owner-profile-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px;
+}
+.owner-profile-stat {
+  min-width:0; padding:16px 17px; border:1px solid var(--stroke);
+  border-radius:13px; background:var(--panel);
+}
+.owner-profile-stat span { display:block; margin-bottom:8px; color:var(--muted); font-size:11px; }
+.owner-profile-stat strong { display:block; color:var(--text); font-size:23px; line-height:1.15; overflow-wrap:anywhere; }
+.owner-profile-active {
+  display:flex; align-items:center; gap:12px; margin-top:13px; padding:13px 15px;
+  border:1px solid var(--stroke); border-radius:13px; background:var(--panel);
+}
+.owner-profile-active img {
+  width:43px; height:43px; flex:0 0 43px; object-fit:cover; border-radius:50%;
+  border:1px solid var(--stroke); background:var(--panel2);
+}
+.owner-profile-active div { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.owner-profile-active span { color:var(--muted); font-size:10px; }
+.owner-profile-active strong { color:var(--text); font-size:13px; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .owner-profile-hero { padding:15px; gap:13px; }
+  .owner-profile-avatar { width:62px; height:62px; flex-basis:62px; }
+  .owner-profile-identity h3 { font-size:18px; }
+  .owner-profile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .owner-profile-stat { padding:13px; }
+  .owner-profile-stat strong { font-size:20px; }
+}
