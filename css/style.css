@@ -1407,3 +1407,28 @@ html.no-animations .settings-gear{transform:none!important}
   border:1px solid #38e8d2!important;
   box-shadow:0 0 9px #20d9c455;
 }
+
+/* Keep each achievement's outline consistent in the collection, profiles,
+   participant lists, rating rows and active-badge overlays. */
+.badge-tile.rarity-white .badge-art-frame,
+.selected-art-wrap.rarity-white,
+#profile-pin.rarity-white,
+.profile-pin.rarity-white,
+.stats-avatar-badge.rarity-white,
+.stats-profile-badge.rarity-white,
+.owner-page-active-art-img.rarity-white {
+  outline:2px solid #f7f7fb!important;
+  outline-offset:1px!important;
+  box-shadow:0 0 7px #f7f7fb55!important;
+}
+.badge-tile.rarity-turquoise .badge-art-frame,
+.selected-art-wrap.rarity-turquoise,
+#profile-pin.rarity-turquoise,
+.profile-pin.rarity-turquoise,
+.stats-avatar-badge.rarity-turquoise,
+.stats-profile-badge.rarity-turquoise,
+.owner-page-active-art-img.rarity-turquoise {
+  outline:2px solid #36e4d0!important;
+  outline-offset:1px!important;
+  box-shadow:0 0 9px #20d9c477!important;
+}
