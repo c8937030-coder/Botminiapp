@@ -526,7 +526,7 @@
 /* Compact gear and dedicated settings screen. */
 .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .settings-gear{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;padding:7px;margin:0 2px 3px auto;border:1px solid #302c43;border-radius:50%;background:#191725;color:#aaa2c2;cursor:pointer;transition:color .18s,border-color .18s,transform .18s}
-.settings-gear:hover{color:#e8e0ff;border-color:#7666a8;transform:rotate(25deg)}
+.settings-gear:hover{color:#e8e0ff;border-color:#7666a8}
 .settings-gear svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .settings-view{padding:4px 0 30px}.settings-view[hidden]{display:none!important}
 .settings-group{margin:0 0 14px;padding:18px;border:1px solid #29263a;border-radius:16px;background:linear-gradient(110deg,#191725,#151420)}
@@ -1367,3 +1367,21 @@ html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-g
 /* Prevent the Mini App viewport from scrolling sideways on narrow screens. */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 .app-shell{width:100%;max-width:1120px;min-width:0}
+
+
+/* State-driven settings cog and subtle profile-opening feedback. */
+.settings-gear{transform:rotate(0deg);transition:transform .42s cubic-bezier(.2,.8,.2,1),background .16s,border-color .16s,color .16s}
+.settings-gear.is-open{transform:rotate(90deg)}
+.profile-avatar[role="button"]{transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s}
+.profile-avatar[role="button"]:active{transform:scale(.88);filter:brightness(1.16)}
+.stats-profile-modal:not([hidden]){animation:profile-overlay-in .2s ease-out both}
+.stats-profile-modal:not([hidden]) .stats-profile-panel{animation:profile-panel-in .28s cubic-bezier(.18,.8,.25,1.15) both}
+#owner-profile-page:not([hidden]){animation:profile-panel-in .28s cubic-bezier(.18,.8,.25,1.15) both}
+.settings-view:not([hidden]){animation:profile-panel-in .22s ease-out both}
+@keyframes profile-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes profile-panel-in{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+html.no-animations .settings-gear{transform:none!important}
+@media(prefers-reduced-motion:reduce){
+  .settings-gear,.profile-avatar[role="button"]{transition:none!important}
+  .stats-profile-modal:not([hidden]),.stats-profile-modal:not([hidden]) .stats-profile-panel,#owner-profile-page:not([hidden]),.settings-view:not([hidden]){animation:none!important}
+}
