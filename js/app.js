@@ -185,17 +185,18 @@
       const activeRow = document.getElementById('owner-page-active-badge');
       const activeArt = document.getElementById('owner-page-active-art-img');
       const activeName = document.getElementById('owner-page-active-name');
-      const activeBadge = profile.active_badge && currentData
-        ? currentData.badges.find(item => item.code === profile.active_badge && item.owned)
+      const activeBadgeCode = profile.active_badge || '';
+      const activeBadge = activeBadgeCode && currentData
+        ? currentData.badges.find(item => item.code === activeBadgeCode)
         : null;
-      if (activeBadge && activeRow && activeArt && activeName) {
+      if (activeBadgeCode && activeRow && activeArt && activeName) {
         activeRow.hidden = false;
-        activeName.textContent = activeBadge.name;
+        activeName.textContent = profile.badge_name || (activeBadge && activeBadge.name) || 'Активное достижение';
         activeArt.classList.remove('rarity-rainbow','rarity-gold','rarity-silver');
-        const rarity = getBadgeRarityClass(activeBadge.code);
+        const rarity = getBadgeRarityClass(activeBadgeCode);
         if (rarity) activeArt.classList.add(rarity);
-        setBadgeImage(activeArt, activeBadge.code);
-        activeArt.alt = activeBadge.name;
+        setBadgeImage(activeArt, activeBadgeCode);
+        activeArt.alt = '';
       } else if (activeRow) {
         activeRow.hidden = true;
       }
