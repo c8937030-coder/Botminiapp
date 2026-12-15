@@ -1274,7 +1274,7 @@
       }
     }
     sourceBadges = sourceBadges.filter(item =>
-      cursesUpdateEnabled || !curseBadgeCodes.has(String(item.code || '')));
+      isBotOwner || cursesUpdateEnabled || !curseBadgeCodes.has(String(item.code || '')));
     if (isBotOwner && !sourceBadges.some(item => item.code === 'owner')) {
       const ownerMeta = (window.QUESTBOT_BADGES_DATA || window.BADGES_DATA || []).find(item => item.code === 'owner');
       if (ownerMeta) sourceBadges.push({...ownerMeta, owned: true, active: false, locked: false, secret: false});
@@ -1507,7 +1507,7 @@
 
     const badges = currentData.badges;
     const isBotOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
-    const countable = badges.filter(badge => !badge.is_past && !badge.secret &&
+    const countable = isBotOwner ? badges : badges.filter(badge => !badge.is_past && !badge.secret &&
       (!new Set(['black_mage','hate_you','not_on_my_watch']).has(badge.code) || Boolean(currentData.curses_update_enabled)));
     const earnedCount = countable.filter(badge => badge.owned).length;
     ui.count.textContent = earnedCount + ' / ' + countable.length + ' получено';
@@ -1515,13 +1515,13 @@
     for (const category of currentData.categories) {
       const groupBadges = category.badges.filter(badge =>
         (!badge.is_past || badge.owned || isBotOwner) && (!badge.secret || badge.owned || isBotOwner) &&
-        (Boolean(currentData.curses_update_enabled) || !['black_mage','hate_you','not_on_my_watch'].includes(badge.code))
+        (isBotOwner || Boolean(currentData.curses_update_enabled) || !['black_mage','hate_you','not_on_my_watch'].includes(badge.code))
       );
       if (!groupBadges.length) continue;
 
       // Секретная и административная категории скрыты,
       // пока пользователь не получил хотя бы один бейдж из группы.
-      if ((category.name === 'Секретные' || category.name === 'Админ') &&
+      if (!isBotOwner && (category.name === 'Секретные' || category.name === 'Админ') &&
           !groupBadges.some(badge => badge.owned)) continue;
 
       const section = document.createElement('section');
@@ -1602,7 +1602,7 @@
       ? window.QUESTBOT_BADGES_DATA
       : (Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : []);
     const hiddenCurseCodes = new Set(['black_mage','hate_you','not_on_my_watch']);
-    const available = source.filter(item => !item.is_past && !hiddenCurseCodes.has(item.code) && (!item.secret || item.code === 'owner' || (isOwner && item.code === 'loh')));
+    const available = source.filter(item => isOwner || (!item.is_past && !hiddenCurseCodes.has(item.code) && (!item.secret || item.code === 'owner')));
     const grouped = new Map();
     for (const item of available) {
       const group = item.group || 'Основное';
