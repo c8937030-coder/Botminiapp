@@ -1,18 +1,18 @@
-# QuestBot Mini App V2
+# QuestBot Mini App V2 — проверка профиля и достижений
 
-The existing Mini App remains the default for everyone. Only Telegram account ID `8318167529` is redirected from `index.html` to `questbot-v2.html`. The old `js/app.js`, original CSS, badge art, and art manager remain in place.
+Корневая Mini App теперь оставляет прежнюю версию всем обычным пользователям, а Telegram ID `8318167529` направляет на `questbot-v2.html`.
 
-## V2 screens
-- Quests: current quests, a new choice of three regular quests and a possible extra quest.
-- Dice: three preview rerolls; extra quest cards are kept when regular quests are rerolled.
-- History: completed and failed quests.
-- Achievements: current QuestBot achievements. Anything with `is_past=True` is excluded.
-- Profile: Telegram nickname and ID, points, completed/failed counts, role, active achievement, gifts.
+## Сейчас доступны для проверки
+- Профиль: Telegram-имя, username, ID, баллы, выполненные и проваленные квесты, роль, активное достижение и количество подарков.
+- Достижения: данные из QuestBot, просмотр описаний и надевание/снятие уже полученного бейджа.
+- Архивные достижения `is_past=True` скрыты.
+- Разделы «Квесты» и «История» оставлены в интерфейсе, но временно выключены — подключим и проверим позже.
 
-## Important deployment steps
-The new static files are committed to GitHub. To make the screens load live QuestBot data:
-1. Deploy the companion Python file `questbot_updated_ranking_miniapp.py` to the existing QuestBot Render service, keeping the same database and environment variables.
-2. Copy the updated `apps-script/Code.gs` to the existing Apps Script project and redeploy it as a new Web App version.
-3. GitHub Pages serves the new interface after the repository's normal Pages deployment finishes.
+## Для работы API
+1. Разверни на текущем QuestBot Render-сервисе файл `questbot_miniapp_profile_badges.py` вместо предыдущего. Сохрани текущие переменные окружения и базу данных.
+2. В Apps Script проекте обновлён `apps-script/Code.gs`. Опубликуй его как новую версию Web App (Deploy → Manage deployments → Edit → New version).
+3. GitHub Pages публикует обновлённый интерфейс из ветки `main`.
 
-The owner account is service-only in the current season. Its app therefore runs the quest-choice flow in preview mode: cards and dice use the live QuestBot generator, but accepting a quest does not write anything to the database or affect the rating.
+API проверяет Telegram `initData` на сервере и выдаёт короткоживущий подписанный токен. Apps Script передаёт этот токен в заголовке Bearer. Доступ разрешён только ID `8318167529`.
+
+Квесты пока не активируются и не создаются из Mini App. Служебный профиль владельца не меняет рейтинг.
