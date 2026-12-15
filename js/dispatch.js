@@ -1,1 +1,23 @@
-(() => { const OWNER_ID='8318167529'; const u=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initDataUnsafe&&window.Telegram.WebApp.initDataUnsafe.user; window.QUESTBOT_OWNER_PREVIEW=Boolean(u&&String(u.id)===OWNER_ID); const s=document.createElement('script');s.src='./js/app.js?v=20261215-avatar-profile-quest-menu';document.body.appendChild(s); })();
+(() => {
+  const OWNER_ID = '8318167529';
+  const user = window.Telegram && window.Telegram.WebApp &&
+    window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+  const isOwner = Boolean(user && String(user.id) === OWNER_ID);
+  window.QUESTBOT_OWNER_PREVIEW = isOwner;
+
+  const loadMainApp = () => {
+    const script = document.createElement('script');
+    script.src = './js/app.js?v=20261215-avatar-profile-quest-menu-2';
+    document.body.appendChild(script);
+  };
+
+  if (isOwner) {
+    const catalogue = document.createElement('script');
+    catalogue.src = './data/questbot-badges.js?v=20261215-current-badges';
+    catalogue.onload = loadMainApp;
+    catalogue.onerror = loadMainApp;
+    document.body.appendChild(catalogue);
+  } else {
+    loadMainApp();
+  }
+})();
