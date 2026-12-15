@@ -13,7 +13,7 @@
 
   if (isOwner) {
     const catalogue = document.createElement('script');
-    catalogue.src = './data/questbot-badges.js?v=20261215-current-badges';
+    catalogue.src = './data/questbot-badges.js?v=20261215-neutral-interface';
     catalogue.onload = loadMainApp;
     catalogue.onerror = loadMainApp;
     document.body.appendChild(catalogue);
