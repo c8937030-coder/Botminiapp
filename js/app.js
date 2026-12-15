@@ -186,7 +186,7 @@
       const activeArt = document.getElementById('owner-page-active-art-img');
       const activeName = document.getElementById('owner-page-active-name');
       const activeBadge = profile.active_badge && currentData
-        ? currentData.badges.find(item => item.code === profile.active_badge && item.owned && !item.is_past)
+        ? currentData.badges.find(item => item.code === profile.active_badge && item.owned)
         : null;
       if (activeBadge && activeRow && activeArt && activeName) {
         activeRow.hidden = false;
@@ -1260,10 +1260,9 @@
           sourceBadges.push({...meta, owned:false, active:false, locked:true});
         }
       }
-      sourceBadges = sourceBadges.filter(item => !Boolean(item.is_past));
     }
-    sourceBadges = sourceBadges.filter(item => !Boolean(item.is_past) &&
-      (cursesUpdateEnabled || !curseBadgeCodes.has(String(item.code || ''))));
+    sourceBadges = sourceBadges.filter(item =>
+      cursesUpdateEnabled || !curseBadgeCodes.has(String(item.code || '')));
     if (isBotOwner && !sourceBadges.some(item => item.code === 'owner')) {
       const ownerMeta = (window.QUESTBOT_BADGES_DATA || window.BADGES_DATA || []).find(item => item.code === 'owner');
       if (ownerMeta) sourceBadges.push({...ownerMeta, owned: true, active: false, locked: false, secret: false});
@@ -1490,6 +1489,7 @@
     ui.categories.replaceChildren();
 
     const badges = currentData.badges;
+    const isBotOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
     const countable = badges.filter(badge => !badge.is_past && !badge.secret &&
       (!new Set(['black_mage','hate_you','not_on_my_watch']).has(badge.code) || Boolean(currentData.curses_update_enabled)));
     const earnedCount = countable.filter(badge => badge.owned).length;
@@ -1497,7 +1497,7 @@
 
     for (const category of currentData.categories) {
       const groupBadges = category.badges.filter(badge =>
-        !badge.is_past && (!badge.secret || badge.owned) &&
+        (!badge.is_past || badge.owned || isBotOwner) && (!badge.secret || badge.owned || isBotOwner) &&
         (Boolean(currentData.curses_update_enabled) || !['black_mage','hate_you','not_on_my_watch'].includes(badge.code))
       );
       if (!groupBadges.length) continue;
