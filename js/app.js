@@ -1072,7 +1072,7 @@
     const isBotOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
     if (isBotOwner) {
       const knownCodes = new Set(sourceBadges.map(item => String(item.code || '')));
-      for (const meta of (window.BADGES_DATA || [])) {
+      for (const meta of (window.QUESTBOT_BADGES_DATA || window.BADGES_DATA || [])) {
         if (!knownCodes.has(meta.code)) {
           sourceBadges.push({...meta, owned:false, active:false, locked:true});
         }
@@ -1080,7 +1080,7 @@
       sourceBadges = sourceBadges.filter(item => !Boolean(item.is_past));
     }
     if (isBotOwner && !sourceBadges.some(item => item.code === 'owner')) {
-      const ownerMeta = (window.BADGES_DATA || []).find(item => item.code === 'owner');
+      const ownerMeta = (window.QUESTBOT_BADGES_DATA || window.BADGES_DATA || []).find(item => item.code === 'owner');
       if (ownerMeta) sourceBadges.push({...ownerMeta, owned: true, active: false, locked: false, secret: false});
     }
     const badges = sourceBadges.map(item => ({
