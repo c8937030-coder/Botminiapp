@@ -10,9 +10,10 @@ const ROUTES = {
   profile:      { method: "get",  path: "/api/rekbot/miniapp/profile" },
   avatar:       { method: "get",  path: "/api/rekbot/miniapp/avatar" },
   bot_name:     { method: "post", path: "/api/rekbot/miniapp/bot-name" },
-  quest_data:   { method: "get",  path: "/api/rekbot/miniapp/quest-data" },
-  quest_preview:{ method: "post", path: "/api/rekbot/miniapp/quest-preview" },
-  quest_reroll: { method: "post", path: "/api/rekbot/miniapp/quest-reroll" }
+  quest_data:   { method: "get",  path: "/api/questbot/miniapp/v2/data" },
+  quest_create: { method: "post", path: "/api/questbot/miniapp/v2/offers/create" },
+  quest_reroll: { method: "post", path: "/api/questbot/miniapp/v2/offers/reroll" },
+  quest_accept: { method: "post", path: "/api/questbot/miniapp/v2/quests/accept" }
 };
 
 const GITHUB_OWNER = "c8937030-coder";
