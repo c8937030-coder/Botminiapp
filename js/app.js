@@ -1151,17 +1151,17 @@
   }
 
   async function apiRequest(path, options = {}) {
-    const action = path.endsWith('/auth') ? 'auth'
+    const action = path.endsWith('/v2/data') ? 'quest_data'
+      : path.endsWith('/v2/offers/create') ? 'quest_create'
+      : path.endsWith('/v2/offers/reroll') ? 'quest_reroll'
+      : path.endsWith('/v2/quests/accept') ? 'quest_accept'
+      : path.endsWith('/auth') ? 'auth'
       : path.endsWith('/data') ? 'data'
       : path.endsWith('/select') ? 'select'
       : path.endsWith('/stats') ? 'stats'
       : path.endsWith('/participants') ? 'participants'
       : path.endsWith('/profile') ? 'profile'
       : path.endsWith('/avatar') ? 'avatar'
-      : path.endsWith('/v2/data') ? 'quest_data'
-      : path.endsWith('/v2/offers/create') ? 'quest_create'
-      : path.endsWith('/v2/offers/reroll') ? 'quest_reroll'
-      : path.endsWith('/v2/quests/accept') ? 'quest_accept'
       : null;
     if (!action) throw new Error('Неизвестный запрос Mini App.');
 
