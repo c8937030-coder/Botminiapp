@@ -841,6 +841,13 @@
   let currentUserKey = 'guest';
 
   function getBadgeRarityClass(code) {
+    const white = ['new_job','first_fail','black_mage','hate_you','third_fail','tenth_fail','extra_active','quality','not_on_my_watch'];
+    const turquoise = ['im_hurrying','efficient','communicative','chaos'];
+    const rainbow = ['hardcorer','close_call','loh'];
+    if (white.includes(code)) return 'rarity-white';
+    if (turquoise.includes(code)) return 'rarity-turquoise';
+    if (rainbow.includes(code)) return 'rarity-rainbow';
+    if (code === 'top_quest') return 'rarity-gold';
     if (['promoter_first_round','recruit_100','daily_invite_10','daily_points_100'].includes(code)) return 'rarity-rainbow';
     if (code === 'hult_crown') return 'rarity-gold';
     if (['owner','creator'].includes(code)) return 'rarity-silver';
@@ -1445,9 +1452,8 @@
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'badge-tile ' + (badge.owned ? 'earned' : 'locked');
-    if (['promoter_first_round','recruit_100','daily_invite_10','daily_points_100'].includes(badge.code)) tile.classList.add('rarity-rainbow');
-    else if (badge.code === 'hult_crown') tile.classList.add('rarity-gold');
-    else if (['owner','creator'].includes(badge.code)) tile.classList.add('rarity-silver');
+    const rarity = getBadgeRarityClass(badge.code);
+    if (rarity) tile.classList.add(rarity);
     tile.dataset.code = badge.code;
     tile.title = badge.name;
     tile.setAttribute('aria-label', badge.name + (badge.owned ? ', получено' : ', не получено'));
