@@ -5,7 +5,7 @@
   const tg = window.Telegram && window.Telegram.WebApp;
   const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
   if (!tg || !tg.initData || !tgUser || String(tgUser.id) !== OWNER_ID) {
-    document.body.innerHTML = '<main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#0b0d17;color:white;font:15px system-ui;text-align:center"><div><h2>Доступ закрыт</h2><p style="color:#9ba4bd">Новая версия доступна только владельцу QuestBot.</p></div></main>';
+    document.body.innerHTML = '<main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#0b0d17;color:white;font:15px system-ui;text-align:center"><div><h2>Доступ закрыт</h2><p style="color:#9ba4bd">Эта страница доступна только владельцу.</p></div></main>';
     return;
   }
   if (tg.ready) tg.ready();
@@ -34,7 +34,7 @@
 
   const frame = document.createElement('iframe');
   frame.name = 'questbot_v2_bridge';
-  frame.title = 'QuestBot secure API bridge';
+  frame.title = 'Защищённое соединение';
   frame.setAttribute('aria-hidden','true');
   frame.tabIndex = -1;
   frame.style.cssText = 'position:fixed;width:1px;height:1px;left:-20px;bottom:-20px;border:0;opacity:0;pointer-events:none;';
@@ -77,7 +77,7 @@
       const code = envelope && envelope.data && envelope.data.error;
       const messages = {
         access_denied:'Сервер не подтвердил доступ владельца.',
-        upstream_unavailable:'QuestBot сейчас не отвечает.',
+        upstream_unavailable:'Сервер сейчас не отвечает.',
         no_rerolls_left:'Кубики закончились.',
         badge_not_owned:'Это достижение ещё не получено.'
       };
@@ -221,7 +221,7 @@
       });
       group.appendChild(grid); root.appendChild(group);
     });
-    if(!root.children.length) root.innerHTML='<div class="qb-empty"><strong>Нет доступных достижений</strong>Список обновится после подключения QuestBot.</div>';
+    if(!root.children.length) root.innerHTML='<div class="qb-empty"><strong>Нет доступных достижений</strong>Список обновится после подключения сервера.</div>';
   }
 
   function badgeDetails(b) {
@@ -265,7 +265,7 @@
     document.querySelectorAll('.qb-nav-btn').forEach(b=>b.disabled=true);
     try {
       const auth=await bridge('auth',{initData:tg.initData});
-      if(!auth||auth.status!==200||!auth.data||auth.data.ok!==true||!auth.data.token)throw new Error('Сервер не подтвердил вход владельца. Обнови API QuestBot и Apps Script.');
+      if(!auth||auth.status!==200||!auth.data||auth.data.ok!==true||!auth.data.token)throw new Error('Сервер не подтвердил вход владельца. Обнови серверную часть и Apps Script.');
       state.token=auth.data.token;
       state.profile=await api('profile',{});
       state.badges=await api('data',{});
