@@ -138,7 +138,7 @@
     }
     const badgeName = document.getElementById('stats-profile-badge-name');
     if (badgeName) { badgeName.textContent = ''; badgeName.hidden = true; }
-    statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+    statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver', 'rarity-white', 'rarity-turquoise');
     statsProfileBadge.hidden = !person.active_badge;
     if (person.active_badge) {
       statsProfileBadge.alt = person.badge_name || 'Активный бейдж';
@@ -192,7 +192,7 @@
       if (activeBadgeCode && activeRow && activeArt && activeName) {
         activeRow.hidden = false;
         activeName.textContent = profile.badge_name || (activeBadge && activeBadge.name) || 'Активное достижение';
-        activeArt.classList.remove('rarity-rainbow','rarity-gold','rarity-silver');
+        activeArt.classList.remove('rarity-rainbow','rarity-gold','rarity-silver','rarity-white','rarity-turquoise');
         const rarity = getBadgeRarityClass(activeBadgeCode);
         if (rarity) activeArt.classList.add(rarity);
         setBadgeImage(activeArt, activeBadgeCode);
@@ -272,7 +272,7 @@
       statsProfileBadge.hidden = !profile.active_badge;
       if (profile.active_badge) {
         statsProfileBadge.alt = profile.badge_name || 'Активный бейдж';
-        statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+        statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver', 'rarity-white', 'rarity-turquoise');
         const rarity = getBadgeRarityClass(profile.active_badge);
         if (rarity) statsProfileBadge.classList.add(rarity);
         setBadgeImage(statsProfileBadge, profile.active_badge);
@@ -1381,7 +1381,7 @@
     if (!pinned || !pin) return;
     if (activeBadge) {
       // Keep rarity as a thin outline around the artwork, never as a filled disk.
-      pin.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+      pin.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver', 'rarity-white', 'rarity-turquoise');
       const rarity = getBadgeRarityClass(activeBadge.code);
       if (rarity) pin.classList.add(rarity);
       if (pinned.dataset.badgeCode !== activeBadge.code) {
@@ -1403,7 +1403,7 @@
     } else {
       pinned.hidden = true;
       pin.hidden = true;
-      pin.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
+      pin.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver', 'rarity-white', 'rarity-turquoise');
     }
   }
 
@@ -1418,14 +1418,9 @@
     const selectedEmoji = document.getElementById('selected-art-emoji');
     if (selectedEmoji) selectedEmoji.textContent = badge.emoji || '✦';
     if (ui.artWrap) {
-      ui.artWrap.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver');
-      if (['promoter_first_round','recruit_100','daily_invite_10','daily_points_100'].includes(badge.code)) {
-        ui.artWrap.classList.add('rarity-rainbow');
-      } else if (badge.code === 'hult_crown') {
-        ui.artWrap.classList.add('rarity-gold');
-      } else if (['owner','creator'].includes(badge.code)) {
-        ui.artWrap.classList.add('rarity-silver');
-      }
+      ui.artWrap.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver', 'rarity-white', 'rarity-turquoise');
+      const rarity = getBadgeRarityClass(badge.code);
+      if (rarity) ui.artWrap.classList.add(rarity);
     }
     ui.group.textContent = badge.group;
     ui.state.textContent = badge.owned ? 'Получено' : 'Не получено';
@@ -1607,7 +1602,7 @@
       ? window.QUESTBOT_BADGES_DATA
       : (Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : []);
     const hiddenCurseCodes = new Set(['black_mage','hate_you','not_on_my_watch']);
-    const available = source.filter(item => !item.is_past && !hiddenCurseCodes.has(item.code) && (!item.secret || item.code === 'owner'));
+    const available = source.filter(item => !item.is_past && !hiddenCurseCodes.has(item.code) && (!item.secret || item.code === 'owner' || (isOwner && item.code === 'loh')));
     const grouped = new Map();
     for (const item of available) {
       const group = item.group || 'Основное';
