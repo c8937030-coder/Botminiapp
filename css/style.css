@@ -1371,7 +1371,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 
 /* State-driven settings cog and subtle profile-opening feedback. */
 .settings-gear{transform:rotate(0deg);transition:transform .42s cubic-bezier(.2,.8,.2,1),background .16s,border-color .16s,color .16s}
-.settings-gear.is-open{transform:rotate(90deg)}
+.settings-gear.is-open{transform:rotate(45deg)}
 .profile-avatar[role="button"]{transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s}
 .profile-avatar[role="button"]:active{transform:scale(.88);filter:brightness(1.16)}
 .stats-profile-modal:not([hidden]){animation:profile-overlay-in .2s ease-out both}
