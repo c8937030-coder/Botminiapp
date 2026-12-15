@@ -21,11 +21,11 @@
       <button type="button" class="view-switch-button active" data-view-target="collection" data-i18n="collection" aria-pressed="true">Достижения</button>
       <button type="button" class="view-switch-button" data-view-target="stats" data-i18n="stats" aria-pressed="false">Статистика</button>
       <button type="button" class="view-switch-button" data-view-target="participants" data-i18n="participants" aria-pressed="false">Участники</button>
-      <button type="button" class="view-switch-button" id="owner-profile-tab" data-view-target="profile" aria-pressed="false" hidden>Профиль</button>
+      <button type="button" class="view-switch-button" id="owner-quests-tab" data-view-target="quests" aria-pressed="false" hidden>Квесты</button>
     </nav>
     <section id="collection-view">
     <section class="selected-card" aria-live="polite" hidden>
-      <div class="selected-art-wrap"><img id="selected-art" class="selected-art" src="./assets/badges/promoter_junior.svg" alt="Бейдж выбранного достижения"></div>
+      <div class="selected-art-wrap"><img id="selected-art" class="selected-art" src="./assets/badges/promoter_junior.svg" alt="Бейдж выбранного достижения"><span id="selected-art-emoji" class="badge-emoji-fallback" hidden></span></div>
       <div class="selected-content">
         <div class="selected-overline"><span id="selected-group">Основное</span><span class="dot-separator">·</span><span id="selected-state">Подключение</span></div>
         <h2 id="selected-name">Младший промоутер</h2>
@@ -39,6 +39,46 @@
     <div class="collection-heading"><div><h2>Достижения</h2></div><div class="collection-count" id="collection-count">0 / 15 получено</div></div>
     <div id="categories" class="categories"></div>
     <footer class="page-footer"><a id="art-manager-link" href="./art-manager.html" hidden style="color:#bdb0ff">Управление артами</a></footer>
+    </section>
+    <section id="quests-view" class="quests-view" hidden>
+      <div class="stats-heading">
+        <div><h2>Квесты</h2><p>Текущие задания и история</p></div>
+        <span class="stats-live-mark">QUESTBOT</span>
+      </div>
+      <div class="quest-subnav" role="tablist" aria-label="Разделы квестов">
+        <button type="button" class="quest-subnav-button active" data-quest-subview="current" aria-selected="true">Текущие</button>
+        <button type="button" class="quest-subnav-button" data-quest-subview="history" aria-selected="false">История</button>
+      </div>
+      <section id="quest-current-panel" class="quest-panel">
+        <div class="quest-panel-heading"><h3>Активные квесты</h3><span class="quest-panel-muted">Текущий сезон</span></div>
+        <div id="quest-current-list" class="quest-card-list">
+          <div class="quest-empty"><strong>Пока нет активных квестов</strong><span>Здесь появятся задания, которые ты уже взял.</span></div>
+        </div>
+        <div class="quest-take-card">
+          <div>
+            <span class="quest-eyebrow">НОВЫЕ ЗАДАНИЯ</span>
+            <h3>Взять квест</h3>
+            <p>Получить набор из трёх обычных заданий и возможного экстра-квеста.</p>
+          </div>
+          <button type="button" class="quest-action-button" disabled title="Подключение серверной части будет отдельным этапом">🎲 Получить квесты</button>
+          <div class="quest-dice-row">
+            <span>Перебросить обычные задания</span>
+            <button type="button" class="quest-dice-button" disabled>🎲 Кубик · 3</button>
+          </div>
+          <p class="quest-disabled-note">Интерфейс меню подготовлен. Выдачу заданий и кубики подключим отдельно, чтобы случайно не менять реальные квесты во время проверки профиля и достижений.</p>
+        </div>
+      </section>
+      <section id="quest-history-panel" class="quest-panel" hidden>
+        <div class="quest-panel-heading"><h3>История квестов</h3><span class="quest-panel-muted">Выполненные и проваленные</span></div>
+        <div class="quest-history-filters">
+          <button type="button" class="quest-history-filter active" data-quest-history-filter="all">Все</button>
+          <button type="button" class="quest-history-filter" data-quest-history-filter="done">Выполненные</button>
+          <button type="button" class="quest-history-filter" data-quest-history-filter="failed">Проваленные</button>
+        </div>
+        <div id="quest-history-list" class="quest-card-list">
+          <div class="quest-empty"><strong>История пока не загружена</strong><span>Подключим её к базе QuestBot вместе с серверной частью квестового меню.</span></div>
+        </div>
+      </section>
     </section>
     <section id="settings-view" class="settings-view" hidden>
       <div class="stats-heading"><div><h2 data-i18n="settingsTitle">Настройки</h2><p data-i18n="settingsSubtitle">Настрой интерфейс под себя</p></div></div>
@@ -66,32 +106,6 @@
         <span class="stats-live-mark">ЧАТ</span>
       </div>
       <div id="participants-list" class="stats-list" aria-live="polite"></div>
-    </section>
-    <section id="owner-profile-view" class="owner-profile-view" hidden>
-      <div class="stats-heading">
-        <div><h2>Профиль</h2><p id="owner-profile-status">Профиль QuestBot</p></div>
-        <span class="stats-live-mark">QUESTBOT</span>
-      </div>
-      <div class="owner-profile-hero">
-        <img id="owner-profile-avatar" class="owner-profile-avatar" alt="Аватар профиля">
-        <div class="owner-profile-identity">
-          <h3 id="owner-profile-name">Загрузка…</h3>
-          <p id="owner-profile-username">—</p>
-          <div class="owner-profile-id">Telegram ID <strong id="owner-profile-id">—</strong></div>
-        </div>
-      </div>
-      <div class="owner-profile-grid">
-        <div class="owner-profile-stat"><span>Баллы</span><strong id="owner-profile-points">—</strong></div>
-        <div class="owner-profile-stat"><span>Выполнено квестов</span><strong id="owner-profile-completed">—</strong></div>
-        <div class="owner-profile-stat"><span>Провалено квестов</span><strong id="owner-profile-failed">—</strong></div>
-        <div class="owner-profile-stat"><span>Роль</span><strong id="owner-profile-role">—</strong></div>
-        <div class="owner-profile-stat"><span>Достижения</span><strong id="owner-profile-badges">—</strong></div>
-        <div class="owner-profile-stat"><span>Подарки</span><strong id="owner-profile-gifts">—</strong></div>
-      </div>
-      <div class="owner-profile-active" id="owner-profile-active-row" hidden>
-        <img id="owner-profile-active-art" alt="">
-        <div><span>Активный бейдж</span><strong id="owner-profile-active-name"></strong></div>
-      </div>
     </section>
     <div id="stats-profile-modal" class="stats-profile-modal" role="dialog" aria-modal="true" aria-labelledby="stats-profile-name" hidden>
       <div class="stats-profile-panel">
@@ -125,12 +139,27 @@
             <p>Баллы <strong id="record-today-points">—</strong> · Пригласил <strong id="record-today-invites">—</strong> · Заходы <strong id="record-today-joins">—</strong></p>
           </div>
         </div>
+        <div id="owner-quest-profile-details" class="owner-quest-profile-details" hidden>
+          <div class="owner-profile-meta">
+            <div><span>Ник</span><strong id="owner-profile-username">—</strong></div>
+            <div><span>Telegram ID</span><strong id="owner-profile-id">—</strong></div>
+          </div>
+          <div class="profile-stat-grid owner-quest-stat-grid">
+            <div class="profile-stat"><span>Баллы</span><strong id="owner-profile-points">—</strong></div>
+            <div class="profile-stat"><span>Выполнено квестов</span><strong id="owner-profile-completed">—</strong></div>
+            <div class="profile-stat"><span>Провалено квестов</span><strong id="owner-profile-failed">—</strong></div>
+            <div class="profile-stat"><span>Роль</span><strong id="owner-profile-role">—</strong></div>
+            <div class="profile-stat"><span>Достижения</span><strong id="owner-profile-badges">—</strong></div>
+            <div class="profile-stat"><span>Подарки</span><strong id="owner-profile-gifts">—</strong></div>
+          </div>
+          <p id="owner-profile-status" class="owner-profile-status">Профиль QuestBot</p>
+        </div>
       </div>
     </div>
   </main>
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js"></script>
   <input id="bot-avatar-file" type="file" accept="image/png,image/jpeg" hidden>
-  <script src="./js/dispatch.js?v=20261215-original-ui-profile"></script>
+  <script src="./js/dispatch.js?v=20261215-avatar-profile-quest-menu"></script>
 </body>
 </html>
