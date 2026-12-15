@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261215-avatar-profile-quest-menu-2';
+    script.src = './js/app.js?v=20261215-full-profile-shared-quests';
     document.body.appendChild(script);
   };
 
