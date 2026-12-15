@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261216-badge-outlines';
+    script.src = './js/app.js?v=20261216-badge-outlines-2';
     document.body.appendChild(script);
   };
 
