@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261215-category-order';
+    script.src = './js/app.js?v=20261215-ui-motion-1';
     document.body.appendChild(script);
   };
 
