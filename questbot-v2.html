@@ -28,8 +28,8 @@
     </header>
 
     <nav class="qb-nav" aria-label="Разделы">
-      <button class="qb-nav-btn active" type="button" data-screen="quests">Квесты</button>
-      <button class="qb-nav-btn" type="button" data-screen="history">История</button>
+      <button class="qb-nav-btn active" type="button" data-screen="quests" disabled title="Подключим позже">Квесты · позже</button>
+      <button class="qb-nav-btn" type="button" data-screen="history" disabled title="Подключим позже">История · позже</button>
       <button class="qb-nav-btn" type="button" data-screen="badges">Достижения</button>
       <button class="qb-nav-btn" type="button" data-screen="profile">Профиль</button>
     </nav>
@@ -43,9 +43,7 @@
         <strong>Режим предпросмотра</strong>
         <span>Ты видишь интерфейс будущего Mini App. Служебный аккаунт владельца не участвует в сезоне, поэтому пробные действия не меняют базу и рейтинг.</span>
       </div>
-      <div id="active-quests" class="qb-card-list">
-        <div class="qb-loading">Загружаем текущие квесты…</div>
-      </div>
+      <div id="active-quests" class="qb-card-list"><div class="qb-empty"><strong>Раздел квестов</strong>Подключим и проверим отдельно. Сейчас доступны профиль и достижения.</div></div>
       <div class="qb-choice-panel">
         <div class="qb-choice-copy">
           <p class="qb-eyebrow">НОВЫЙ ВЫБОР</p>
@@ -71,7 +69,7 @@
         <button class="qb-filter" type="button" data-history-filter="done">Выполненные</button>
         <button class="qb-filter" type="button" data-history-filter="failed">Проваленные</button>
       </div>
-      <div id="history-list" class="qb-card-list"><div class="qb-loading">Загружаем историю…</div></div>
+      <div id="history-list" class="qb-card-list"><div class="qb-empty"><strong>История квестов</strong>Подключим вместе с разделом квестов позже.</div></div>
     </section>
 
     <section class="qb-screen" id="screen-badges" hidden>
