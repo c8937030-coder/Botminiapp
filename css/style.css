@@ -1385,3 +1385,25 @@ html.no-animations .settings-gear{transform:none!important}
   .settings-gear,.profile-avatar[role="button"]{transition:none!important}
   .stats-profile-modal:not([hidden]),.stats-profile-modal:not([hidden]) .stats-profile-panel,#owner-profile-page:not([hidden]),.settings-view:not([hidden]){animation:none!important}
 }
+
+/* Individual achievement outline colors. */
+.badge-tile.rarity-white .badge-art-frame,
+.selected-art-wrap.rarity-white,
+.stats-profile-badge.rarity-white,
+.stats-avatar-badge.rarity-white,
+.profile-pin.rarity-white,
+.owner-page-active-art.rarity-white{
+  background:#f7f7fb!important;
+  border:1px solid #f7f7fb!important;
+  box-shadow:0 0 7px #f7f7fb33;
+}
+.badge-tile.rarity-turquoise .badge-art-frame,
+.selected-art-wrap.rarity-turquoise,
+.stats-profile-badge.rarity-turquoise,
+.stats-avatar-badge.rarity-turquoise,
+.profile-pin.rarity-turquoise,
+.owner-page-active-art.rarity-turquoise{
+  background:linear-gradient(135deg,#a5fff2,#20d9c4,#087f91)!important;
+  border:1px solid #38e8d2!important;
+  box-shadow:0 0 9px #20d9c455;
+}
