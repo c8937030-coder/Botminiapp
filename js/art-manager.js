@@ -15,12 +15,34 @@
   let requestNumber = 0;
   const pending = new Map();
 
-  const badges = Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : [];
-  for (const badge of badges) {
-    const option = document.createElement('option');
-    option.value = badge.code;
-    option.textContent = badge.name + ' (' + badge.code + ')';
-    list.appendChild(option);
+  function populateBadgeList() {
+    const questBadges = Array.isArray(window.QUESTBOT_BADGES_DATA) ? window.QUESTBOT_BADGES_DATA : [];
+    const rekBadges = Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : [];
+    const merged = new Map();
+    for (const badge of [...questBadges, ...rekBadges]) {
+      if (badge && badge.code && !merged.has(String(badge.code))) {
+        merged.set(String(badge.code), badge);
+      }
+    }
+    list.replaceChildren();
+    for (const badge of merged.values()) {
+      const option = document.createElement('option');
+      option.value = badge.code;
+      option.textContent = badge.name + ' (' + badge.code + ')';
+      list.appendChild(option);
+    }
+    if (!merged.size) throw new Error('Не удалось загрузить каталог достижений.');
+  }
+
+  function loadQuestBadgeCatalog() {
+    if (Array.isArray(window.QUESTBOT_BADGES_DATA)) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = './data/questbot-badges.js?v=20261215-art-manager-catalog';
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('Не удалось загрузить каталог новых бейджей.'));
+      document.head.appendChild(script);
+    });
   }
 
   function message(text, isError) {
@@ -269,6 +291,8 @@
     message('Проверяю права владельца Telegram…');
     try {
       await authenticate();
+      await loadQuestBadgeCatalog();
+      populateBadgeList();
       fileInput.disabled = false;
       list.disabled = false;
       showSharedImage();
