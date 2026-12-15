@@ -12,7 +12,7 @@
   if (tg.expand) tg.expand();
 
   const $ = id => document.getElementById(id);
-  const state = {token:'', data:null, badges:null, preview:null, filter:'all', busy:false, selected:null};
+  const state = {token:'', data:null, profile:null, badges:null, preview:null, filter:'all', busy:false, selected:null};
   const pending = new Map();
   let seq = 0, toastTimer = null;
 
@@ -201,7 +201,7 @@
   function closeQuest() { $('quest-modal').hidden=true; state.selected=null; }
 
   function renderBadges() {
-    const categories=state.badges.categories||[], all=state.badges.badges||[];
+    const categories=state.badges.categories||[], all=(state.badges.badges||[]).filter(b=>!b.is_past);
     $('badges-count').textContent=all.filter(b=>b.owned).length+' / '+all.length+' получено';
     const root=$('badges-categories'); root.replaceChildren();
     categories.forEach(cat=>{
@@ -251,7 +251,7 @@
   }
 
   function renderProfile() {
-    const p=state.data.profile||{}, name=nameOf(tgUser), username=tgUser.username?'@'+tgUser.username:'Ник не указан';
+    const p=state.profile||{}, name=nameOf(tgUser), username=tgUser.username?'@'+tgUser.username:'Ник не указан';
     const active=(state.badges.badges||[]).find(b=>b.code===p.active_badge);
     const stats=[['Баллы',p.points||0],['Выполнено',p.completed_quests||0],['Провалено',p.failed_quests||0],['Достижения',p.badges_count||0]];
     $('profile-card').innerHTML='<div class="qb-profile-identity"><div class="qb-profile-avatar">'+escapeHtml((name[0]||'?').toUpperCase())+'</div><div><h3>'+escapeHtml(name)+'</h3><p>'+escapeHtml(username)+'</p><p>ID: '+OWNER_ID+'</p></div></div>'+
@@ -267,20 +267,20 @@
       const auth=await bridge('auth',{initData:tg.initData});
       if(!auth||auth.status!==200||!auth.data||auth.data.ok!==true||!auth.data.token)throw new Error('Сервер не подтвердил вход владельца. Обнови API QuestBot и Apps Script.');
       state.token=auth.data.token;
-      state.data=await api('quest_data',{});
+      state.profile=await api('profile',{});
       state.badges=await api('data',{});
       const name=nameOf(tgUser);
       $('head-name').textContent=name;
       $('head-username').textContent=tgUser.username?'@'+tgUser.username:'ID: '+OWNER_ID;
       $('head-avatar').textContent=(name[0]||'?').toUpperCase();
-      $('event-status').textContent=state.data.event&&state.data.event.finished?'Сезон завершён':(state.data.event&&state.data.event.started?'Сезон идёт':'До старта сезона');
-      $('preview-note').hidden=!state.data.preview_only;
-      renderActive(); renderHistory(); renderBadges(); renderProfile();
+      $('event-status').textContent='Профиль владельца';
+      $('preview-note').hidden=!state.profile.preview_only;
+      renderBadges(); renderProfile();
     }catch(e){showError((e&&e.message)||'Не удалось открыть Mini App.');}
     finally{document.querySelectorAll('.qb-nav-btn').forEach(b=>b.disabled=false);}
   }
 
-  document.querySelectorAll('.qb-nav-btn').forEach(b=>b.addEventListener('click',()=>setScreen(b.dataset.screen)));
+  document.querySelectorAll('.qb-nav-btn:not(:disabled)').forEach(b=>b.addEventListener('click',()=>setScreen(b.dataset.screen)));
   document.querySelectorAll('[data-history-filter]').forEach(b=>b.addEventListener('click',()=>{
     state.filter=b.dataset.historyFilter;
     document.querySelectorAll('[data-history-filter]').forEach(x=>x.classList.toggle('active',x===b));
