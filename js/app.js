@@ -191,8 +191,7 @@
       setValue('owner-profile-failed', Number(profile.failed_quests || 0).toLocaleString('ru-RU'));
       setValue('owner-profile-role', profile.role_label || profile.role || 'Участник');
       setValue('owner-profile-badges', Number(profile.badges_count || 0).toLocaleString('ru-RU'));
-      setValue('owner-profile-gifts', Number(profile.gifts || 0).toLocaleString('ru-RU');
-      );
+      setValue('owner-profile-gifts', Number(profile.gifts || 0).toLocaleString('ru-RU'));
       const badge = profile.active_badge && currentData
         ? currentData.badges.find(item => item.code === profile.active_badge)
         : null;
