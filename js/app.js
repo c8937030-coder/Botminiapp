@@ -29,7 +29,7 @@
   const participantsView = document.getElementById('participants-view');
   const questsView = document.getElementById('quests-view');
   const ownerQuestsTab = document.getElementById('owner-quests-tab');
-  const ownerQuestProfileDetails = document.getElementById('owner-quest-profile-details');
+  const ownerProfilePage = document.getElementById('owner-profile-page');
   const participantsList = document.getElementById('participants-list');
   const participantsSummary = document.getElementById('participants-summary');
   const settingsView = document.getElementById('settings-view');
@@ -44,6 +44,11 @@
   let participantsLoaded = false;
   let ownerProfileLoading = false;
   let ownerProfileLoaded = false;
+  let profileReturnView = 'collection';
+  let questData = null;
+  let questDataLoading = false;
+  let questHistoryFilter = 'all';
+  let selectedQuestOffer = null;
   let appInitialized = false;
   let currentView = 'collection';
   const statsProfileModal = document.getElementById('stats-profile-modal');
@@ -108,7 +113,6 @@
     statsProfileRank.textContent = '';
     const details = document.getElementById('profile-details');
     if (details) details.hidden = true;
-    if (ownerQuestProfileDetails) ownerQuestProfileDetails.hidden = true;
     const canManageBot = Boolean(person.is_bot && currentUserKey === '8318167529');
     if (botManagement) botManagement.hidden = !canManageBot;
     if (profileUploadMessage) {
@@ -148,69 +152,60 @@
     if (closeButton) closeButton.focus();
   }
 
-  async function openOwnerQuestBotProfile(trigger) {
-    if (!statsProfileModal || !statsProfileAvatar || !telegramUser || String(telegramUser.id) !== '8318167529') return;
-    if (ownerProfileLoading) return;
+  async function loadOwnerQuestBotProfilePage() {
+    if (!ownerProfilePage || !telegramUser || String(telegramUser.id) !== '8318167529' || ownerProfileLoading) return;
     ownerProfileLoading = true;
-    lastStatsAvatarTrigger = trigger || null;
-    statsProfileModal.classList.remove('participant-preview');
-    statsProfileModal.hidden = false;
-    const oldDetails = document.getElementById('profile-details');
-    if (oldDetails) oldDetails.hidden = true;
-    if (ownerQuestProfileDetails) ownerQuestProfileDetails.hidden = false;
-    if (botManagement) botManagement.hidden = true;
-    if (statsProfileRank) statsProfileRank.textContent = 'Загружаем данные QuestBot…';
-    const nameFromTelegram = [telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(' ').trim() ||
-      (telegramUser.username ? '@' + telegramUser.username : 'Пользователь Telegram');
-    statsProfileName.textContent = nameFromTelegram;
-    statsProfileAvatar.alt = 'Аватар ' + nameFromTelegram;
-    const headerAvatar = document.getElementById('profile-avatar');
-    statsProfileAvatar.src = headerAvatar && headerAvatar.src ? headerAvatar.src : fallbackAvatar(nameFromTelegram);
-    statsProfileBadge.hidden = true;
-    const badgeNameNode = document.getElementById('stats-profile-badge-name');
-    if (badgeNameNode) { badgeNameNode.textContent = ''; badgeNameNode.hidden = true; }
+    const statusNode = document.getElementById('owner-page-status');
+    if (statusNode && !ownerProfileLoaded) statusNode.textContent = 'Загружаем данные QuestBot…';
     const setValue = (id, value) => {
       const node = document.getElementById(id);
       if (node) node.textContent = String(value == null ? '—' : value);
     };
-    ['owner-profile-username','owner-profile-id','owner-profile-points','owner-profile-completed',
-      'owner-profile-failed','owner-profile-role','owner-profile-badges','owner-profile-gifts'].forEach(id => setValue(id, '—'));
-    const closeButton = statsProfileModal.querySelector('[data-stats-profile-close]');
-    if (closeButton) closeButton.focus();
     try {
       const profile = await apiRequest('/api/rekbot/miniapp/profile');
       const username = profile.username || telegramUser.username || '';
       const displayName = [profile.first_name || telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(' ').trim() ||
         (username ? '@' + username : 'Пользователь Telegram');
-      statsProfileName.textContent = displayName;
-      statsProfileRank.textContent = profile.role_label || 'Профиль QuestBot';
-      setValue('owner-profile-username', username ? '@' + username : 'Ник не указан');
-      setValue('owner-profile-id', profile.user_id || telegramUser.id);
-      setValue('owner-profile-points', Number(profile.points || 0).toLocaleString('ru-RU'));
-      setValue('owner-profile-completed', Number(profile.completed_quests || 0).toLocaleString('ru-RU'));
-      setValue('owner-profile-failed', Number(profile.failed_quests || 0).toLocaleString('ru-RU'));
-      setValue('owner-profile-role', profile.role_label || profile.role || 'Участник');
-      setValue('owner-profile-badges', Number(profile.badges_count || 0).toLocaleString('ru-RU'));
-      setValue('owner-profile-gifts', Number(profile.gifts || 0).toLocaleString('ru-RU'));
-      const badge = profile.active_badge && currentData
-        ? currentData.badges.find(item => item.code === profile.active_badge)
-        : null;
-      if (badge) {
-        statsProfileBadge.hidden = false;
-        statsProfileBadge.alt = badge.name;
-        statsProfileBadge.classList.remove('rarity-rainbow','rarity-gold','rarity-silver');
-        const rarity = getBadgeRarityClass(badge.code);
-        if (rarity) statsProfileBadge.classList.add(rarity);
-        setBadgeImage(statsProfileBadge, badge.code);
-        if (badgeNameNode) { badgeNameNode.textContent = badge.name; badgeNameNode.hidden = false; }
+      setValue('owner-page-name', displayName);
+      setValue('owner-page-username', username ? '@' + username : 'Ник не указан');
+      setValue('owner-page-id', profile.user_id || telegramUser.id);
+      setValue('owner-page-points', Number(profile.points || 0).toLocaleString('ru-RU'));
+      setValue('owner-page-completed', Number(profile.completed_quests || 0).toLocaleString('ru-RU'));
+      setValue('owner-page-failed', Number(profile.failed_quests || 0).toLocaleString('ru-RU'));
+      setValue('owner-page-badges', Number(profile.badges_count || 0).toLocaleString('ru-RU'));
+      setValue('owner-page-gifts', Number(profile.gifts || 0).toLocaleString('ru-RU'));
+      setValue('owner-page-role', profile.role_label || profile.role || 'Участник');
+      const avatar = document.getElementById('owner-page-avatar');
+      const headerAvatar = document.getElementById('profile-avatar');
+      if (avatar) {
+        avatar.src = headerAvatar && headerAvatar.src ? headerAvatar.src : fallbackAvatar(displayName);
+        avatar.alt = 'Аватар ' + displayName;
+        avatar.onerror = () => { avatar.onerror = null; avatar.src = fallbackAvatar(displayName); };
       }
-      if (statsProfileAvatar && headerAvatar && headerAvatar.src) statsProfileAvatar.src = headerAvatar.src;
-      const status = document.getElementById('owner-profile-status');
-      if (status) status.textContent = profile.preview_only ? 'Предпросмотр профиля владельца' : 'Профиль QuestBot';
+      const activeRow = document.getElementById('owner-page-active-badge');
+      const activeArt = document.getElementById('owner-page-active-art-img');
+      const activeName = document.getElementById('owner-page-active-name');
+      const activeBadge = profile.active_badge && currentData
+        ? currentData.badges.find(item => item.code === profile.active_badge && item.owned && !item.is_past)
+        : null;
+      if (activeBadge && activeRow && activeArt && activeName) {
+        activeRow.hidden = false;
+        activeName.textContent = activeBadge.name;
+        activeArt.classList.remove('rarity-rainbow','rarity-gold','rarity-silver');
+        const rarity = getBadgeRarityClass(activeBadge.code);
+        if (rarity) activeArt.classList.add(rarity);
+        setBadgeImage(activeArt, activeBadge.code);
+        activeArt.alt = activeBadge.name;
+      } else if (activeRow) {
+        activeRow.hidden = true;
+      }
+      if (statusNode) statusNode.textContent = profile.preview_only
+        ? 'Служебный профиль владельца · просмотр без участия в рейтинге'
+        : 'Текущая статистика QuestBot';
+      ownerProfileLoaded = true;
     } catch (error) {
-      if (statsProfileRank) statsProfileRank.textContent = 'Не удалось загрузить: ' + (error && error.message ? error.message : 'ошибка сервера');
-      const status = document.getElementById('owner-profile-status');
-      if (status) status.textContent = 'Нет связи с QuestBot';
+      if (statusNode) statusNode.textContent = 'Не удалось загрузить профиль: ' + (error && error.message ? error.message : 'ошибка сервера');
+      ownerProfileLoaded = false;
     } finally {
       ownerProfileLoading = false;
     }
@@ -218,17 +213,16 @@
 
   async function openProfile(targetId, trigger, fallbackPerson) {
     if (String(targetId) === '8318167529' && String(currentUserKey) === '8318167529') {
-      return openOwnerQuestBotProfile(trigger);
+      switchView(currentView === 'profile' ? profileReturnView : 'profile');
+      return;
     }
     if (!statsProfileModal || !statsProfileAvatar || !sessionToken) return;
-    if (ownerQuestProfileDetails) ownerQuestProfileDetails.hidden = true;
     lastStatsAvatarTrigger = trigger || null;
     statsProfileModal.classList.remove('participant-preview');
     statsProfileModal.hidden = false;
     statsProfileRank.hidden = false;
     const details = document.getElementById('profile-details');
     if (details) details.hidden = false;
-    if (ownerQuestProfileDetails) ownerQuestProfileDetails.hidden = true;
     if (profileUploadMessage) profileUploadMessage.hidden = false;
     if (botManagement) botManagement.hidden = true;
     statsProfileName.textContent = fallbackPerson ? getPersonName(fallbackPerson) : 'Загрузка профиля…';
@@ -473,18 +467,23 @@
   if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;saveSettings()});
   function switchView(view) {
     const isOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
-    if (view === 'quests' && !isOwner) view = 'collection';
+    if ((view === 'quests' || view === 'profile') && !isOwner) view = 'collection';
+    if (view === 'profile' && currentView !== 'profile') profileReturnView = currentView;
     currentView = view;
     const showCollection = view === 'collection';
     const showStats = view === 'stats';
     const showParticipants = view === 'participants';
     const showSettings = view === 'settings';
     const showQuests = view === 'quests';
+    const showProfile = view === 'profile';
     if (collectionView) collectionView.hidden = !showCollection;
     if (statsView) statsView.hidden = !showStats;
     if (participantsView) participantsView.hidden = !showParticipants;
     if (settingsView) settingsView.hidden = !showSettings;
     if (questsView) questsView.hidden = !showQuests;
+    if (ownerProfilePage) ownerProfilePage.hidden = !showProfile;
+    const mainNav = document.querySelector('.view-switch');
+    if (mainNav) mainNav.hidden = showProfile;
     navButtons.forEach(button => {
       const active = button.dataset.viewTarget === view;
       button.classList.toggle('active', active);
@@ -493,6 +492,8 @@
     if (!appInitialized) return;
     if (showStats && !statsLoaded) loadStats();
     if (showParticipants && !participantsLoaded) loadParticipants();
+    if (showQuests) loadQuestData();
+    if (showProfile) loadOwnerQuestBotProfilePage();
   }
   if(settingsGear)settingsGear.addEventListener('click',()=>switchView(settingsView && !settingsView.hidden?'collection':'settings'));
 
@@ -645,8 +646,163 @@
     }
   }
 
+  function escapeQuestText(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[ch]));
+  }
+
+  function renderQuestOffers(offers, diceLeft) {
+    const list = document.getElementById('quest-offer-list');
+    const rerollButton = document.getElementById('quest-reroll-btn');
+    if (!list) return;
+    list.replaceChildren();
+    selectedQuestOffer = null;
+    if (!Array.isArray(offers) || !offers.length) {
+      const empty = document.createElement('div');
+      empty.className = 'quest-empty';
+      empty.innerHTML = '<strong>Пока нет списка заданий</strong><span>Нажми «Получить квесты», чтобы открыть общий черновик из QuestBot.</span>';
+      list.appendChild(empty);
+    } else {
+      offers.forEach((offer, index) => {
+        const card = document.createElement('article');
+        card.className = 'quest-offer-card' + (offer.is_extra ? ' quest-offer-extra' : '');
+        const head = document.createElement('div');
+        head.className = 'quest-offer-head';
+        const kind = document.createElement('span');
+        kind.className = 'quest-offer-kind';
+        kind.textContent = offer.is_extra ? '🔥 ЭКСТРА-КВЕСТ' : 'ОБЫЧНЫЙ КВЕСТ';
+        const difficulty = document.createElement('span');
+        difficulty.className = 'quest-offer-difficulty';
+        difficulty.textContent = offer.difficulty || 'Сложность не указана';
+        head.append(kind,difficulty);
+        const title = document.createElement('h4');
+        title.textContent = (index+1)+'. '+(offer.name || 'Задание');
+        const description = document.createElement('p');
+        description.className = 'quest-offer-description';
+        description.textContent = offer.description || '';
+        const stats = document.createElement('div');
+        stats.className = 'quest-offer-stats';
+        const chips = [
+          ['🏆', Number(offer.points || 0)+' баллов'],
+          ['⏱️', Number(offer.time_mins || 0)+' мин'],
+          ['📸', Number(offer.required_proofs || 0)+' доказ.']
+        ];
+        if (Number(offer.bonus_points || 0)>0) chips.push(['✨','+'+Number(offer.bonus_points)+' бонус']);
+        if (Number(offer.penalty || 0)!==0) chips.push(['⚠️',String(offer.penalty)+' штраф']);
+        chips.forEach(([emoji,label])=>{
+          const chip=document.createElement('span');chip.className='quest-offer-chip';chip.textContent=emoji+' '+label;stats.appendChild(chip);
+        });
+        card.append(head,title,description,stats);
+        list.appendChild(card);
+      });
+    }
+    const count = Number(diceLeft == null ? 3 : diceLeft);
+    if (rerollButton) {
+      rerollButton.textContent = '🎲 Кубик · '+count;
+      rerollButton.disabled = !questData || !questData.draft_id || count <= 0 || !offers || !offers.length;
+    }
+  }
+
+  function renderQuestRows(containerId, rows, emptyTitle, emptyText, historyMode=false) {
+    const container=document.getElementById(containerId);
+    if(!container)return;
+    container.replaceChildren();
+    let items=Array.isArray(rows)?rows.slice():[];
+    if(historyMode && questHistoryFilter!=='all') items=items.filter(item=>item.status===questHistoryFilter || (questHistoryFilter==='done'&&item.status==='done') || (questHistoryFilter==='failed'&&item.status==='failed'));
+    if(!items.length){
+      const empty=document.createElement('div');empty.className='quest-empty';
+      empty.innerHTML='<strong>'+escapeQuestText(emptyTitle)+'</strong><span>'+escapeQuestText(emptyText)+'</span>';
+      container.appendChild(empty);return;
+    }
+    items.forEach(item=>{
+      const card=document.createElement('article');card.className='quest-active-card';
+      const head=document.createElement('div');head.className='quest-active-head';
+      const title=document.createElement('strong');title.textContent=item.name||'Задание';
+      const status=document.createElement('span');status.className='quest-active-status status-'+String(item.status||'').replace(/[^a-z]/g,'');
+      status.textContent=item.status==='done'?'Выполнено':item.status==='failed'?'Провалено':item.status==='pending'?'На проверке':'Активно';
+      head.append(title,status);
+      const desc=document.createElement('p');desc.textContent=item.description||'';
+      const info=document.createElement('div');info.className='quest-offer-stats';
+      const pts=document.createElement('span');pts.className='quest-offer-chip';pts.textContent='🏆 '+Number(item.awarded_points||item.base_points||item.points||0)+' баллов';
+      const time=document.createElement('span');time.className='quest-offer-chip';
+      if(item.status==='active'||item.status==='pending'){
+        const mins=Math.max(0,Math.floor(Number(item.remaining_seconds||0)/60));
+        time.textContent='⏳ Осталось '+mins+' мин';
+      }else{
+        time.textContent=item.end_time?'📅 '+new Date(Number(item.end_time)*1000).toLocaleString('ru-RU'):'История';
+      }
+      info.append(pts,time);
+      card.append(head,desc,info);
+      container.appendChild(card);
+    });
+  }
+
+  async function loadQuestData(force=false) {
+    if (questDataLoading) return;
+    questDataLoading=true;
+    const status=document.getElementById('quest-preview-note');
+    const list=document.getElementById('quest-current-list');
+    if(status) status.textContent='Загружаем общие данные квестов QuestBot…';
+    try{
+      questData=await apiRequest('/api/questbot/miniapp/v2/data');
+      renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет','Здесь отображаются активные задания из базы QuestBot.');
+      renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
+      renderQuestOffers(questData.offers,questData.dice_left);
+      if(status) status.textContent=questData.preview_note || 'Список заданий и кубики синхронизированы с /q и /quest.';
+      const getButton=document.getElementById('quest-get-offers-btn');
+      if(getButton) getButton.disabled=false;
+      return questData;
+    }catch(error){
+      if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
+      if(list){list.replaceChildren();const e=document.createElement('div');e.className='quest-empty';e.textContent='Нет соединения с сервером QuestBot.';list.appendChild(e);}
+      return null;
+    }finally{questDataLoading=false;}
+  }
+
+  async function createQuestOffers() {
+    const button=document.getElementById('quest-get-offers-btn');
+    const status=document.getElementById('quest-preview-note');
+    if(button)button.disabled=true;
+    if(status)status.textContent='Получаем общий список заданий…';
+    try{
+      const data=await apiRequest('/api/questbot/miniapp/v2/offers/create',{method:'POST',body:'{}'});
+      if(!questData)questData={};
+      questData.draft_id=data.draft_id;questData.offers=data.offers;questData.dice_left=data.dice_left;
+      renderQuestOffers(data.offers,data.dice_left);
+      if(status)status.textContent='Черновик сохранён в общей базе QuestBot. Команды /q и /quest увидят тот же список для этого пользователя.';
+    }catch(error){if(status)status.textContent=error.message||'Не удалось получить задания.';}
+    finally{if(button)button.disabled=false;}
+  }
+
+  async function rerollQuestOffers() {
+    const button=document.getElementById('quest-reroll-btn');
+    const status=document.getElementById('quest-preview-note');
+    if(!questData||!questData.draft_id||!button||button.disabled)return;
+    button.disabled=true;
+    if(status)status.textContent='Перебрасываем обычные квесты…';
+    try{
+      const data=await apiRequest('/api/questbot/miniapp/v2/offers/reroll',{
+        method:'POST',body:JSON.stringify({draft_id:questData.draft_id})
+      });
+      questData.offers=data.offers;questData.dice_left=data.dice_left;
+      renderQuestOffers(data.offers,data.dice_left);
+      if(status)status.textContent='Готово. Остаток кубиков общий с командой /q: '+data.dice_left+'. Экстра-квесты сохранены.';
+    }catch(error){if(status)status.textContent=error.message||'Не удалось перебросить задания.';}
+    finally{renderQuestOffers(questData.offers,questData.dice_left);}
+  }
+
   navButtons.forEach(button => button.addEventListener('click', () => switchView(button.dataset.viewTarget)));
 
+  const getQuestOffersButton=document.getElementById('quest-get-offers-btn');
+  if(getQuestOffersButton)getQuestOffersButton.addEventListener('click',createQuestOffers);
+  const rerollQuestButton=document.getElementById('quest-reroll-btn');
+  if(rerollQuestButton)rerollQuestButton.addEventListener('click',rerollQuestOffers);
+  document.querySelectorAll('[data-quest-history-filter]').forEach(button=>button.addEventListener('click',()=>{
+    questHistoryFilter=button.dataset.questHistoryFilter;
+    document.querySelectorAll('[data-quest-history-filter]').forEach(x=>x.classList.toggle('active',x===button));
+    if(questData)renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
+  }));
   document.querySelectorAll('[data-quest-subview]').forEach(button => {
     button.addEventListener('click', () => {
       const view = button.dataset.questSubview;
@@ -723,12 +879,21 @@
     ownProfileAvatar.setAttribute('tabindex', '0');
     ownProfileAvatar.setAttribute('aria-label', 'Открыть свой профиль');
     ownProfileAvatar.addEventListener('click', () => {
-      if (telegramUser && telegramUser.id) openProfile(telegramUser.id, ownProfileAvatar);
+      if (!telegramUser || !telegramUser.id) return;
+      if (String(telegramUser.id) === '8318167529') {
+        switchView(currentView === 'profile' ? profileReturnView : 'profile');
+      } else {
+        openProfile(telegramUser.id, ownProfileAvatar);
+      }
     });
     ownProfileAvatar.addEventListener('keydown', event => {
       if ((event.key === 'Enter' || event.key === ' ') && telegramUser && telegramUser.id) {
         event.preventDefault();
-        openProfile(telegramUser.id, ownProfileAvatar);
+        if (String(telegramUser.id) === '8318167529') {
+          switchView(currentView === 'profile' ? profileReturnView : 'profile');
+        } else {
+          openProfile(telegramUser.id, ownProfileAvatar);
+        }
       }
     });
   }
@@ -916,11 +1081,15 @@
         participants: '/api/rekbot/miniapp/participants',
         profile: '/api/rekbot/miniapp/profile',
         avatar: '/api/rekbot/miniapp/avatar',
-        bot_name: '/api/rekbot/miniapp/bot-name'
+        bot_name: '/api/rekbot/miniapp/bot-name',
+        quest_data: '/api/questbot/miniapp/v2/data',
+        quest_create: '/api/questbot/miniapp/v2/offers/create',
+        quest_reroll: '/api/questbot/miniapp/v2/offers/reroll',
+        quest_accept: '/api/questbot/miniapp/v2/quests/accept'
       })[action], {
-        method: ['data', 'stats', 'participants', 'avatar'].includes(action) ? 'GET' : 'POST',
+        method: ['data', 'stats', 'participants', 'avatar', 'quest_data'].includes(action) ? 'GET' : 'POST',
         headers,
-        body: ['data', 'stats', 'participants', 'avatar'].includes(action) ? undefined : JSON.stringify(payload || {}),
+        body: ['data', 'stats', 'participants', 'avatar', 'quest_data'].includes(action) ? undefined : JSON.stringify(payload || {}),
         cache: 'no-store',
         credentials: 'omit'
       });
@@ -989,6 +1158,10 @@
       : path.endsWith('/participants') ? 'participants'
       : path.endsWith('/profile') ? 'profile'
       : path.endsWith('/avatar') ? 'avatar'
+      : path.endsWith('/v2/data') ? 'quest_data'
+      : path.endsWith('/v2/offers/create') ? 'quest_create'
+      : path.endsWith('/v2/offers/reroll') ? 'quest_reroll'
+      : path.endsWith('/v2/quests/accept') ? 'quest_accept'
       : null;
     if (!action) throw new Error('Неизвестный запрос Mini App.');
 
@@ -1068,8 +1241,9 @@
       throw new Error('Сервер вернул некорректный список достижений.');
     }
     let sourceBadges = data.badges.slice();
-    // The owner gets QuestBot's current catalogue as a supplement if the running server has an older badge list.
     const isBotOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
+    const cursesUpdateEnabled = Boolean(data.curses_update_enabled);
+    const curseBadgeCodes = new Set(['black_mage','hate_you','not_on_my_watch']);
     if (isBotOwner) {
       const knownCodes = new Set(sourceBadges.map(item => String(item.code || '')));
       for (const meta of (window.QUESTBOT_BADGES_DATA || window.BADGES_DATA || [])) {
@@ -1079,6 +1253,8 @@
       }
       sourceBadges = sourceBadges.filter(item => !Boolean(item.is_past));
     }
+    sourceBadges = sourceBadges.filter(item => !Boolean(item.is_past) &&
+      (cursesUpdateEnabled || !curseBadgeCodes.has(String(item.code || ''))));
     if (isBotOwner && !sourceBadges.some(item => item.code === 'owner')) {
       const ownerMeta = (window.QUESTBOT_BADGES_DATA || window.BADGES_DATA || []).find(item => item.code === 'owner');
       if (ownerMeta) sourceBadges.push({...ownerMeta, owned: true, active: false, locked: false, secret: false});
@@ -1161,6 +1337,7 @@
     return {
       user_id: data.user_id,
       active_badge: data.active_badge || null,
+      curses_update_enabled: Boolean(data.curses_update_enabled),
       badges,
       categories: normalizedCategories
     };
@@ -1304,13 +1481,15 @@
     ui.categories.replaceChildren();
 
     const badges = currentData.badges;
-    const countable = badges.filter(badge => !badge.is_past && !badge.secret);
+    const countable = badges.filter(badge => !badge.is_past && !badge.secret &&
+      (!new Set(['black_mage','hate_you','not_on_my_watch']).has(badge.code) || Boolean(currentData.curses_update_enabled)));
     const earnedCount = countable.filter(badge => badge.owned).length;
     ui.count.textContent = earnedCount + ' / ' + countable.length + ' получено';
 
     for (const category of currentData.categories) {
       const groupBadges = category.badges.filter(badge =>
-        (!badge.is_past || badge.owned) && (!badge.secret || badge.owned)
+        !badge.is_past && (!badge.secret || badge.owned) &&
+        (Boolean(currentData.curses_update_enabled) || !['black_mage','hate_you','not_on_my_watch'].includes(badge.code))
       );
       if (!groupBadges.length) continue;
 
@@ -1392,8 +1571,12 @@
   });
 
   function renderLoadingList() {
-    const source = Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : [];
-    const available = source.filter(item => !item.is_past && (!item.secret || item.code === 'owner'));
+    const isOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
+    const source = isOwner && Array.isArray(window.QUESTBOT_BADGES_DATA)
+      ? window.QUESTBOT_BADGES_DATA
+      : (Array.isArray(window.BADGES_DATA) ? window.BADGES_DATA : []);
+    const hiddenCurseCodes = new Set(['black_mage','hate_you','not_on_my_watch']);
+    const available = source.filter(item => !item.is_past && !hiddenCurseCodes.has(item.code) && (!item.secret || item.code === 'owner'));
     const grouped = new Map();
     for (const item of available) {
       const group = item.group || 'Основное';
