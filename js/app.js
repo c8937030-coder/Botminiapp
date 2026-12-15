@@ -481,6 +481,10 @@
     if (statsView) statsView.hidden = !showStats;
     if (participantsView) participantsView.hidden = !showParticipants;
     if (settingsView) settingsView.hidden = !showSettings;
+    if (settingsGear) {
+      settingsGear.classList.toggle('is-open', showSettings);
+      settingsGear.setAttribute('aria-expanded', showSettings ? 'true' : 'false');
+    }
     if (questsView) questsView.hidden = !showQuests;
     if (ownerProfilePage) ownerProfilePage.hidden = !showProfile;
     const mainNav = document.querySelector('.view-switch');
