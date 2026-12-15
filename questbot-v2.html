@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="robots" content="noindex,nofollow">
+  <title>QuestBot · Mini App</title>
+  <link rel="stylesheet" href="./css/questbot-v2.css?v=20261215-v2">
+</head>
+<body>
+  <main class="qb-shell">
+    <header class="qb-header">
+      <div class="qb-brand">
+        <div class="qb-brand-mark">Q</div>
+        <div>
+          <div class="qb-eyebrow">QUESTBOT</div>
+          <h1>Панель участника</h1>
+        </div>
+      </div>
+      <div class="qb-user-head">
+        <div class="qb-user-avatar" id="head-avatar">?</div>
+        <div class="qb-user-lines">
+          <strong id="head-name">Загрузка…</strong>
+          <span id="head-username">Подключение к Telegram</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="qb-nav" aria-label="Разделы">
+      <button class="qb-nav-btn active" type="button" data-screen="quests">Квесты</button>
+      <button class="qb-nav-btn" type="button" data-screen="history">История</button>
+      <button class="qb-nav-btn" type="button" data-screen="badges">Достижения</button>
+      <button class="qb-nav-btn" type="button" data-screen="profile">Профиль</button>
+    </nav>
+
+    <section class="qb-screen" id="screen-quests">
+      <div class="qb-section-head">
+        <div><p class="qb-eyebrow">ТВОИ ЗАДАНИЯ</p><h2>Квесты</h2></div>
+        <span class="qb-status-pill" id="event-status">Проверяем сезон</span>
+      </div>
+      <div class="qb-preview-note" id="preview-note" hidden>
+        <strong>Режим предпросмотра</strong>
+        <span>Ты видишь интерфейс будущего Mini App. Служебный аккаунт владельца не участвует в сезоне, поэтому пробные действия не меняют базу и рейтинг.</span>
+      </div>
+      <div id="active-quests" class="qb-card-list">
+        <div class="qb-loading">Загружаем текущие квесты…</div>
+      </div>
+      <div class="qb-choice-panel">
+        <div class="qb-choice-copy">
+          <p class="qb-eyebrow">НОВЫЙ ВЫБОР</p>
+          <h3>Получить задания</h3>
+          <p>Три обычных квеста и шанс получить дополнительный экстра-квест.</p>
+        </div>
+        <button id="get-quests-btn" class="qb-primary-btn" type="button">🎲 Выбрать квесты</button>
+      </div>
+      <div id="quest-options-wrap" class="qb-options-wrap" hidden>
+        <div class="qb-options-head">
+          <div><p class="qb-eyebrow">ТЕБЕ ВЫПАЛО</p><h3>Выбери одно задание</h3></div>
+          <button id="reroll-btn" class="qb-secondary-btn" type="button">🎲 Кубики · <span id="rerolls-left">3</span></button>
+        </div>
+        <div id="quest-options" class="qb-card-list"></div>
+        <p class="qb-help">Кубики меняют обычные задания. Выпавший экстра-квест остаётся на месте.</p>
+      </div>
+    </section>
+
+    <section class="qb-screen" id="screen-history" hidden>
+      <div class="qb-section-head"><div><p class="qb-eyebrow">ТВОЙ ПУТЬ</p><h2>История квестов</h2></div></div>
+      <div class="qb-filter-row">
+        <button class="qb-filter active" type="button" data-history-filter="all">Все</button>
+        <button class="qb-filter" type="button" data-history-filter="done">Выполненные</button>
+        <button class="qb-filter" type="button" data-history-filter="failed">Проваленные</button>
+      </div>
+      <div id="history-list" class="qb-card-list"><div class="qb-loading">Загружаем историю…</div></div>
+    </section>
+
+    <section class="qb-screen" id="screen-badges" hidden>
+      <div class="qb-section-head"><div><p class="qb-eyebrow">КОЛЛЕКЦИЯ</p><h2>Достижения</h2></div><span class="qb-count" id="badges-count">0 получено</span></div>
+      <div id="badges-categories" class="qb-badge-groups"><div class="qb-loading">Загружаем достижения…</div></div>
+      <aside class="qb-badge-detail" id="badge-detail" hidden></aside>
+    </section>
+
+    <section class="qb-screen" id="screen-profile" hidden>
+      <div class="qb-section-head"><div><p class="qb-eyebrow">АККАУНТ</p><h2>Профиль</h2></div></div>
+      <div id="profile-card" class="qb-profile-card"><div class="qb-loading">Загружаем профиль…</div></div>
+    </section>
+
+    <div class="qb-modal" id="quest-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-quest-name">
+      <div class="qb-modal-backdrop" data-modal-close></div>
+      <div class="qb-modal-panel">
+        <button class="qb-modal-close" type="button" data-modal-close aria-label="Закрыть">×</button>
+        <p class="qb-eyebrow" id="modal-quest-type">КВЕСТ</p>
+        <h2 id="modal-quest-name">Название</h2>
+        <p id="modal-quest-description"></p>
+        <div class="qb-modal-stats" id="modal-quest-stats"></div>
+        <button id="modal-accept-btn" class="qb-primary-btn qb-wide" type="button">Принять квест</button>
+        <p class="qb-modal-hint" id="modal-accept-hint"></p>
+      </div>
+    </div>
+
+    <div id="qb-toast" class="qb-toast" role="status" aria-live="polite"></div>
+    <footer class="qb-footer">QuestBot · предварительный доступ владельца</footer>
+  </main>
+  <script src="./js/telegram-web-app.js"></script>
+  <script src="./js/questbot-v2.js?v=20261215-v2"></script>
+</body>
+</html>
