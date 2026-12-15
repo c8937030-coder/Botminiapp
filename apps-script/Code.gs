@@ -21,10 +21,38 @@ const GITHUB_REPO = "Botminiapp";
 const GITHUB_BRANCH = "main";
 const GITHUB_TOKEN_PROPERTY = "GITHUB_TOKEN";
 const BADGE_CODES = [
-  "promoter_junior", "promoter_middle", "promoter_overdrive",
-  "promoter_first_round", "recruit_10", "recruit_25", "recruit_50",
-  "recruit_100", "daily_points_50", "daily_points_100",
-  "daily_invite_5", "daily_invite_10", "hult_crown", "owner", "creator"
+  "promoter_junior",
+  "promoter_middle",
+  "promoter_overdrive",
+  "promoter_first_round",
+  "recruit_10",
+  "recruit_25",
+  "recruit_50",
+  "recruit_100",
+  "daily_points_50",
+  "daily_points_100",
+  "daily_invite_5",
+  "daily_invite_10",
+  "new_job",
+  "first_fail",
+  "black_mage",
+  "hate_you",
+  "im_hurrying",
+  "third_fail",
+  "tenth_fail",
+  "efficient",
+  "extra_active",
+  "communicative",
+  "quality",
+  "chaos",
+  "not_on_my_watch",
+  "hardcorer",
+  "close_call",
+  "hult_crown",
+  "top_quest",
+  "loh",
+  "owner",
+  "creator"
 ];
 
 function doGet() {
