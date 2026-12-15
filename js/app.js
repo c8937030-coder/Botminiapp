@@ -1331,6 +1331,17 @@
         : []
     })).filter(category => category.badges.length);
     const categorized = new Set(normalizedCategories.flatMap(category => category.badges.map(badge => badge.code)));
+    // Keep Mini App badge sections in the intended order, even when owner-only
+    // QuestBot badges add the Испытания category after RekBot categories.
+    const categoryOrder = ['Основное', 'Испытания', 'Наследие', 'Админ'];
+    normalizedCategories.sort((a, b) => {
+      const ai = categoryOrder.indexOf(a.name);
+      const bi = categoryOrder.indexOf(b.name);
+      const ar = ai === -1 ? categoryOrder.length : ai;
+      const br = bi === -1 ? categoryOrder.length : bi;
+      return ar - br;
+    });
+
     for (const badge of badges) {
       if (categorized.has(badge.code)) continue;
       let category = normalizedCategories.find(item => item.name === badge.group);
