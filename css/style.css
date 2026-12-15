@@ -1301,3 +1301,65 @@ html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-g
   .quest-take-card { padding:15px; }
   .quest-dice-row { align-items:flex-start; flex-direction:column; }
 }
+
+
+/* Full-screen owner profile, entered/exited only from the Telegram avatar. */
+.owner-profile-page { max-width:860px; margin:0 auto; padding:2px 0 34px; }
+.owner-profile-page[hidden] { display:none!important; }
+.owner-profile-page-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin:6px 0 19px; }
+.owner-profile-page-heading h2 { margin:5px 0 7px; font-size:26px; letter-spacing:-.03em; }
+.owner-profile-kicker { margin:0; color:var(--purple); font-size:9px; font-weight:850; letter-spacing:.18em; }
+.owner-profile-back-hint { margin:0; color:var(--muted); font-size:11px; }
+.owner-profile-season { margin-top:5px; padding:7px 10px; border:1px solid var(--stroke); border-radius:999px; color:var(--muted); font-size:9px; letter-spacing:.12em; }
+.owner-profile-hero { display:flex; align-items:center; gap:20px; padding:22px; border:1px solid var(--stroke); border-radius:18px; background:linear-gradient(125deg,var(--panel2),var(--panel)); }
+.owner-profile-portrait { width:104px; height:104px; flex:0 0 104px; padding:4px; border-radius:50%; border:1px solid var(--stroke); background:var(--panel2); }
+.owner-profile-portrait img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.owner-profile-identity { min-width:0; }
+.owner-profile-identity h3 { margin:0 0 6px; font-size:26px; line-height:1.15; font-weight:850; overflow-wrap:anywhere; }
+.owner-profile-identity p { margin:0 0 8px; color:var(--muted); font-size:13px; }
+.owner-profile-id-line { color:var(--faint); font-size:9px; letter-spacing:.13em; }
+.owner-profile-id-line strong { margin-left:6px; color:var(--text); font-size:12px; letter-spacing:0; font-variant-numeric:tabular-nums; }
+.owner-profile-role { display:inline-flex; margin-top:10px; padding:5px 9px; border:1px solid var(--stroke); border-radius:999px; color:var(--purple); background:var(--panel); font-size:10px; font-weight:700; }
+.owner-page-active-badge { display:flex; align-items:center; gap:14px; margin-top:13px; padding:13px 16px; border:1px solid var(--stroke); border-radius:15px; background:var(--panel); }
+.owner-page-active-badge[hidden] { display:none!important; }
+.owner-page-active-art { width:58px; height:58px; flex:0 0 58px; padding:3px; border-radius:50%; background:var(--panel2); border:1px solid var(--stroke); }
+.owner-page-active-art img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+.owner-page-active-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.owner-page-active-copy span { color:var(--muted); font-size:9px; letter-spacing:.12em; }
+.owner-page-active-copy strong { color:var(--text); font-size:15px; }
+.owner-page-active-copy small { color:var(--faint); font-size:10px; }
+.owner-profile-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; margin-top:14px; }
+.owner-profile-metric { min-width:0; padding:16px 17px; border:1px solid var(--stroke); border-radius:14px; background:var(--panel); }
+.owner-profile-metric span { display:block; color:var(--muted); font-size:11px; margin-bottom:9px; }
+.owner-profile-metric strong { display:block; font-size:26px; font-weight:850; line-height:1.05; color:var(--text); overflow-wrap:anywhere; }
+.owner-profile-metric small { display:block; margin-top:7px; color:var(--faint); font-size:10px; }
+.owner-profile-metric-primary { background:linear-gradient(145deg,var(--panel2),var(--panel)); border-color:color-mix(in srgb,var(--purple) 35%,var(--stroke)); }
+.owner-profile-metric-primary strong { color:var(--purple); font-size:30px; }
+.owner-profile-page-status { margin:14px 3px 0; color:var(--muted); font-size:10px; text-align:center; }
+
+.quest-offer-card,.quest-active-card { padding:15px 16px; border:1px solid var(--stroke); border-radius:14px; background:var(--panel); }
+.quest-offer-extra { border-color:#8065be; background:linear-gradient(130deg,var(--panel2),var(--panel)); }
+.quest-offer-head,.quest-active-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; }
+.quest-offer-kind { color:var(--purple); font-size:9px; font-weight:850; letter-spacing:.1em; }
+.quest-offer-difficulty { color:var(--muted); font-size:10px; }
+.quest-offer-card h4 { margin:0 0 7px; font-size:15px; line-height:1.3; }
+.quest-offer-description,.quest-active-card p { margin:0; color:var(--muted); font-size:11px; line-height:1.5; white-space:pre-line; }
+.quest-offer-stats { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.quest-offer-chip { padding:5px 8px; border:1px solid var(--stroke); border-radius:999px; color:var(--muted); font-size:9px; white-space:nowrap; }
+.quest-active-card strong { color:var(--text); font-size:13px; }
+.quest-active-status { padding:4px 7px; border-radius:999px; background:var(--panel2); color:var(--muted); font-size:9px; white-space:nowrap; }
+.quest-active-status.status-done { color:#86cba4; }
+.quest-active-status.status-failed { color:#e38d8d; }
+.quest-active-status.status-pending { color:var(--purple); }
+.quest-action-button:disabled { opacity:.5; cursor:not-allowed; }
+@media(max-width:600px) {
+  .owner-profile-page-heading h2 { font-size:23px; }
+  .owner-profile-hero { gap:14px; padding:16px; }
+  .owner-profile-portrait { width:78px; height:78px; flex-basis:78px; }
+  .owner-profile-identity h3 { font-size:20px; }
+  .owner-profile-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .owner-profile-metric { padding:13px; }
+  .owner-profile-metric strong { font-size:22px; }
+  .owner-profile-metric-primary strong { font-size:26px; }
+  .owner-page-active-art { width:50px; height:50px; flex-basis:50px; }
+}
