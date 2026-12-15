@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261215-archived-owned-badge-fix';
+    script.src = './js/app.js?v=20261215-badge-layout-fix';
     document.body.appendChild(script);
   };
 
