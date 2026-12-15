@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261215-full-profile-shared-quests';
+    script.src = './js/app.js?v=20261215-archived-owned-badge-fix';
     document.body.appendChild(script);
   };
 
