@@ -156,7 +156,7 @@
     if (!ownerProfilePage || !telegramUser || String(telegramUser.id) !== '8318167529' || ownerProfileLoading) return;
     ownerProfileLoading = true;
     const statusNode = document.getElementById('owner-page-status');
-    if (statusNode && !ownerProfileLoaded) statusNode.textContent = 'Загружаем данные QuestBot…';
+    if (statusNode && !ownerProfileLoaded) statusNode.textContent = 'Загружаем данные профиля…';
     const setValue = (id, value) => {
       const node = document.getElementById(id);
       if (node) node.textContent = String(value == null ? '—' : value);
@@ -201,7 +201,7 @@
       }
       if (statusNode) statusNode.textContent = profile.preview_only
         ? 'Служебный профиль владельца · просмотр без участия в рейтинге'
-        : 'Текущая статистика QuestBot';
+        : 'Текущая статистика';
       ownerProfileLoaded = true;
     } catch (error) {
       if (statusNode) statusNode.textContent = 'Не удалось загрузить профиль: ' + (error && error.message ? error.message : 'ошибка сервера');
@@ -661,7 +661,7 @@
     if (!Array.isArray(offers) || !offers.length) {
       const empty = document.createElement('div');
       empty.className = 'quest-empty';
-      empty.innerHTML = '<strong>Пока нет списка заданий</strong><span>Нажми «Получить квесты», чтобы открыть общий черновик из QuestBot.</span>';
+      empty.innerHTML = '<strong>Пока нет списка заданий</strong><span>Нажми «Получить квесты», чтобы открыть общий список заданий.</span>';
       list.appendChild(empty);
     } else {
       offers.forEach((offer, index) => {
@@ -743,10 +743,10 @@
     questDataLoading=true;
     const status=document.getElementById('quest-preview-note');
     const list=document.getElementById('quest-current-list');
-    if(status) status.textContent='Загружаем общие данные квестов QuestBot…';
+    if(status) status.textContent='Загружаем общие данные квестов…';
     try{
       questData=await apiRequest('/api/questbot/miniapp/v2/data');
-      renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет','Здесь отображаются активные задания из базы QuestBot.');
+      renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет','Здесь отображаются активные задания из общей базы.');
       renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
       renderQuestOffers(questData.offers,questData.dice_left);
       const getButton=document.getElementById('quest-get-offers-btn');
@@ -764,7 +764,7 @@
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
-      if(list){list.replaceChildren();const e=document.createElement('div');e.className='quest-empty';e.textContent='Нет соединения с сервером QuestBot.';list.appendChild(e);}
+      if(list){list.replaceChildren();const e=document.createElement('div');e.className='quest-empty';e.textContent='Нет соединения с сервером.';list.appendChild(e);}
       return null;
     }finally{questDataLoading=false;}
   }
@@ -779,7 +779,7 @@
       if(!questData)questData={};
       questData.draft_id=data.draft_id;questData.offers=data.offers;questData.dice_left=data.dice_left;
       renderQuestOffers(data.offers,data.dice_left);
-      if(status)status.textContent='Черновик сохранён в общей базе QuestBot. Команды /q и /quest увидят тот же список для этого пользователя.';
+      if(status)status.textContent='Черновик сохранён в общей базе. Команды /q и /quest увидят тот же список для этого пользователя.';
     }catch(error){if(status)status.textContent=error.message||'Не удалось получить задания.';}
     finally{if(button)button.disabled=false;}
   }
@@ -1332,7 +1332,7 @@
     })).filter(category => category.badges.length);
     const categorized = new Set(normalizedCategories.flatMap(category => category.badges.map(badge => badge.code)));
     // Keep Mini App badge sections in the intended order, even when owner-only
-    // QuestBot badges add the Испытания category after RekBot categories.
+    // Дополнительные достижения добавляют категорию «Испытания».
     const categoryOrder = ['Основное', 'Испытания', 'Наследие', 'Админ'];
     normalizedCategories.sort((a, b) => {
       const ai = categoryOrder.indexOf(a.name);
