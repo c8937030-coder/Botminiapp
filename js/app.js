@@ -700,7 +700,7 @@
     const count = Number(diceLeft == null ? 3 : diceLeft);
     if (rerollButton) {
       rerollButton.textContent = '🎲 Кубик · '+count;
-      rerollButton.disabled = !questData || !questData.draft_id || count <= 0 || !offers || !offers.length;
+      rerollButton.disabled = !questData || !questData.event || !questData.event.started || questData.event.finished || !questData.draft_id || count <= 0 || !offers || !offers.length;
     }
   }
 
@@ -749,9 +749,18 @@
       renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет','Здесь отображаются активные задания из базы QuestBot.');
       renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
       renderQuestOffers(questData.offers,questData.dice_left);
-      if(status) status.textContent=questData.preview_note || 'Список заданий и кубики синхронизированы с /q и /quest.';
       const getButton=document.getElementById('quest-get-offers-btn');
-      if(getButton) getButton.disabled=false;
+      const eventInfo=questData.event||{};
+      const canGet=Boolean(eventInfo.started&&!eventInfo.finished);
+      if(getButton){
+        getButton.disabled=!canGet;
+        getButton.textContent=eventInfo.finished?'🏁 Сезон завершён':(!eventInfo.started?'⏳ До старта':'🎲 Получить квесты');
+      }
+      if(status) status.textContent=eventInfo.finished
+        ? 'Сезон завершён. Новые квесты больше не выдаются.'
+        : (!eventInfo.started
+          ? 'Сезон ещё не начался. Выдача откроется одновременно с командой /q и /quest.'
+          : (questData.preview_note || 'Список заданий и кубики синхронизированы с /q и /quest.'));
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
@@ -1184,7 +1193,7 @@
         user_not_found: 'Пользователь не найден в базе AdminRatingBot.',
         profile_not_available: 'Профиль этого пользователя недоступен.'
       };
-      throw new Error(messages[data.error] || ('Ошибка API AdminRatingBot (' + response.status + ').'));
+      throw new Error(data.message || messages[data.error] || ('Ошибка API AdminRatingBot (' + response.status + ').'));
     }
     return data;
   }
