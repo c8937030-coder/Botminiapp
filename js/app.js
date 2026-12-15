@@ -1497,7 +1497,7 @@
 
     for (const category of currentData.categories) {
       const groupBadges = category.badges.filter(badge =>
-        (!badge.is_past || badge.owned || isBotOwner) && (!badge.secret || badge.owned || isBotOwner) &&
+        (!badge.is_past || badge.owned) && (!badge.secret || badge.owned || isBotOwner) &&
         (Boolean(currentData.curses_update_enabled) || !['black_mage','hate_you','not_on_my_watch'].includes(badge.code))
       );
       if (!groupBadges.length) continue;
