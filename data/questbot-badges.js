@@ -28,7 +28,7 @@ window.QUESTBOT_BADGES_DATA = [
   {"code":"close_call","name":"В миллиметре от провала","emoji":"⏳","objective":"Сдать экстра-квест, когда до провала осталось меньше 10 секунд.","lore":"Еле успел...","group":"Испытания","is_past":false,"secret":false},
   {"code":"hult_crown","name":"Не проходите мимо","emoji":"👑","objective":"Получите первое место в Неделе рекрутинга 2026.","lore":"Сколько их здесь?","group":"Наследие","is_past":true,"secret":false},
   {"code":"top_quest","name":"Работник года","emoji":"💎","objective":"Получите первое место в Сезоне квестов 2026.","lore":"Как разделиться?","group":"Наследие","is_past":false,"secret":false},
-  {"code":"loh","name":"Лох","emoji":"🐵","objective":"Повестись на любой скам админа.","lore":"Не, ну а вдруг?","group":"Секретные","is_past":false,"secret":true},
+  {"code":"loh","name":"Лох","emoji":"🐵","objective":"Повестись на любой скам админа.","lore":"Не, ну а вдруг?","group":"Основное","is_past":false,"secret":true},
   {"code":"owner","name":"Владелец","emoji":"⚜️","objective":"Стань владельцом канала.","lore":"Что-то твой подвалыш с ботом разбунтовался...","group":"Админ","is_past":false,"secret":true},
   {"code":"creator","name":"Создатель","emoji":"🛠️","objective":"Ты сам себе его выдал 🤷‍♂️.","lore":"Если ты видишь это достижение — значит ты сам его и придумал.","group":"Админ","is_past":false,"secret":true}
 ];
