@@ -161,27 +161,51 @@
       const node = document.getElementById(id);
       if (node) node.textContent = String(value == null ? '—' : value);
     };
+
+    // Render identity from Telegram immediately; server fields then enrich it.
+    const telegramUsername = String(telegramUser.username || '');
+    const telegramName = [telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(' ').trim() ||
+      (telegramUsername ? '@' + telegramUsername : 'Пользователь Telegram');
+    setValue('owner-page-name', telegramName);
+    setValue('owner-page-username', telegramUsername ? '@' + telegramUsername : 'Ник не указан');
+    setValue('owner-page-id', telegramUser.id || '—');
+    setValue('owner-page-role', 'Владелец');
+
+    const avatar = document.getElementById('owner-page-avatar');
+    const headerAvatar = document.getElementById('profile-avatar');
+    if (avatar) {
+      avatar.src = headerAvatar && headerAvatar.src ? headerAvatar.src : fallbackAvatar(telegramName);
+      avatar.alt = 'Аватар ' + telegramName;
+      avatar.onerror = () => { avatar.onerror = null; avatar.src = fallbackAvatar(telegramName); };
+    }
+
+    const ownedCountFallback = currentData && Array.isArray(currentData.badges)
+      ? currentData.badges.filter(item => item.owned).length
+      : 0;
+    setValue('owner-page-badges', ownedCountFallback.toLocaleString('ru-RU'));
+
     try {
       const profile = await apiRequest('/api/rekbot/miniapp/profile');
-      const username = profile.username || telegramUser.username || '';
+      const username = profile.username || telegramUsername;
       const displayName = [profile.first_name || telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(' ').trim() ||
         (username ? '@' + username : 'Пользователь Telegram');
       setValue('owner-page-name', displayName);
       setValue('owner-page-username', username ? '@' + username : 'Ник не указан');
-      setValue('owner-page-id', profile.user_id || telegramUser.id);
+      setValue('owner-page-id', profile.user_id || telegramUser.id || '—');
       setValue('owner-page-points', Number(profile.points || 0).toLocaleString('ru-RU'));
       setValue('owner-page-completed', Number(profile.completed_quests || 0).toLocaleString('ru-RU'));
       setValue('owner-page-failed', Number(profile.failed_quests || 0).toLocaleString('ru-RU'));
-      setValue('owner-page-badges', Number(profile.badges_count || 0).toLocaleString('ru-RU'));
-      setValue('owner-page-gifts', Number(profile.gifts || 0).toLocaleString('ru-RU'));
-      setValue('owner-page-role', profile.role_label || profile.role || 'Участник');
-      const avatar = document.getElementById('owner-page-avatar');
-      const headerAvatar = document.getElementById('profile-avatar');
+      const badgeCount = Number.isFinite(Number(profile.badges_count))
+        ? Number(profile.badges_count)
+        : ownedCountFallback;
+      setValue('owner-page-badges', badgeCount.toLocaleString('ru-RU'));
+      setValue('owner-page-role', profile.role_label || profile.role || 'Владелец');
+
       if (avatar) {
         avatar.src = headerAvatar && headerAvatar.src ? headerAvatar.src : fallbackAvatar(displayName);
         avatar.alt = 'Аватар ' + displayName;
-        avatar.onerror = () => { avatar.onerror = null; avatar.src = fallbackAvatar(displayName); };
       }
+
       const activeRow = document.getElementById('owner-page-active-badge');
       const activeArt = document.getElementById('owner-page-active-art-img');
       const activeName = document.getElementById('owner-page-active-name');
@@ -205,7 +229,8 @@
         : 'Текущая статистика';
       ownerProfileLoaded = true;
     } catch (error) {
-      if (statusNode) statusNode.textContent = 'Не удалось загрузить профиль: ' + (error && error.message ? error.message : 'ошибка сервера');
+      if (statusNode) statusNode.textContent = 'Статистика временно недоступна: ' + (error && error.message ? error.message : 'ошибка сервера');
+      // Keep Telegram identity, ID, avatar and the count from the loaded collection visible.
       ownerProfileLoaded = false;
     } finally {
       ownerProfileLoading = false;
