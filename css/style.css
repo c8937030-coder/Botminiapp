@@ -1433,7 +1433,7 @@ html.no-animations .settings-gear{transform:none!important}
   box-shadow:0 0 9px #20d9c477!important;
 }
 
-/* Final rarity treatment: color is a narrow ring around the artwork, never a filled disk. */
+/* Final rarity rings: use a real border, not a colored padded background. */
 .badge-tile.rarity-white .badge-art-frame,
 .selected-art-wrap.rarity-white,
 #profile-pin.rarity-white,
@@ -1443,9 +1443,10 @@ html.no-animations .settings-gear{transform:none!important}
 .owner-page-active-art.rarity-white,
 .owner-page-active-art-img.rarity-white {
   box-sizing:border-box!important;
-  padding:2px!important;
-  border:0!important;
-  background:#f7f7fb!important;
+  border:2px solid #f7f7fb!important;
+  border-radius:50%!important;
+  padding:0!important;
+  background:var(--panel,#0b0b13)!important;
   box-shadow:none!important;
   outline:0!important;
 }
@@ -1458,9 +1459,10 @@ html.no-animations .settings-gear{transform:none!important}
 .owner-page-active-art.rarity-turquoise,
 .owner-page-active-art-img.rarity-turquoise {
   box-sizing:border-box!important;
-  padding:2px!important;
-  border:0!important;
-  background:#36e4d0!important;
+  border:2px solid #36e4d0!important;
+  border-radius:50%!important;
+  padding:0!important;
+  background:var(--panel,#0b0b13)!important;
   box-shadow:none!important;
   outline:0!important;
 }
@@ -1473,9 +1475,11 @@ html.no-animations .settings-gear{transform:none!important}
 .owner-page-active-art.rarity-rainbow,
 .owner-page-active-art-img.rarity-rainbow {
   box-sizing:border-box!important;
-  padding:2px!important;
-  border:0!important;
-  background:conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65)!important;
+  border:2px solid transparent!important;
+  border-radius:50%!important;
+  padding:0!important;
+  background:linear-gradient(var(--panel,#0b0b13),var(--panel,#0b0b13)) padding-box,
+    conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65) border-box!important;
   box-shadow:none!important;
   outline:0!important;
 }
@@ -1488,25 +1492,24 @@ html.no-animations .settings-gear{transform:none!important}
 .owner-page-active-art.rarity-gold,
 .owner-page-active-art-img.rarity-gold {
   box-sizing:border-box!important;
-  padding:2px!important;
-  border:0!important;
-  background:linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511)!important;
+  border:2px solid transparent!important;
+  border-radius:50%!important;
+  padding:0!important;
+  background:linear-gradient(var(--panel,#0b0b13),var(--panel,#0b0b13)) padding-box,
+    linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511) border-box!important;
   box-shadow:none!important;
   outline:0!important;
 }
+
+/* The artwork sits inside the ring; empty art keeps only the dark center and outline. */
 .badge-tile.rarity-white .badge-art-frame img,
 .badge-tile.rarity-turquoise .badge-art-frame img,
 .badge-tile.rarity-rainbow .badge-art-frame img,
-.badge-tile.rarity-gold .badge-art-frame img {
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:50%!important;
-  background:var(--panel,#0b0b13)!important;
-  object-fit:cover!important;
-}
+.badge-tile.rarity-gold .badge-art-frame img,
+.selected-art-wrap.rarity-white .selected-art,
+.selected-art-wrap.rarity-turquoise .selected-art,
+.selected-art-wrap.rarity-rainbow .selected-art,
+.selected-art-wrap.rarity-gold .selected-art,
 #profile-pin.rarity-white img,
 #profile-pin.rarity-turquoise img,
 #profile-pin.rarity-rainbow img,
@@ -1515,29 +1518,64 @@ html.no-animations .settings-gear{transform:none!important}
 .profile-pin.rarity-turquoise img,
 .profile-pin.rarity-rainbow img,
 .profile-pin.rarity-gold img {
-  width:calc(100% - 4px)!important;
-  height:calc(100% - 4px)!important;
-  margin:2px!important;
+  display:block;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
   padding:0!important;
   border:0!important;
   border-radius:50%!important;
   object-fit:cover!important;
+  background:transparent!important;
+}
+
+/* A missing image must not turn a rare badge into a solid colored circle. */
+.badge-tile.rarity-rainbow .badge-art-frame.badge-art-fallback,
+.badge-tile.rarity-gold .badge-art-frame.badge-art-fallback,
+.badge-tile.rarity-silver .badge-art-frame.badge-art-fallback {
   background:var(--panel,#0b0b13)!important;
 }
-.stats-avatar-badge.rarity-white,
-.stats-avatar-badge.rarity-turquoise,
-.stats-avatar-badge.rarity-rainbow,
-.stats-avatar-badge.rarity-gold,
-.stats-profile-badge.rarity-white,
-.stats-profile-badge.rarity-turquoise,
-.stats-profile-badge.rarity-rainbow,
-.stats-profile-badge.rarity-gold,
-.owner-page-active-art-img.rarity-white,
-.owner-page-active-art-img.rarity-turquoise,
-.owner-page-active-art-img.rarity-rainbow,
-.owner-page-active-art-img.rarity-gold {
-  padding:2px!important;
-  object-fit:cover!important;
+.badge-tile.rarity-rainbow .badge-art-frame.badge-art-fallback {
+  border:2px solid transparent!important;
+  background:linear-gradient(var(--panel,#0b0b13),var(--panel,#0b0b13)) padding-box,
+    conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65) border-box!important;
+}
+.badge-tile.rarity-gold .badge-art-frame.badge-art-fallback {
+  border:2px solid transparent!important;
+  background:linear-gradient(var(--panel,#0b0b13),var(--panel,#0b0b13)) padding-box,
+    linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511) border-box!important;
+}
+.badge-tile.rarity-white .badge-art-frame.badge-art-fallback {
+  border:2px solid #f7f7fb!important;
   background:var(--panel,#0b0b13)!important;
+}
+.badge-tile.rarity-turquoise .badge-art-frame.badge-art-fallback {
+  border:2px solid #36e4d0!important;
+  background:var(--panel,#0b0b13)!important;
+}
+
+/* Image badges in ranking and profile views receive the same 2px ring. */
+.stats-avatar-badge.rarity-white,
+.stats-profile-badge.rarity-white,
+.owner-page-active-art-img.rarity-white {border:2px solid #f7f7fb!important;padding:0!important;background:var(--panel,#0b0b13)!important}
+.stats-avatar-badge.rarity-turquoise,
+.stats-profile-badge.rarity-turquoise,
+.owner-page-active-art-img.rarity-turquoise {border:2px solid #36e4d0!important;padding:0!important;background:var(--panel,#0b0b13)!important}
+.stats-avatar-badge.rarity-rainbow,
+.stats-profile-badge.rarity-rainbow,
+.owner-page-active-art-img.rarity-rainbow {
+  border:2px solid transparent!important;padding:0!important;
+  background:linear-gradient(var(--panel,#0b0b13),var(--panel,#0b0b13)) padding-box,
+    conic-gradient(#ff3b65,#ffb52e,#eaff4b,#32e5a0,#35cfff,#7962ff,#e94bff,#ff3b65) border-box!important;
+}
+.stats-avatar-badge.rarity-gold,
+.stats-profile-badge.rarity-gold,
+.owner-page-active-art-img.rarity-gold {
+  border:2px solid transparent!important;padding:0!important;
+  background:linear-gradient(var(--panel,#0b0b13),var(--panel,#0b0b13)) padding-box,
+    linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511) border-box!important;
 }
 
