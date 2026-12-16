@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261216-profile-sync-fix';
+    script.src = './js/app.js?v=20261216-loh-last-main';
     document.body.appendChild(script);
   };
 
