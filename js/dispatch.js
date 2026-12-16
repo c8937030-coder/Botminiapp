@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261216-badge-outlines-2';
+    script.src = './js/app.js?v=20261216-profile-sync-fix';
     document.body.appendChild(script);
   };
 
