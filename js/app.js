@@ -1390,6 +1390,14 @@
       categorized.add(badge.code);
     }
 
+    // Keep the secret "Лох" achievement permanently last inside "Основное",
+    // regardless of the order returned by the backend.
+    for (const category of normalizedCategories) {
+      if (category.name === 'Основное') {
+        category.badges.sort((a, b) => Number(a.code === 'loh') - Number(b.code === 'loh'));
+      }
+    }
+
     return {
       user_id: data.user_id,
       active_badge: data.active_badge || null,
