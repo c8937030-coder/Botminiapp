@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
   <title>AdminRatingBot</title>
-  <link rel="stylesheet" href="./css/style.css?v=20261217-svg-garland-snow-v1">
+  <link rel="stylesheet" href="./css/style.css?v=20261217-seasonal-settings-floor-v1">
 </head>
 <body>
     <div class="winter-garland" aria-hidden="true">
@@ -153,6 +153,8 @@
       </div>
       <div class="settings-group"><h3 data-i18n="effects">Эффекты</h3>
         <label class="settings-toggle"><span data-i18n="animations">Анимации интерфейса</span><input id="animations-toggle" type="checkbox" checked><span class="settings-check"></span></label>
+        <label class="settings-toggle"><span data-i18n="snowEffect">Падающий снег</span><input id="snow-toggle" type="checkbox" checked><span class="settings-check"></span></label>
+        <label class="settings-toggle"><span data-i18n="winterTheme">Новогодняя тема</span><input id="winter-theme-toggle" type="checkbox" checked><span class="settings-check"></span></label>
       </div>
       <button id="settings-reset" class="settings-reset" type="button" data-i18n="resetSettings">Сбросить настройки</button>
     </section>
@@ -204,19 +206,7 @@
         </div>
       </div>
     </div>
-  <div class="winter-bottom-snow" aria-hidden="true">
-    <svg viewBox="0 0 1120 118" preserveAspectRatio="none" focusable="false">
-      <defs>
-        <linearGradient id="snow-drift" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5f8ff"/><stop offset="1" stop-color="#b9c9e5"/></linearGradient>
-        <filter id="snow-soft-glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
-      </defs>
-      <path d="M0 80 C95 61 128 94 235 77 S385 47 500 76 S650 96 765 69 S940 52 1120 78 V118 H0Z" fill="#dbe8fb" opacity=".12" filter="url(#snow-soft-glow)"/>
-      <path d="M0 87 C105 68 152 98 260 83 S405 57 520 82 S680 100 790 77 S965 63 1120 84 V118 H0Z" fill="url(#snow-drift)" opacity=".92"/>
-      <path d="M0 87 C105 68 152 98 260 83 S405 57 520 82 S680 100 790 77 S965 63 1120 84" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>
-      <g fill="#fff" opacity=".9"><circle cx="92" cy="48" r="2"/><circle cx="154" cy="29" r="1.5"/><circle cx="350" cy="42" r="2"/><circle cx="440" cy="22" r="1.5"/><circle cx="622" cy="38" r="2"/><circle cx="744" cy="25" r="1.5"/><circle cx="905" cy="39" r="2"/><circle cx="1035" cy="27" r="1.5"/></g>
-      <g stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"><path d="M215 24v10m-5-5h10m-8.5-3.5 7 7m0-7-7 7"/><path d="M565 16v9m-4.5-4.5h9m-7.5-3 6 6m0-6-6 6"/><path d="M850 19v9m-4.5-4.5h9m-7.5-3 6 6m0-6-6 6"/></g>
-    </svg>
-  </div>
+
   </main>
   <script src="./js/telegram-web-app.js"></script>
   <script src="./data/badges.js?v=20261215-original-public-catalog"></script>
