@@ -1958,35 +1958,38 @@ html:not(.winter-theme) .winter-bottom-snow {
 
 
 
-/* Holiday ornaments sit together along the bottom snowbank, not beside headings. */
+/* Individually illustrated seasonal decorations embedded in the bottom snowbank. */
 .winter-snow-decorations{
   position:absolute;
   z-index:4;
-  left:50%;
-  bottom:clamp(7px,1.8vw,18px);
-  width:min(620px,82vw);
-  height:clamp(43px,6.5vw,68px);
-  transform:translateX(-50%);
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
+  left:0;
+  right:0;
+  bottom:0;
+  height:100%;
+  display:block;
   pointer-events:none;
-  line-height:1;
-  filter:drop-shadow(0 2px 2px rgba(37,43,59,.18));
+  overflow:hidden;
 }
-.winter-snow-decorations>span{display:inline-flex;align-items:flex-end;justify-content:center}
-.winter-decor-snowman{font-size:clamp(29px,4.4vw,47px);transform:translateY(2px)}
-.winter-decor-gifts{gap:0;align-items:flex-end}
-.winter-decor-gifts span:first-child{font-size:clamp(27px,3.8vw,40px);transform:rotate(-8deg) translateX(5px)}
-.winter-decor-gifts span:last-child{font-size:clamp(20px,2.8vw,30px);transform:rotate(8deg) translate(-3px,1px)}
-.winter-decor-hat{font-size:clamp(27px,4vw,42px);transform:rotate(-12deg) translateY(3px)}
-.winter-decor-tree{font-size:clamp(31px,4.6vw,49px);transform:translateY(3px)}
+.winter-decor{
+  position:absolute;
+  display:block;
+  overflow:visible;
+  filter:drop-shadow(0 2px 2px rgba(37,43,59,.2));
+}
+.winter-decor-snowman{width:clamp(39px,5.2vw,58px);height:auto;left:15%;bottom:3px}
+.winter-decor-gifts{width:clamp(65px,8.2vw,91px);height:auto;left:39%;bottom:2px}
+.winter-decor-hat{width:clamp(47px,6.2vw,69px);height:auto;left:66%;bottom:4px}
+.winter-decor-tree{width:clamp(43px,5.8vw,64px);height:auto;right:13%;bottom:2px}
 html:not(.winter-theme) .winter-snow-decorations{display:none!important}
 @media(max-width:430px){
-  .winter-snow-decorations{width:88vw;height:42px;bottom:5px}
-  .winter-decor-snowman{font-size:30px}
-  .winter-decor-gifts span:first-child{font-size:26px}
-  .winter-decor-gifts span:last-child{font-size:19px}
-  .winter-decor-hat{font-size:27px}
-  .winter-decor-tree{font-size:31px}
+  .winter-decor-snowman{width:39px;left:10%;bottom:2px}
+  .winter-decor-gifts{width:66px;left:34%;bottom:1px}
+  .winter-decor-hat{width:48px;left:64%;bottom:3px}
+  .winter-decor-tree{width:43px;right:7%;bottom:1px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .winter-decor-snowman{width:37px}
+  .winter-decor-gifts{width:61px}
+  .winter-decor-hat{width:44px}
+  .winter-decor-tree{width:39px}
 }
