@@ -2110,3 +2110,8 @@ html:not(.winter-theme) .winter-bottom-snow{display:none!important}
 @media(orientation:landscape) and (max-height:520px){
   .winter-bottom-snow{height:44px!important;min-height:44px!important;margin-top:5px!important}
 }
+
+
+/* The bottom snowbank belongs to the seasonal theme, not the falling-snow switch. */
+html.winter-theme .winter-bottom-snow{display:block!important}
+html:not(.winter-theme) .winter-bottom-snow{display:none!important}
