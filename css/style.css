@@ -1645,3 +1645,34 @@ html[data-theme="light"].winter-theme body{background-image:radial-gradient(elli
  .winter-garland{height:44px}
  .winter-bottom-snow{height:48px;margin-top:8px}
 }
+
+
+/* Christmas lights: dim when the seasonal theme is off, vivid and irregularly twinkling when on. */
+.winter-garland .bulb-glass{opacity:.24;filter:none;animation:none}
+html.winter-theme .winter-garland .bulb-glass{
+ opacity:.96;
+ filter:url(#garland-glow);
+ animation:garland-random-twinkle 2.8s ease-in-out infinite;
+}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(2) .bulb-glass{animation-delay:-.35s}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(3) .bulb-glass{animation-delay:-1.6s}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(4) .bulb-glass{animation-delay:-.9s}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(5) .bulb-glass{animation-delay:-2.2s}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(6) .bulb-glass{animation-delay:-1.1s}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(7) .bulb-glass{animation-delay:-.6s}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(8) .bulb-glass{animation-delay:-2.5s}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(9) .bulb-glass{animation-delay:-1.9s}
+html.winter-theme .winter-garland .garland-bulb:nth-of-type(10) .bulb-glass{animation-delay:-.15s}
+@keyframes garland-random-twinkle{
+ 0%,100%{opacity:.62;filter:brightness(.82) url(#garland-glow)}
+ 38%{opacity:1;filter:brightness(1.3) url(#garland-glow)}
+ 67%{opacity:.82;filter:brightness(1.02) url(#garland-glow)}
+}
+
+/* The snowbank belongs to the visible screen edge, not the end of the badge list. */
+.winter-bottom-snow{
+ position:fixed;left:0;right:0;bottom:0;z-index:19;
+ width:100%;height:clamp(54px,9vw,112px);margin:0;
+ pointer-events:none;overflow:hidden;isolation:isolate;
+}
+@media(orientation:landscape) and (max-height:520px){.winter-bottom-snow{height:48px;margin:0}}
