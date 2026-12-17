@@ -1931,3 +1931,26 @@ html.no-animations body::after{animation:winter-snow-back 30s linear infinite!im
 .settings-requirements[hidden]{display:none!important}
 html[data-theme="light"] .settings-requirements{color:#777187}
 html[data-theme="light"] .settings-requirements.is-warning{color:#a45a16}
+
+
+/* Final snowfall rules: both seasonal mode and interface animations are required.
+   The decorative snowbank remains part of the holiday theme even when snowfall is off. */
+html:not(.winter-theme) body::before,
+html:not(.winter-theme) body::after,
+html.no-snow body::before,
+html.no-snow body::after,
+html.no-animations body::before,
+html.no-animations body::after {
+  display:none!important;
+  animation:none!important;
+}
+html.winter-theme:not(.no-snow):not(.no-animations) body::before,
+html.winter-theme:not(.no-snow):not(.no-animations) body::after {
+  display:block!important;
+}
+html.winter-theme.no-snow .winter-bottom-snow {
+  display:block!important;
+}
+html:not(.winter-theme) .winter-bottom-snow {
+  display:none!important;
+}
