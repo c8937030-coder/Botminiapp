@@ -1993,3 +1993,40 @@ html:not(.winter-theme) .winter-snow-decorations{display:none!important}
   .winter-decor-hat{width:44px}
   .winter-decor-tree{width:39px}
 }
+
+
+/* One compact snow mound at the bottom; show only the ornament for the active view. */
+.winter-bottom-snow{
+  width:min(520px,96vw)!important;
+  height:76px!important;
+  min-height:76px!important;
+  flex:none!important;
+  margin:12px auto 0!important;
+  position:relative!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+.winter-bottom-snow::before{
+  inset:18px 0 0!important;
+  clip-path:polygon(0 78%,7% 61%,14% 67%,22% 35%,31% 52%,40% 24%,49% 47%,58% 34%,67% 56%,76% 25%,84% 48%,92% 39%,100% 70%,100% 100%,0 100%)!important;
+}
+.winter-bottom-snow::after{display:none!important;content:none!important}
+.winter-snow-decorations{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none}
+.winter-decor{display:none!important;position:absolute;bottom:2px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;filter:drop-shadow(0 2px 2px rgba(37,43,59,.2))}
+html[data-active-view="collection"] .winter-decor-snowman,
+html[data-active-view="stats"] .winter-decor-gifts,
+html[data-active-view="participants"] .winter-decor-hat,
+html[data-active-view="profile"] .winter-decor-tree{display:block!important}
+.winter-decor-snowman{width:47px!important}
+.winter-decor-gifts{width:78px!important}
+.winter-decor-hat{width:58px!important}
+.winter-decor-tree{width:50px!important}
+html:not(.winter-theme) .winter-bottom-snow{display:none!important}
+@media(orientation:landscape) and (max-height:520px){
+ .winter-bottom-snow{height:60px!important;min-height:60px!important}
+ .winter-bottom-snow::before{inset:14px 0 0!important}
+ .winter-decor-snowman{width:39px!important}
+ .winter-decor-gifts{width:65px!important}
+ .winter-decor-hat{width:48px!important}
+ .winter-decor-tree{width:42px!important}
+}
