@@ -1604,55 +1604,74 @@ html.no-animations .settings-gear{transform:none!important}
   .garland-bulb .bulb-glass{animation:none!important;opacity:.9;filter:url(#garland-glow)}
 }
 
-/* Full-screen snowfall and a soft, full-bleed snow floor. */
-body{position:relative;min-height:100vh;min-height:100dvh}
-body::before,body::after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background-repeat:repeat;will-change:background-position}
-body::before{opacity:.68;background-image:
- radial-gradient(1.5px 1.5px at 16px 24px,rgba(255,255,255,.82) 98%,transparent),
- radial-gradient(2px 2px at 58px 82px,rgba(255,255,255,.9) 98%,transparent),
- radial-gradient(1px 1px at 112px 35px,rgba(255,255,255,.95) 98%,transparent),
- radial-gradient(2.5px 2.5px at 145px 128px,rgba(255,255,255,.78) 98%,transparent),
- radial-gradient(1.5px 1.5px at 82px 154px,rgba(255,255,255,.9) 98%,transparent);
- background-size:175px 190px;animation:winter-snow-front 18s linear infinite}
-body::after{opacity:.42;background-image:
- radial-gradient(3px 3px at 32px 54px,rgba(255,255,255,.78) 98%,transparent),
- radial-gradient(2px 2px at 118px 162px,rgba(255,255,255,.88) 98%,transparent),
- radial-gradient(1.5px 1.5px at 202px 92px,rgba(255,255,255,.7) 98%,transparent);
- background-size:250px 270px;animation:winter-snow-back 30s linear infinite}
-@keyframes winter-snow-front{0%{background-position:0 -190px}35%{background-position:22px 0}70%{background-position:-7px 190px}100%{background-position:28px 380px}}
-@keyframes winter-snow-back{0%{background-position:-12px -270px}35%{background-position:8px 0}70%{background-position:-20px 270px}100%{background-position:10px 540px}}
-.winter-bottom-snow{position:relative;width:100vw;height:clamp(54px,9vw,112px);margin:14px 0 0 calc(50% - 50vw);pointer-events:none;overflow:hidden;isolation:isolate}
-.winter-bottom-snow::before{content:"";position:absolute;inset:0;background:
- radial-gradient(ellipse at 8% 105%,rgba(246,250,255,.92) 0 20%,transparent 58%),
- radial-gradient(ellipse at 28% 112%,rgba(225,237,253,.92) 0 27%,transparent 64%),
- radial-gradient(ellipse at 52% 108%,rgba(244,248,255,.94) 0 24%,transparent 62%),
- radial-gradient(ellipse at 78% 112%,rgba(224,236,252,.9) 0 28%,transparent 66%),
- radial-gradient(ellipse at 98% 105%,rgba(246,250,255,.92) 0 20%,transparent 58%),
- linear-gradient(to bottom,transparent 0%,rgba(221,234,251,.12) 34%,rgba(221,234,251,.72) 100%);
- filter:drop-shadow(0 -5px 12px rgba(205,225,250,.12))}
-.winter-bottom-snow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(to bottom,rgba(235,243,255,.5),rgba(195,215,242,.5))}
-html.no-snow .winter-bottom-snow{display:none}
-html[data-theme="light"] .winter-bottom-snow::before{opacity:.82;filter:drop-shadow(0 -5px 12px rgba(100,130,170,.08))}
-html.no-snow body::before,html.no-snow body::after,html.no-snow::before{display:none!important}
-html.no-animations body::before,html.no-animations body::after{animation:none!important}
-html.winter-theme body{background-image:radial-gradient(ellipse at 12% 0%,rgba(83,151,190,.16),transparent 36%),radial-gradient(ellipse at 88% 8%,rgba(133,105,185,.13),transparent 34%),linear-gradient(180deg,#0d1420 0%,#0d0e18 48%,#10101a 100%)}
-html[data-theme="light"].winter-theme body{background-image:radial-gradient(ellipse at 12% 0%,rgba(105,174,211,.13),transparent 36%),radial-gradient(ellipse at 88% 8%,rgba(164,145,207,.1),transparent 34%),linear-gradient(180deg,#eaf1f8 0%,#f4f2fa 55%,#e8edf5 100%)}
-@media(orientation:landscape) and (max-height:520px){html,body{min-height:100%;height:auto}.app-shell{width:100%;max-width:none;padding-top:14px;padding-bottom:18px}.winter-garland{height:48px}}
 
-@media(orientation:landscape) and (max-height:520px){
- html,body{min-height:100%;height:auto}
- .app-shell{width:100%;max-width:none;padding:12px 20px 16px}
- .winter-garland{height:44px}
- .winter-bottom-snow{height:48px;margin-top:8px}
+/* Winter mode: one clean set of rules for snowfall, the snowbank and tab ornaments. */
+body{position:relative;min-height:100vh;min-height:100dvh}
+body::before,body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  background-repeat:repeat;
+  will-change:background-position;
+}
+body::before{
+  opacity:.68;
+  background-image:
+    radial-gradient(1.5px 1.5px at 16px 24px,rgba(255,255,255,.82) 98%,transparent),
+    radial-gradient(2px 2px at 58px 82px,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 112px 35px,rgba(255,255,255,.95) 98%,transparent),
+    radial-gradient(2.5px 2.5px at 145px 128px,rgba(255,255,255,.78) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 82px 154px,rgba(255,255,255,.9) 98%,transparent);
+  background-size:175px 190px;
+  animation:winter-snow-front 18s linear infinite;
+}
+body::after{
+  opacity:.42;
+  background-image:
+    radial-gradient(3px 3px at 32px 54px,rgba(255,255,255,.78) 98%,transparent),
+    radial-gradient(2px 2px at 118px 162px,rgba(255,255,255,.88) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 202px 92px,rgba(255,255,255,.7) 98%,transparent);
+  background-size:250px 270px;
+  animation:winter-snow-back 30s linear infinite;
+}
+@keyframes winter-snow-front{
+  0%{background-position:0 -190px}
+  35%{background-position:22px 0}
+  70%{background-position:-7px 190px}
+  100%{background-position:28px 380px}
+}
+@keyframes winter-snow-back{
+  0%{background-position:-12px -270px}
+  35%{background-position:8px 0}
+  70%{background-position:-20px 270px}
+  100%{background-position:10px 540px}
 }
 
-
-/* Christmas lights: dim when the seasonal theme is off, vivid and irregularly twinkling when on. */
+/* Seasonal background and garland lighting. */
+html.winter-theme body{
+  background-color:#0d0e18;
+  background-image:
+    radial-gradient(ellipse at 12% 0%,rgba(83,151,190,.16),transparent 36%),
+    radial-gradient(ellipse at 88% 8%,rgba(133,105,185,.13),transparent 34%),
+    linear-gradient(180deg,#0d1420 0%,#0d0e18 48%,#10101a 100%)!important;
+}
+html[data-theme="light"].winter-theme body{
+  background-image:
+    radial-gradient(ellipse at 12% 0%,rgba(105,174,211,.13),transparent 36%),
+    radial-gradient(ellipse at 88% 8%,rgba(164,145,207,.1),transparent 34%),
+    linear-gradient(180deg,#eaf1f8 0%,#f4f2fa 55%,#e8edf5 100%)!important;
+}
+html:not(.winter-theme) .winter-garland,
+html:not(.winter-theme) .winter-bottom-snow{display:none!important}
+html.winter-theme .winter-garland,
+html.winter-theme .winter-bottom-snow{display:block!important}
 .winter-garland .bulb-glass{opacity:.24;filter:none;animation:none}
 html.winter-theme .winter-garland .bulb-glass{
- opacity:.96;
- filter:url(#garland-glow);
- animation:garland-random-twinkle 2.8s ease-in-out infinite;
+  opacity:.96;
+  filter:url(#garland-glow);
+  animation:garland-random-twinkle 2.8s ease-in-out infinite;
 }
 html.winter-theme .winter-garland .garland-bulb:nth-of-type(2) .bulb-glass{animation-delay:-.35s}
 html.winter-theme .winter-garland .garland-bulb:nth-of-type(3) .bulb-glass{animation-delay:-1.6s}
@@ -1664,190 +1683,141 @@ html.winter-theme .winter-garland .garland-bulb:nth-of-type(8) .bulb-glass{anima
 html.winter-theme .winter-garland .garland-bulb:nth-of-type(9) .bulb-glass{animation-delay:-1.9s}
 html.winter-theme .winter-garland .garland-bulb:nth-of-type(10) .bulb-glass{animation-delay:-.15s}
 @keyframes garland-random-twinkle{
- 0%,100%{opacity:.62;filter:brightness(.82) url(#garland-glow)}
- 38%{opacity:1;filter:brightness(1.3) url(#garland-glow)}
- 67%{opacity:.82;filter:brightness(1.02) url(#garland-glow)}
+  0%,100%{opacity:.62;filter:brightness(.82) url(#garland-glow)}
+  38%{opacity:1;filter:brightness(1.3) url(#garland-glow)}
+  67%{opacity:.82;filter:brightness(1.02) url(#garland-glow)}
 }
-
-/* Natural snowdrifts at the end of the achievements collection. */
-.winter-bottom-snow{
- position:relative;width:100vw;height:clamp(72px,11vw,132px);
- margin:18px 0 0 calc(50% - 50vw);pointer-events:none;overflow:hidden;isolation:isolate;
-}
-.winter-bottom-snow::before{
- content:"";position:absolute;left:-2%;right:-2%;bottom:-2px;height:100%;
- background:
-  radial-gradient(ellipse 18% 44% at 8% 100%,rgba(226,237,251,.98) 0 65%,transparent 68%),
-  radial-gradient(ellipse 20% 62% at 24% 100%,rgba(247,250,255,.98) 0 64%,transparent 68%),
-  radial-gradient(ellipse 17% 48% at 43% 100%,rgba(219,232,249,.98) 0 65%,transparent 69%),
-  radial-gradient(ellipse 23% 68% at 63% 100%,rgba(247,250,255,.99) 0 63%,transparent 68%),
-  radial-gradient(ellipse 19% 48% at 83% 100%,rgba(225,237,252,.98) 0 64%,transparent 68%),
-  radial-gradient(ellipse 15% 42% at 98% 100%,rgba(246,250,255,.98) 0 64%,transparent 68%);
- filter:drop-shadow(0 -5px 8px rgba(175,199,230,.16));
- clip-path:polygon(0 53%,5% 42%,10% 47%,15% 28%,20% 37%,26% 18%,32% 42%,38% 33%,44% 49%,50% 25%,56% 37%,62% 16%,68% 34%,74% 44%,80% 25%,86% 39%,92% 20%,97% 39%,100% 31%,100% 100%,0 100%);
-}
-.winter-bottom-snow::after{
- content:"";position:absolute;left:0;right:0;bottom:0;height:35%;
- background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(196,216,242,.5));
- border-radius:48% 52% 0 0/24% 30% 0 0;
- box-shadow:inset 0 7px 12px rgba(255,255,255,.25);
-}
-html.no-snow .winter-bottom-snow{display:none}
-html[data-theme="light"] .winter-bottom-snow::before{filter:drop-shadow(0 -5px 8px rgba(100,130,170,.1))}
-@media(orientation:landscape) and (max-height:520px){.winter-bottom-snow{height:56px;margin-top:10px}}
-/* The seasonal theme controls bulb brightness; interface motion remains independent. */
-.winter-garland .bulb-glass{opacity:.13;filter:none;animation:none}
-html.winter-theme .winter-garland .bulb-glass{
- opacity:1;filter:url(#garland-glow) brightness(1.12);
- animation:garland-random-twinkle 2.8s ease-in-out infinite;
-}
-html.winter-theme .winter-garland .bulb-glass{stroke:rgba(255,255,255,.8);stroke-width:1}
-html.no-animations.winter-theme .winter-garland .bulb-glass{animation:none!important;opacity:1;filter:url(#garland-glow) brightness(1.16)}
+html.no-animations .winter-garland .bulb-glass,
 html.no-animations .winter-garland .garland-bulb{animation:none!important}
-html.no-animations body::before,html.no-animations body::after{animation:none!important}
-html.no-animations .winter-garland .bulb-glass{animation:none!important}
+html.no-animations .winter-garland .bulb-glass{opacity:1;filter:url(#garland-glow) brightness(1.16)}
 
-.settings-toggle.is-disabled{opacity:.42;cursor:not-allowed}
-.settings-toggle.is-disabled .settings-check{filter:grayscale(1)}
-.settings-toggle.is-disabled input{cursor:not-allowed}
-
-/* Let the collection fill the available screen height; the snow stays in document flow. */
+/* The snowbank remains in document flow; reserve its height in the app shell
+   so it appears at the end of the screen instead of being pushed below it. */
 html,body{min-height:100%;height:auto}
-body{min-height:100vh;min-height:100dvh}
-.app-shell{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
-#collection-view:not([hidden]){display:flex;flex:1 0 auto;flex-direction:column;min-height:0}
+.app-shell{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  min-height:calc(100vh - 66px);
+  min-height:calc(100dvh - 66px);
+}
+#collection-view:not([hidden]){
+  display:flex;
+  flex:1 0 auto;
+  flex-direction:column;
+  min-height:0;
+}
 #categories{flex:1 0 auto}
 #collection-view .page-footer{margin-top:auto;padding-top:20px}
-#collection-view .winter-bottom-snow{
- flex:0 0 42px;height:42px;min-height:42px;margin:12px 0 0 calc(50% - 50vw);
-}
-#collection-view .winter-bottom-snow::before{
- background:
-  radial-gradient(ellipse 19% 46% at 8% 105%,#e6effb 0 62%,transparent 65%),
-  radial-gradient(ellipse 24% 62% at 27% 112%,#f8fbff 0 63%,transparent 66%),
-  radial-gradient(ellipse 21% 49% at 48% 108%,#e2ecf9 0 61%,transparent 65%),
-  radial-gradient(ellipse 26% 67% at 72% 112%,#f8fbff 0 62%,transparent 66%),
-  radial-gradient(ellipse 17% 43% at 94% 108%,#e4eefb 0 61%,transparent 65%);
- clip-path:polygon(0 60%,4% 49%,8% 54%,13% 38%,18% 44%,23% 29%,28% 42%,34% 55%,40% 43%,46% 52%,52% 32%,58% 45%,64% 25%,70% 40%,76% 53%,82% 37%,88% 49%,93% 30%,97% 43%,100% 35%,100% 100%,0 100%);
-}
-#collection-view .winter-bottom-snow::after{
- height:38%;border-radius:0;
- background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(186,208,237,.56));
- box-shadow:inset 0 5px 10px rgba(255,255,255,.28);
-}
-@media(orientation:landscape) and (max-height:520px){
- .app-shell{min-height:100vh;min-height:100dvh}
- #collection-view .winter-bottom-snow{height:34px;min-height:34px;flex-basis:34px}
-}
-
-/* Final snowdrift pass: taller, curved, opaque foreground snow with no rectangular slab. */
-#collection-view .winter-bottom-snow{
- position:relative;z-index:30;isolation:isolate;overflow:visible;
- flex:0 0 104px;height:104px;min-height:104px;
- margin:12px 0 0 calc(50% - 50vw);
- background:transparent!important;border:0!important;box-shadow:none!important;
-}
-#collection-view .winter-bottom-snow::before{
- content:"";position:absolute;inset:0 -1px 0;
- background:
-  radial-gradient(ellipse 20% 76% at 4% 108%,#e5eefb 0 56%,transparent 59%),
-  radial-gradient(ellipse 24% 94% at 21% 112%,#f9fbff 0 56%,transparent 59%),
-  radial-gradient(ellipse 22% 78% at 41% 110%,#e7f0fc 0 57%,transparent 60%),
-  radial-gradient(ellipse 26% 100% at 63% 114%,#fbfcff 0 56%,transparent 59%),
-  radial-gradient(ellipse 22% 82% at 84% 110%,#e5eefb 0 56%,transparent 59%),
-  radial-gradient(ellipse 14% 70% at 100% 110%,#f8fbff 0 55%,transparent 59%);
- filter:drop-shadow(0 -7px 8px rgba(183,204,233,.22));
- clip-path:polygon(0 61%,3% 55%,7% 57%,11% 42%,15% 34%,19% 39%,23% 51%,27% 55%,31% 43%,35% 31%,39% 37%,43% 52%,47% 57%,51% 45%,55% 28%,59% 24%,63% 33%,67% 49%,71% 53%,75% 41%,79% 34%,83% 40%,87% 53%,91% 56%,95% 43%,98% 38%,100% 42%,100% 100%,0 100%);
-}
-#collection-view .winter-bottom-snow::after{content:none!important;display:none!important}
-@media(orientation:landscape) and (max-height:520px){
- #collection-view .winter-bottom-snow{flex-basis:72px;height:72px;min-height:72px}
-}
-
-
-/* Snowbank: mostly level, only two low bumps and a sharp rise on the right; sit lower. */
-#collection-view .winter-bottom-snow{
-  flex:0 0 70px;height:70px;min-height:70px;
-  margin:0 0 0 calc(50% - 50vw);
-}
-#collection-view .winter-bottom-snow::before{
-  inset:0 -1px 0;
-  background:linear-gradient(180deg,#f8fbff 0%,#e8f0fc 58%,#dce8f8 100%);
-  filter:drop-shadow(0 -3px 5px rgba(183,204,233,.16));
-  clip-path:polygon(
-    0 78%, 8% 77%, 15% 75%, 20% 67%, 24% 64%, 28% 69%,
-    33% 77%, 43% 78%, 52% 76%, 59% 73%, 64% 77%, 72% 78%,
-    79% 74%, 84% 67%, 88% 55%, 91% 38%, 94% 20%, 97% 7%,
-    100% 0, 100% 100%, 0 100%
-  );
-}
-@media(orientation:landscape) and (max-height:520px){
-  #collection-view .winter-bottom-snow{flex-basis:54px;height:54px;min-height:54px}
-}
-html[data-theme="light"] #collection-view .winter-bottom-snow::before{
-  background:linear-gradient(180deg,#fff 0%,#edf3fc 60%,#dfe9f7 100%);
-}
-
-
-/* Snowbank: normal document flow at the very end of the page, not fixed to the viewport. */
 .winter-bottom-snow{
-  position:relative!important;
-  left:auto!important;
-  right:auto!important;
-  bottom:auto!important;
-  z-index:31!important;
-  width:100vw!important;
-  height:76px!important;
-  min-height:76px!important;
-  margin:0 0 0 calc(50% - 50vw)!important;
-  pointer-events:none!important;
-  overflow:hidden!important;
+  position:relative;
+  z-index:2;
+  display:block;
+  width:100vw;
+  height:58px;
+  min-height:58px;
+  margin:8px 0 0 calc(50% - 50vw);
+  padding:0;
+  pointer-events:none;
+  overflow:visible;
   isolation:isolate;
-  flex:none!important;
-  background:transparent!important;
+  flex:none;
+  background:transparent;
 }
 .winter-bottom-snow::before{
   content:"";
   position:absolute;
-  inset:0;
+  z-index:0;
+  left:0;
+  right:0;
+  bottom:0;
+  height:26px;
   background:linear-gradient(180deg,#f8fbff 0%,#edf3fc 48%,#dce8f8 100%);
-  clip-path:polygon(0 76%,8% 74%,14% 70%,19% 73%,24% 76%,30% 73%,37% 75%,44% 77%,51% 73%,58% 76%,65% 74%,72% 77%,79% 74%,85% 72%,90% 64%,94% 48%,97% 28%,100% 12%,100% 100%,0 100%);
+  clip-path:polygon(
+    0 62%, 7% 59%, 12% 43%, 17% 58%, 24% 70%, 32% 67%,
+    39% 72%, 47% 65%, 55% 70%, 63% 73%, 71% 67%,
+    78% 58%, 84% 44%, 89% 26%, 94% 10%, 100% 0,
+    100% 100%, 0 100%
+  );
 }
-.winter-bottom-snow::after{content:none!important;display:none!important}
-html[data-theme="light"] .winter-bottom-snow::before{
-  background:linear-gradient(180deg,#fff 0%,#f0f5fc 48%,#e0eaf7 100%);
+.winter-bottom-snow::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:0;
+  right:0;
+  bottom:0;
+  height:7px;
+  background:linear-gradient(180deg,#e8f0fc,#d8e5f7);
 }
-@media(orientation:landscape) and (max-height:520px){
-  .winter-bottom-snow{height:56px!important;min-height:56px!important}
+.winter-snow-decorations{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  height:100%;
+  display:block;
+  pointer-events:none;
+  overflow:visible;
 }
+.winter-decor{
+  position:absolute;
+  display:none;
+  bottom:0;
+  left:auto;
+  right:auto;
+  width:auto;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  overflow:visible;
+  transform:none;
+  filter:drop-shadow(0 2px 3px rgba(37,43,59,.2));
+}
+html[data-active-view="collection"] .winter-decor-snowman,
+html[data-active-view="participants"] .winter-decor-hat,
+html[data-active-view="profile"] .winter-decor-tree,
+html[data-active-view="stats"] .winter-decor-gifts{display:block}
+html[data-active-view="collection"] .winter-decor-snowman{
+  width:88px;
+  left:3%;
+}
+html[data-active-view="participants"] .winter-decor-hat{
+  width:102px;
+  left:50%;
+  transform:translateX(-50%);
+}
+html[data-active-view="profile"] .winter-decor-tree{
+  width:116px;
+  left:50%;
+  transform:translateX(-50%);
+}
+html[data-active-view="stats"] .winter-decor-gifts{
+  width:108px;
+  right:3%;
+}
+html:not(.winter-theme) .winter-snow-decorations{display:none!important}
 
-
-/* Snowfall stays behind the interface and badge tiles. */
-body::before,body::after{z-index:0!important}
-.app-shell{position:relative;z-index:1}
-.winter-bottom-snow{position:relative;z-index:2!important}
-
-
-/* The New Year theme is a complete seasonal mode, not a dimmed overlay. */
-html:not(.winter-theme) .winter-garland,
-html:not(.winter-theme) .winter-bottom-snow{display:none!important}
+/* Falling snow requires both the seasonal theme and interface animations.
+   The low snowbank itself remains when snowfall is switched off. */
 html:not(.winter-theme) body::before,
-html:not(.winter-theme) body::after{display:none!important}
-html.winter-theme.no-snow body::before,
-html.winter-theme.no-snow body::after,
-html.winter-theme.no-snow .winter-bottom-snow{display:none!important}
-html.winter-theme body{
- background-color:#0d0e18;
- background-image:
-  radial-gradient(ellipse at 12% 0%,rgba(83,151,190,.16),transparent 36%),
-  radial-gradient(ellipse at 88% 8%,rgba(133,105,185,.13),transparent 34%),
-  linear-gradient(180deg,#0d1420 0%,#0d0e18 48%,#10101a 100%)!important;
+html:not(.winter-theme) body::after,
+html.no-snow body::before,
+html.no-snow body::after,
+html.no-animations body::before,
+html.no-animations body::after{
+  display:none!important;
+  animation:none!important;
 }
-html.winter-theme .winter-garland{display:block!important}
-html.winter-theme .winter-bottom-snow{display:block!important}
+html.winter-theme:not(.no-snow):not(.no-animations) body::before,
+html.winter-theme:not(.no-snow):not(.no-animations) body::after{display:block!important}
+html.no-animations body::before,
+html.no-animations body::after{animation:none!important}
 
-
-/* Settings toggles: consistent alignment and clear, accessible checkboxes. */
+/* Settings controls and snow prerequisite explanation. */
+.settings-toggle.is-disabled{opacity:.42;cursor:not-allowed}
+.settings-toggle.is-disabled .settings-check{filter:grayscale(1)}
+.settings-toggle.is-disabled input{cursor:not-allowed}
 .settings-toggle{
   display:flex;
   align-items:center;
@@ -1911,523 +1881,40 @@ html.winter-theme .winter-bottom-snow{display:block!important}
   outline:2px solid #c6baff;
   outline-offset:3px;
 }
-html[data-theme="light"] .settings-hint{color:#777187}
-html[data-theme="light"] .settings-check{background:#f8f6fc;border-color:#aaa2bd}
-html[data-theme="light"] .settings-toggle input:checked + .settings-check{background:#7966d6;border-color:#7966d6}
-
-/* Falling snow is its own effect: it does not depend on the holiday theme
-   or on the general interface-animation preference. */
-html:not(.winter-theme) body::before,
-html:not(.winter-theme) body::after{display:block!important}
-html.no-snow body::before,
-html.no-snow body::after{display:none!important}
-html.winter-theme.no-snow .winter-bottom-snow{display:block!important}
-html.no-animations body::before{animation:winter-snow-front 18s linear infinite!important}
-html.no-animations body::after{animation:winter-snow-back 30s linear infinite!important}
-
-/* Explain why falling snow cannot be enabled when its prerequisites are off. */
+.settings-hint{color:#a9a3b8}
 .settings-requirements{margin-top:5px;color:#a9a3b8}
 .settings-requirements.is-warning{color:#ffbd78}
 .settings-requirements[hidden]{display:none!important}
+html[data-theme="light"] .settings-hint,
 html[data-theme="light"] .settings-requirements{color:#777187}
 html[data-theme="light"] .settings-requirements.is-warning{color:#a45a16}
+html[data-theme="light"] .settings-check{background:#f8f6fc;border-color:#aaa2bd}
+html[data-theme="light"] .settings-toggle input:checked + .settings-check{background:#7966d6;border-color:#7966d6}
 
-
-/* Final snowfall rules: both seasonal mode and interface animations are required.
-   The decorative snowbank remains part of the holiday theme even when snowfall is off. */
-html:not(.winter-theme) body::before,
-html:not(.winter-theme) body::after,
-html.no-snow body::before,
-html.no-snow body::after,
-html.no-animations body::before,
-html.no-animations body::after {
-  display:none!important;
-  animation:none!important;
-}
-html.winter-theme:not(.no-snow):not(.no-animations) body::before,
-html.winter-theme:not(.no-snow):not(.no-animations) body::after {
-  display:block!important;
-}
-html.winter-theme.no-snow .winter-bottom-snow {
-  display:block!important;
-}
-html:not(.winter-theme) .winter-bottom-snow {
-  display:none!important;
-}
-
-
-
-
-/* Individually illustrated seasonal decorations embedded in the bottom snowbank. */
-.winter-snow-decorations{
-  position:absolute;
-  z-index:4;
-  left:0;
-  right:0;
-  bottom:0;
-  height:100%;
-  display:block;
-  pointer-events:none;
-  overflow:hidden;
-}
-.winter-decor{
-  position:absolute;
-  display:block;
-  overflow:visible;
-  filter:drop-shadow(0 2px 2px rgba(37,43,59,.2));
-}
-.winter-decor-snowman{width:clamp(39px,5.2vw,58px);height:auto;left:15%;bottom:3px}
-.winter-decor-gifts{width:clamp(65px,8.2vw,91px);height:auto;left:39%;bottom:2px}
-.winter-decor-hat{width:clamp(47px,6.2vw,69px);height:auto;left:66%;bottom:4px}
-.winter-decor-tree{width:clamp(43px,5.8vw,64px);height:auto;right:13%;bottom:2px}
-html:not(.winter-theme) .winter-snow-decorations{display:none!important}
-@media(max-width:430px){
-  .winter-decor-snowman{width:39px;left:10%;bottom:2px}
-  .winter-decor-gifts{width:66px;left:34%;bottom:1px}
-  .winter-decor-hat{width:48px;left:64%;bottom:3px}
-  .winter-decor-tree{width:43px;right:7%;bottom:1px}
-}
-@media(orientation:landscape) and (max-height:520px){
-  .winter-decor-snowman{width:37px}
-  .winter-decor-gifts{width:61px}
-  .winter-decor-hat{width:44px}
-  .winter-decor-tree{width:39px}
-}
-
-
-/* Restore the original soft, layered snowbank style; keep per-tab ornaments. */
-.winter-bottom-snow{
-  position:relative!important;
-  width:100vw!important;
-  height:clamp(54px,9vw,112px)!important;
-  min-height:54px!important;
-  margin:14px 0 0 calc(50% - 50vw)!important;
-  pointer-events:none!important;
-  overflow:hidden!important;
-  isolation:isolate;
-  flex:none!important;
-  background:transparent!important;
-}
-.winter-bottom-snow::before{
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  background:
-    radial-gradient(ellipse at 8% 105%,rgba(246,250,255,.92) 0 20%,transparent 58%),
-    radial-gradient(ellipse at 28% 112%,rgba(225,237,253,.92) 0 27%,transparent 64%),
-    radial-gradient(ellipse at 52% 108%,rgba(244,248,255,.94) 0 24%,transparent 62%),
-    radial-gradient(ellipse at 78% 112%,rgba(224,236,252,.9) 0 28%,transparent 66%),
-    radial-gradient(ellipse at 98% 105%,rgba(246,250,255,.92) 0 20%,transparent 58%),
-    linear-gradient(to bottom,transparent 0%,rgba(221,234,251,.12) 34%,rgba(221,234,251,.72) 100%)!important;
-  clip-path:none!important;
-  border-radius:0!important;
-  filter:drop-shadow(0 -5px 12px rgba(205,225,250,.12))!important;
-}
-.winter-bottom-snow::after{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  left:0!important;right:0!important;bottom:0!important;
-  height:35%!important;
-  background:linear-gradient(to bottom,rgba(235,243,255,.5),rgba(195,215,242,.5))!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-html[data-theme="light"] .winter-bottom-snow::before{
-  opacity:.82!important;
-  filter:drop-shadow(0 -5px 12px rgba(100,130,170,.08))!important;
-}
-@media(orientation:landscape) and (max-height:520px){
-  .winter-bottom-snow{height:48px!important;min-height:48px!important;margin-top:8px!important}
-}
-
-/* Keep only the illustration belonging to the active tab. */
-.winter-snow-decorations{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none}
-.winter-decor{display:none!important;position:absolute;bottom:2px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;filter:drop-shadow(0 2px 2px rgba(37,43,59,.2))}
-html[data-active-view="collection"] .winter-decor-snowman,
-html[data-active-view="stats"] .winter-decor-gifts,
-html[data-active-view="participants"] .winter-decor-hat,
-html[data-active-view="profile"] .winter-decor-tree{display:block!important}
-.winter-decor-snowman{width:47px!important}
-.winter-decor-gifts{width:78px!important}
-.winter-decor-hat{width:58px!important}
-.winter-decor-tree{width:50px!important}
-html:not(.winter-theme) .winter-bottom-snow{display:none!important}
-
-
-/* Remove the foggy snowbank overlay. Keep the falling flakes and tab ornaments. */
-.winter-bottom-snow{
-  position:relative!important;width:100vw!important;height:68px!important;min-height:68px!important;
-  margin:8px 0 0 calc(50% - 50vw)!important;padding:0!important;overflow:hidden!important;
-  background:transparent!important;filter:none!important;box-shadow:none!important;
-}
-.winter-bottom-snow::before,.winter-bottom-snow::after{
-  content:none!important;display:none!important;background:none!important;filter:none!important;box-shadow:none!important;
-}
-.winter-snow-decorations{position:absolute!important;inset:0!important}
-.winter-decor{bottom:2px!important}
-@media(orientation:landscape) and (max-height:520px){
-  .winter-bottom-snow{height:52px!important;min-height:52px!important;margin-top:5px!important}
-}
-
-
-
-/* Snowbank: two small rounded bumps and one broad hill rising on the right. */
-.winter-bottom-snow{
-  position:relative!important;
-  width:100vw!important;
-  height:58px!important;
-  min-height:58px!important;
-  margin:8px 0 0 calc(50% - 50vw)!important;
-  padding:0!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  background:transparent!important;
-  filter:none!important;
-  box-shadow:none!important;
-}
-.winter-bottom-snow::before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  inset:0!important;
-  background:
-    radial-gradient(ellipse 10% 27% at 13% 108%,#f4f8ff 0 97%,transparent 100%),
-    radial-gradient(ellipse 12% 31% at 37% 111%,#eaf1fc 0 97%,transparent 100%),
-    radial-gradient(ellipse 55% 145% at 113% 158%,#f5f9ff 0 97%,transparent 100%);
-  filter:none!important;
-  clip-path:none!important;
-}
-.winter-bottom-snow::after{
-  content:none!important;
-  display:none!important;
-  background:none!important;
-  filter:none!important;
-  box-shadow:none!important;
-}
-.winter-snow-decorations{position:absolute!important;inset:0!important}
-.winter-decor{bottom:1px!important;filter:none!important}
-@media(orientation:landscape) and (max-height:520px){
-  .winter-bottom-snow{height:44px!important;min-height:44px!important;margin-top:5px!important}
-}
-
-
-/* The bottom snowbank belongs to the seasonal theme, not the falling-snow switch. */
-html.winter-theme .winter-bottom-snow{display:block!important}
-html:not(.winter-theme) .winter-bottom-snow{display:none!important}
-
-
-/* Keep the decorative snowbank even when falling flakes are switched off. */
-html.winter-theme.no-snow .winter-bottom-snow{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-}
-
-
-/* Visible bottom snow: a continuous low base, two small bumps and a larger rising hill on the right. */
-.winter-bottom-snow{
-  display:block!important;
-  position:relative!important;
-  width:100vw!important;
-  height:76px!important;
-  min-height:76px!important;
-  margin:8px 0 0 calc(50% - 50vw)!important;
-  padding:0!important;
-  overflow:hidden!important;
-  background:transparent!important;
-  isolation:isolate!important;
-}
-.winter-bottom-snow::before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  inset:0!important;
-  background:
-    radial-gradient(ellipse 13% 38% at 14% 73%,#f4f8ff 0 96%,transparent 100%),
-    radial-gradient(ellipse 15% 43% at 37% 76%,#edf3fc 0 96%,transparent 100%),
-    radial-gradient(ellipse 64% 112% at 112% 115%,#f5f9ff 0 96%,transparent 100%),
-    linear-gradient(to bottom,transparent 0 62%,#eaf1fc 63% 100%)!important;
-  clip-path:none!important;
-  filter:none!important;
-}
-.winter-bottom-snow::after{
-  content:none!important;
-  display:none!important;
-}
-html.winter-theme .winter-bottom-snow{display:block!important;visibility:visible!important;opacity:1!important}
-html:not(.winter-theme) .winter-bottom-snow{display:none!important}
-@media(orientation:landscape) and (max-height:520px){
-  .winter-bottom-snow{height:58px!important;min-height:58px!important;margin-top:5px!important}
-}
-
-
-/* Pin the decorative snowbank to the actual bottom edge of the viewport. */
-html.winter-theme .winter-bottom-snow,
-html.winter-theme.no-snow .winter-bottom-snow{
-  display:block!important;
-  position:fixed!important;
-  left:0!important;
-  right:0!important;
-  bottom:0!important;
-  top:auto!important;
-  width:100vw!important;
-  height:76px!important;
-  min-height:76px!important;
-  margin:0!important;
-  padding:0!important;
-  z-index:50!important;
-  pointer-events:none!important;
-  overflow:hidden!important;
-  visibility:visible!important;
-  opacity:1!important;
-  background:transparent!important;
-}
-html.winter-theme .winter-bottom-snow::before,
-html.winter-theme.no-snow .winter-bottom-snow::before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  inset:0!important;
-  background:
-    radial-gradient(ellipse 14% 42% at 13% 91%,#f4f8ff 0 96%,transparent 100%),
-    radial-gradient(ellipse 15% 46% at 36% 94%,#edf3fc 0 96%,transparent 100%),
-    radial-gradient(ellipse 68% 126% at 112% 124%,#f5f9ff 0 96%,transparent 100%),
-    linear-gradient(to bottom,transparent 0 69%,#eaf1fc 70% 100%)!important;
-  clip-path:none!important;
-  filter:none!important;
-}
-html.winter-theme .winter-bottom-snow::after,
-html.winter-theme.no-snow .winter-bottom-snow::after{
-  content:none!important;
-  display:none!important;
-}
-html.winter-theme .winter-snow-decorations,
-html.winter-theme.no-snow .winter-snow-decorations{
-  position:absolute!important;
-  inset:0!important;
-  height:100%!important;
-}
-html.winter-theme .winter-decor,
-html.winter-theme.no-snow .winter-decor{bottom:1px!important}
-html:not(.winter-theme) .winter-bottom-snow{display:none!important}
-@media(orientation:landscape) and (max-height:520px){
-  html.winter-theme .winter-bottom-snow,
-  html.winter-theme.no-snow .winter-bottom-snow{height:58px!important;min-height:58px!important}
-}
-
-
-/* Restore the snowbank to normal document flow after the app content.
-   It must scroll with the page, never stick to the viewport. */
-html.winter-theme .winter-bottom-snow,
-html.winter-theme.no-snow .winter-bottom-snow{
-  display:block!important;
-  position:relative!important;
-  inset:auto!important;
-  left:auto!important;
-  right:auto!important;
-  top:auto!important;
-  bottom:auto!important;
-  width:100vw!important;
-  height:76px!important;
-  min-height:76px!important;
-  margin:8px 0 0 calc(50% - 50vw)!important;
-  padding:0!important;
-  z-index:2!important;
-  pointer-events:none!important;
-  overflow:hidden!important;
-  visibility:visible!important;
-  opacity:1!important;
-  background:transparent!important;
-}
-html.winter-theme .winter-bottom-snow::before,
-html.winter-theme.no-snow .winter-bottom-snow::before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  inset:0!important;
-  background:
-    radial-gradient(ellipse 14% 42% at 13% 91%,#f4f8ff 0 96%,transparent 100%),
-    radial-gradient(ellipse 15% 46% at 36% 94%,#edf3fc 0 96%,transparent 100%),
-    radial-gradient(ellipse 68% 126% at 112% 124%,#f5f9ff 0 96%,transparent 100%),
-    linear-gradient(to bottom,transparent 0 69%,#eaf1fc 70% 100%)!important;
-  clip-path:none!important;
-  filter:none!important;
-}
-html.winter-theme .winter-bottom-snow::after,
-html.winter-theme.no-snow .winter-bottom-snow::after{
-  content:none!important;
-  display:none!important;
-}
-html.winter-theme .winter-snow-decorations,
-html.winter-theme.no-snow .winter-snow-decorations{
-  position:absolute!important;
-  inset:0!important;
-  height:100%!important;
-}
-html.winter-theme .winter-decor,
-html.winter-theme.no-snow .winter-decor{bottom:1px!important}
-html:not(.winter-theme) .winter-bottom-snow{display:none!important}
-@media(orientation:landscape) and (max-height:520px){
-  html.winter-theme .winter-bottom-snow,
-  html.winter-theme.no-snow .winter-bottom-snow{height:58px!important;min-height:58px!important;margin-top:5px!important}
-}
-
-
-/* Larger seasonal ornaments, arranged by their own tab. */
-html.winter-theme .winter-bottom-snow,
-html.winter-theme.no-snow .winter-bottom-snow{
-  height:158px!important;
-  min-height:158px!important;
-}
-html.winter-theme .winter-decor,
-html.winter-theme.no-snow .winter-decor{
-  display:none!important;
-  position:absolute!important;
-  bottom:0!important;
-  left:auto!important;
-  right:auto!important;
-  top:auto!important;
-  height:auto!important;
-  max-height:150px!important;
-  transform:none!important;
-  filter:drop-shadow(0 2px 3px rgba(37,43,59,.18))!important;
-}
-html[data-active-view="collection"] .winter-decor-snowman,
-html[data-active-view="stats"] .winter-decor-gifts,
-html[data-active-view="participants"] .winter-decor-hat,
-html[data-active-view="profile"] .winter-decor-tree{display:block!important}
-html[data-active-view="collection"] .winter-decor-snowman{
-  width:clamp(92px,12vw,124px)!important;
-  left:3%!important;
-}
-html[data-active-view="participants"] .winter-decor-hat{
-  width:clamp(112px,14vw,142px)!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-}
-html[data-active-view="profile"] .winter-decor-tree{
-  width:clamp(132px,17vw,174px)!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-  max-height:158px!important;
-}
-html[data-active-view="stats"] .winter-decor-gifts{
-  width:clamp(126px,16vw,164px)!important;
-  right:3%!important;
+@media(max-width:760px){
+  .app-shell{min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px)}
+  .winter-decor-snowman{width:78px!important}
+  .winter-decor-hat{width:90px!important}
+  .winter-decor-tree{width:100px!important}
+  .winter-decor-gifts{width:94px!important}
 }
 @media(max-width:430px){
-  html.winter-theme .winter-bottom-snow,
-  html.winter-theme.no-snow .winter-bottom-snow{height:132px!important;min-height:132px!important}
-  html[data-active-view="collection"] .winter-decor-snowman{width:clamp(82px,24vw,104px)!important;left:2%!important}
-  html[data-active-view="participants"] .winter-decor-hat{width:clamp(96px,29vw,122px)!important}
-  html[data-active-view="profile"] .winter-decor-tree{width:clamp(112px,34vw,146px)!important;max-height:132px!important}
-  html[data-active-view="stats"] .winter-decor-gifts{width:clamp(108px,32vw,138px)!important;right:2%!important}
+  .winter-garland{height:54px;padding:0 2px}
+  .garland-wire{stroke-width:2.7}
+  .winter-decor-snowman{width:72px!important}
+  .winter-decor-hat{width:84px!important}
+  .winter-decor-tree{width:94px!important}
+  .winter-decor-gifts{width:88px!important}
 }
 @media(orientation:landscape) and (max-height:520px){
-  html.winter-theme .winter-bottom-snow,
-  html.winter-theme.no-snow .winter-bottom-snow{height:112px!important;min-height:112px!important}
-  html.winter-theme .winter-decor,
-  html.winter-theme.no-snow .winter-decor{max-height:108px!important}
-  html[data-active-view="profile"] .winter-decor-tree{max-height:108px!important}
+  .app-shell{width:100%;max-width:none;padding:12px 20px 16px;min-height:calc(100vh - 49px);min-height:calc(100dvh - 49px)}
+  .winter-garland{height:44px}
+  .winter-bottom-snow{height:44px;min-height:44px;margin-top:5px}
+  .winter-decor-snowman{width:66px!important}
+  .winter-decor-hat{width:76px!important}
+  .winter-decor-tree{width:86px!important}
+  .winter-decor-gifts{width:80px!important}
 }
-
-
-/* Correct sizing: enlarge the illustrations only; keep the snowbank low. */
-html.winter-theme .winter-bottom-snow,
-html.winter-theme.no-snow .winter-bottom-snow{
-  height:76px!important;
-  min-height:76px!important;
-  margin-top:8px!important;
-}
-html.winter-theme .winter-decor,
-html.winter-theme.no-snow .winter-decor{
-  max-height:none!important;
-  bottom:0!important;
-}
-html[data-active-view="collection"] .winter-decor-snowman{
-  width:clamp(92px,12vw,124px)!important;
-  left:3%!important;
-}
-html[data-active-view="participants"] .winter-decor-hat{
-  width:clamp(112px,14vw,142px)!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-}
-html[data-active-view="profile"] .winter-decor-tree{
-  width:clamp(132px,17vw,174px)!important;
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
-}
-html[data-active-view="stats"] .winter-decor-gifts{
-  width:clamp(126px,16vw,164px)!important;
-  left:auto!important;
-  right:3%!important;
-}
-@media(max-width:430px){
-  html.winter-theme .winter-bottom-snow,
-  html.winter-theme.no-snow .winter-bottom-snow{height:76px!important;min-height:76px!important}
-  html[data-active-view="collection"] .winter-decor-snowman{width:clamp(82px,24vw,104px)!important;left:2%!important}
-  html[data-active-view="participants"] .winter-decor-hat{width:clamp(96px,29vw,122px)!important}
-  html[data-active-view="profile"] .winter-decor-tree{width:clamp(112px,34vw,146px)!important}
-  html[data-active-view="stats"] .winter-decor-gifts{width:clamp(108px,32vw,138px)!important;right:2%!important}
-}
-@media(orientation:landscape) and (max-height:520px){
-  html.winter-theme .winter-bottom-snow,
-  html.winter-theme.no-snow .winter-bottom-snow{height:58px!important;min-height:58px!important}
-}
-
-
-/* Final snowbank shape: restore the low 58px mound.
-   Ornament dimensions are controlled separately and must not affect the snow. */
-html.winter-theme .winter-bottom-snow,
-html.winter-theme.no-snow .winter-bottom-snow{
-  position:relative!important;
-  inset:auto!important;
-  left:auto!important;
-  right:auto!important;
-  top:auto!important;
-  bottom:auto!important;
-  width:100vw!important;
-  height:58px!important;
-  min-height:58px!important;
-  margin:8px 0 0 calc(50% - 50vw)!important;
-  padding:0!important;
-  z-index:2!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  background:transparent!important;
-}
-html.winter-theme .winter-bottom-snow::before,
-html.winter-theme.no-snow .winter-bottom-snow::before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  inset:0!important;
-  background:
-    radial-gradient(ellipse 10% 27% at 13% 108%,#f4f8ff 0 97%,transparent 100%),
-    radial-gradient(ellipse 12% 31% at 37% 111%,#eaf1fc 0 97%,transparent 100%),
-    radial-gradient(ellipse 55% 145% at 113% 158%,#f5f9ff 0 97%,transparent 100%)!important;
-  filter:none!important;
-  clip-path:none!important;
-}
-html.winter-theme .winter-bottom-snow::after,
-html.winter-theme.no-snow .winter-bottom-snow::after{
-  content:none!important;
-  display:none!important;
-}
-html.winter-theme .winter-snow-decorations,
-html.winter-theme.no-snow .winter-snow-decorations{
-  position:absolute!important;
-  inset:0!important;
-  height:100%!important;
-}
-@media(orientation:landscape) and (max-height:520px){
-  html.winter-theme .winter-bottom-snow,
-  html.winter-theme.no-snow .winter-bottom-snow{
-    height:44px!important;
-    min-height:44px!important;
-    margin-top:5px!important;
-  }
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after,.winter-garland .garland-bulb,.winter-garland .bulb-glass{animation:none!important}
 }
