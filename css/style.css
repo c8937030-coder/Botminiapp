@@ -1716,8 +1716,8 @@ html,body{min-height:100%;height:auto}
   z-index:2;
   display:block;
   width:100vw;
-  height:58px;
-  min-height:58px;
+  height:74px;
+  min-height:74px;
   margin:8px 0 0 calc(50% - 50vw);
   padding:0;
   pointer-events:none;
@@ -1731,15 +1731,16 @@ html,body{min-height:100%;height:auto}
   position:absolute;
   z-index:0;
   inset:auto 0 0;
-  height:29px;
+  height:62px;
   background:linear-gradient(180deg,#f9fbff 0%,#edf3fc 52%,#dce8f8 100%);
   clip-path:polygon(
-    0 63%,
-    4% 62%, 8% 60%, 11% 55%, 13% 48%, 15% 50%, 17% 57%,
-    20% 62%, 25% 64%, 32% 63%, 40% 65%, 48% 63%,
-    56% 65%, 64% 64%, 72% 66%, 79% 63%, 84% 60%,
-    88% 54%, 91% 43%, 93% 30%, 95% 17%, 97% 7%,
-    99% 1%, 100% 0,
+    0 64%,
+    4% 63%, 7% 60%, 9% 53%, 11% 46%, 13% 43%,
+    15% 49%, 17% 59%, 20% 64%,
+    28% 64%, 36% 63%, 44% 64%, 52% 63%,
+    60% 65%, 68% 64%, 76% 65%, 82% 63%,
+    86% 60%, 89% 52%, 91% 37%, 93% 20%,
+    95% 5%, 97% 0, 100% 0,
     100% 100%, 0 100%
   );
 }
