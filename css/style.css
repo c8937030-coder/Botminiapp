@@ -1621,14 +1621,27 @@ body::after{opacity:.42;background-image:
  background-size:250px 270px;animation:winter-snow-back 30s linear infinite}
 @keyframes winter-snow-front{0%{background-position:0 -190px}35%{background-position:22px 0}70%{background-position:-7px 190px}100%{background-position:28px 380px}}
 @keyframes winter-snow-back{0%{background-position:-12px -270px}35%{background-position:8px 0}70%{background-position:-20px 270px}100%{background-position:10px 540px}}
-html:not(.no-snow)::before{content:"";position:fixed;left:0;right:0;bottom:0;height:clamp(34px,8vh,82px);z-index:19;pointer-events:none;background:
- radial-gradient(ellipse at 12% 100%,rgba(255,255,255,.88) 0 18%,transparent 58%),
- radial-gradient(ellipse at 44% 108%,rgba(231,241,255,.86) 0 24%,transparent 63%),
- radial-gradient(ellipse at 78% 104%,rgba(255,255,255,.84) 0 20%,transparent 60%),
- linear-gradient(to top,rgba(220,233,251,.62),rgba(220,233,251,.12) 48%,transparent 100%);
- filter:drop-shadow(0 -3px 9px rgba(220,235,255,.12))}
+.winter-bottom-snow{position:relative;width:100vw;height:clamp(54px,9vw,112px);margin:14px 0 0 calc(50% - 50vw);pointer-events:none;overflow:hidden;isolation:isolate}
+.winter-bottom-snow::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse at 8% 105%,rgba(246,250,255,.92) 0 20%,transparent 58%),
+ radial-gradient(ellipse at 28% 112%,rgba(225,237,253,.92) 0 27%,transparent 64%),
+ radial-gradient(ellipse at 52% 108%,rgba(244,248,255,.94) 0 24%,transparent 62%),
+ radial-gradient(ellipse at 78% 112%,rgba(224,236,252,.9) 0 28%,transparent 66%),
+ radial-gradient(ellipse at 98% 105%,rgba(246,250,255,.92) 0 20%,transparent 58%),
+ linear-gradient(to bottom,transparent 0%,rgba(221,234,251,.12) 34%,rgba(221,234,251,.72) 100%);
+ filter:drop-shadow(0 -5px 12px rgba(205,225,250,.12))}
+.winter-bottom-snow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(to bottom,rgba(235,243,255,.5),rgba(195,215,242,.5))}
+html.no-snow .winter-bottom-snow{display:none}
+html[data-theme="light"] .winter-bottom-snow::before{opacity:.82;filter:drop-shadow(0 -5px 12px rgba(100,130,170,.08))}
 html.no-snow body::before,html.no-snow body::after,html.no-snow::before{display:none!important}
 html.no-animations body::before,html.no-animations body::after{animation:none!important}
 html.winter-theme body{background-image:radial-gradient(ellipse at 12% 0%,rgba(83,151,190,.16),transparent 36%),radial-gradient(ellipse at 88% 8%,rgba(133,105,185,.13),transparent 34%),linear-gradient(180deg,#0d1420 0%,#0d0e18 48%,#10101a 100%)}
 html[data-theme="light"].winter-theme body{background-image:radial-gradient(ellipse at 12% 0%,rgba(105,174,211,.13),transparent 36%),radial-gradient(ellipse at 88% 8%,rgba(164,145,207,.1),transparent 34%),linear-gradient(180deg,#eaf1f8 0%,#f4f2fa 55%,#e8edf5 100%)}
 @media(orientation:landscape) and (max-height:520px){html,body{min-height:100%;height:auto}.app-shell{width:100%;max-width:none;padding-top:14px;padding-bottom:18px}.winter-garland{height:48px}}
+
+@media(orientation:landscape) and (max-height:520px){
+ html,body{min-height:100%;height:auto}
+ .app-shell{width:100%;max-width:none;padding:12px 20px 16px}
+ .winter-garland{height:44px}
+ .winter-bottom-snow{height:48px;margin-top:8px}
+}
