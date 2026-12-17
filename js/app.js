@@ -469,6 +469,7 @@
     document.documentElement.classList.toggle('no-animations',!appSettings.animations);
     document.documentElement.classList.toggle('no-snow',!appSettings.snow || !appSettings.animations);
     document.documentElement.classList.toggle('winter-theme',!!appSettings.winterTheme);
+    if(snowToggle){snowToggle.disabled=!appSettings.animations;const row=document.getElementById('snow-setting-row');if(row)row.classList.toggle('is-disabled',!appSettings.animations);}
   }
   if(window.matchMedia){
     const systemTheme=window.matchMedia('(prefers-color-scheme: light)');
