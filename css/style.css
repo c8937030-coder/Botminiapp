@@ -1956,87 +1956,37 @@ html:not(.winter-theme) .winter-bottom-snow {
 }
 
 
-/* Small seasonal ornaments for the main sections. They follow the holiday
-   theme switch and never replace or cover the original section content. */
-html.winter-theme .collection-heading h2::after{
-  content:"⛄";
-  display:inline-block;
-  margin-left:10px;
-  font-size:22px;
-  line-height:1;
-  vertical-align:-3px;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));
-}
-html.winter-theme #stats-view .stats-heading h2{
-  display:flex;
-  align-items:center;
-  gap:0;
-}
-html.winter-theme #stats-view .stats-heading h2::before,
-html.winter-theme #stats-view .stats-heading h2::after{
-  content:"🎁";
-  display:inline-block;
-  line-height:1;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));
-}
-html.winter-theme #stats-view .stats-heading h2::before{
-  margin-left:10px;
-  margin-right:4px;
-  font-size:24px;
-  transform:rotate(-9deg) translateY(2px);
-}
-html.winter-theme #stats-view .stats-heading h2::after{
-  margin-left:1px;
-  font-size:17px;
-  transform:rotate(8deg) translateY(-4px);
-}
-html.winter-theme #participants-view .stats-heading h2::after{
-  content:"";
-  display:inline-block;
-  width:29px;
-  height:24px;
-  margin-left:10px;
-  vertical-align:-4px;
-  border-radius:80% 12% 8% 8%;
-  background:linear-gradient(145deg,#ff6c70 0%,#e52f4b 72%);
-  clip-path:polygon(4% 100%,82% 0,100% 100%);
-  filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));
-  position:relative;
-}
-html.winter-theme #participants-view .stats-heading h2{
-  position:relative;
-}
-html.winter-theme #participants-view .stats-heading h2::before{
-  content:"";
-  display:inline-block;
-  width:28px;
-  height:6px;
-  margin-left:-29px;
-  margin-right:1px;
-  vertical-align:-4px;
-  border-radius:999px;
-  background:#fff4e8;
-  box-shadow:0 1px 2px rgba(0,0,0,.2);
-  transform:translateY(7px);
-  z-index:1;
-}
-.profile-strip{position:relative}
-.profile-season-decoration{
-  display:none;
+
+
+/* Holiday ornaments sit together along the bottom snowbank, not beside headings. */
+.winter-snow-decorations{
   position:absolute;
-  left:47px;
-  top:-13px;
-  z-index:2;
-  font-size:19px;
-  line-height:1;
+  z-index:4;
+  left:50%;
+  bottom:clamp(7px,1.8vw,18px);
+  width:min(620px,82vw);
+  height:clamp(43px,6.5vw,68px);
+  transform:translateX(-50%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
   pointer-events:none;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));
-  transform:rotate(7deg);
+  line-height:1;
+  filter:drop-shadow(0 2px 2px rgba(37,43,59,.18));
 }
-html.winter-theme .profile-season-decoration{display:block}
+.winter-snow-decorations>span{display:inline-flex;align-items:flex-end;justify-content:center}
+.winter-decor-snowman{font-size:clamp(29px,4.4vw,47px);transform:translateY(2px)}
+.winter-decor-gifts{gap:0;align-items:flex-end}
+.winter-decor-gifts span:first-child{font-size:clamp(27px,3.8vw,40px);transform:rotate(-8deg) translateX(5px)}
+.winter-decor-gifts span:last-child{font-size:clamp(20px,2.8vw,30px);transform:rotate(8deg) translate(-3px,1px)}
+.winter-decor-hat{font-size:clamp(27px,4vw,42px);transform:rotate(-12deg) translateY(3px)}
+.winter-decor-tree{font-size:clamp(31px,4.6vw,49px);transform:translateY(3px)}
+html:not(.winter-theme) .winter-snow-decorations{display:none!important}
 @media(max-width:430px){
-  html.winter-theme .collection-heading h2::after{font-size:19px;margin-left:7px}
-  html.winter-theme #stats-view .stats-heading h2::before{font-size:21px}
-  html.winter-theme #stats-view .stats-heading h2::after{font-size:15px}
-  .profile-season-decoration{left:44px;top:-11px;font-size:17px}
+  .winter-snow-decorations{width:88vw;height:42px;bottom:5px}
+  .winter-decor-snowman{font-size:30px}
+  .winter-decor-gifts span:first-child{font-size:26px}
+  .winter-decor-gifts span:last-child{font-size:19px}
+  .winter-decor-hat{font-size:27px}
+  .winter-decor-tree{font-size:31px}
 }
