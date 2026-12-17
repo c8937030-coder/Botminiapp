@@ -2331,3 +2331,49 @@ html[data-active-view="stats"] .winter-decor-gifts{
   html.winter-theme.no-snow .winter-decor{max-height:108px!important}
   html[data-active-view="profile"] .winter-decor-tree{max-height:108px!important}
 }
+
+
+/* Correct sizing: enlarge the illustrations only; keep the snowbank low. */
+html.winter-theme .winter-bottom-snow,
+html.winter-theme.no-snow .winter-bottom-snow{
+  height:76px!important;
+  min-height:76px!important;
+  margin-top:8px!important;
+}
+html.winter-theme .winter-decor,
+html.winter-theme.no-snow .winter-decor{
+  max-height:none!important;
+  bottom:0!important;
+}
+html[data-active-view="collection"] .winter-decor-snowman{
+  width:clamp(92px,12vw,124px)!important;
+  left:3%!important;
+}
+html[data-active-view="participants"] .winter-decor-hat{
+  width:clamp(112px,14vw,142px)!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+}
+html[data-active-view="profile"] .winter-decor-tree{
+  width:clamp(132px,17vw,174px)!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+}
+html[data-active-view="stats"] .winter-decor-gifts{
+  width:clamp(126px,16vw,164px)!important;
+  left:auto!important;
+  right:3%!important;
+}
+@media(max-width:430px){
+  html.winter-theme .winter-bottom-snow,
+  html.winter-theme.no-snow .winter-bottom-snow{height:76px!important;min-height:76px!important}
+  html[data-active-view="collection"] .winter-decor-snowman{width:clamp(82px,24vw,104px)!important;left:2%!important}
+  html[data-active-view="participants"] .winter-decor-hat{width:clamp(96px,29vw,122px)!important}
+  html[data-active-view="profile"] .winter-decor-tree{width:clamp(112px,34vw,146px)!important}
+  html[data-active-view="stats"] .winter-decor-gifts{width:clamp(108px,32vw,138px)!important;right:2%!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+  html.winter-theme .winter-bottom-snow,
+  html.winter-theme.no-snow .winter-bottom-snow{height:58px!important;min-height:58px!important}
+}
