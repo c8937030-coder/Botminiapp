@@ -1710,3 +1710,32 @@ html.no-animations .winter-garland .bulb-glass{animation:none!important}
 .settings-toggle.is-disabled{opacity:.42;cursor:not-allowed}
 .settings-toggle.is-disabled .settings-check{filter:grayscale(1)}
 .settings-toggle.is-disabled input{cursor:not-allowed}
+
+/* Let the collection fill the available screen height; the snow stays in document flow. */
+html,body{min-height:100%;height:auto}
+body{min-height:100vh;min-height:100dvh}
+.app-shell{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#collection-view:not([hidden]){display:flex;flex:1 0 auto;flex-direction:column;min-height:0}
+#categories{flex:1 0 auto}
+#collection-view .page-footer{margin-top:auto;padding-top:20px}
+#collection-view .winter-bottom-snow{
+ flex:0 0 42px;height:42px;min-height:42px;margin:12px 0 0 calc(50% - 50vw);
+}
+#collection-view .winter-bottom-snow::before{
+ background:
+  radial-gradient(ellipse 19% 46% at 8% 105%,#e6effb 0 62%,transparent 65%),
+  radial-gradient(ellipse 24% 62% at 27% 112%,#f8fbff 0 63%,transparent 66%),
+  radial-gradient(ellipse 21% 49% at 48% 108%,#e2ecf9 0 61%,transparent 65%),
+  radial-gradient(ellipse 26% 67% at 72% 112%,#f8fbff 0 62%,transparent 66%),
+  radial-gradient(ellipse 17% 43% at 94% 108%,#e4eefb 0 61%,transparent 65%);
+ clip-path:polygon(0 60%,4% 49%,8% 54%,13% 38%,18% 44%,23% 29%,28% 42%,34% 55%,40% 43%,46% 52%,52% 32%,58% 45%,64% 25%,70% 40%,76% 53%,82% 37%,88% 49%,93% 30%,97% 43%,100% 35%,100% 100%,0 100%);
+}
+#collection-view .winter-bottom-snow::after{
+ height:38%;border-radius:0;
+ background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(186,208,237,.56));
+ box-shadow:inset 0 5px 10px rgba(255,255,255,.28);
+}
+@media(orientation:landscape) and (max-height:520px){
+ .app-shell{min-height:100vh;min-height:100dvh}
+ #collection-view .winter-bottom-snow{height:34px;min-height:34px;flex-basis:34px}
+}
