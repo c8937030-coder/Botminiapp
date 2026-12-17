@@ -1716,8 +1716,8 @@ html,body{min-height:100%;height:auto}
   z-index:2;
   display:block;
   width:100vw;
-  height:74px;
-  min-height:74px;
+  height:116px;
+  min-height:116px;
   margin:8px 0 0 calc(50% - 50vw);
   padding:0;
   pointer-events:none;
@@ -1731,16 +1731,16 @@ html,body{min-height:100%;height:auto}
   position:absolute;
   z-index:0;
   inset:auto 0 0;
-  height:62px;
+  height:104px;
   background:linear-gradient(180deg,#f9fbff 0%,#edf3fc 52%,#dce8f8 100%);
   clip-path:polygon(
     0 64%,
     4% 63%, 7% 60%, 9% 53%, 11% 46%, 13% 43%,
     15% 49%, 17% 59%, 20% 64%,
     28% 64%, 36% 63%, 44% 64%, 52% 63%,
-    60% 65%, 68% 64%, 76% 65%, 82% 63%,
-    86% 60%, 89% 52%, 91% 37%, 93% 20%,
-    95% 5%, 97% 0, 100% 0,
+    60% 65%, 68% 64%, 76% 65%, 82% 64%,
+    85% 62%, 88% 57%, 90% 48%, 92% 34%,
+    94% 17%, 96% 4%, 98% 0, 100% 0,
     100% 100%, 0 100%
   );
 }
