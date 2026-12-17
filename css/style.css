@@ -1739,3 +1739,27 @@ body{min-height:100vh;min-height:100dvh}
  .app-shell{min-height:100vh;min-height:100dvh}
  #collection-view .winter-bottom-snow{height:34px;min-height:34px;flex-basis:34px}
 }
+
+/* Final snowdrift pass: taller, curved, opaque foreground snow with no rectangular slab. */
+#collection-view .winter-bottom-snow{
+ position:relative;z-index:30;isolation:isolate;overflow:visible;
+ flex:0 0 104px;height:104px;min-height:104px;
+ margin:12px 0 0 calc(50% - 50vw);
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#collection-view .winter-bottom-snow::before{
+ content:"";position:absolute;inset:0 -1px 0;
+ background:
+  radial-gradient(ellipse 20% 76% at 4% 108%,#e5eefb 0 56%,transparent 59%),
+  radial-gradient(ellipse 24% 94% at 21% 112%,#f9fbff 0 56%,transparent 59%),
+  radial-gradient(ellipse 22% 78% at 41% 110%,#e7f0fc 0 57%,transparent 60%),
+  radial-gradient(ellipse 26% 100% at 63% 114%,#fbfcff 0 56%,transparent 59%),
+  radial-gradient(ellipse 22% 82% at 84% 110%,#e5eefb 0 56%,transparent 59%),
+  radial-gradient(ellipse 14% 70% at 100% 110%,#f8fbff 0 55%,transparent 59%);
+ filter:drop-shadow(0 -7px 8px rgba(183,204,233,.22));
+ clip-path:polygon(0 61%,3% 55%,7% 57%,11% 42%,15% 34%,19% 39%,23% 51%,27% 55%,31% 43%,35% 31%,39% 37%,43% 52%,47% 57%,51% 45%,55% 28%,59% 24%,63% 33%,67% 49%,71% 53%,75% 41%,79% 34%,83% 40%,87% 53%,91% 56%,95% 43%,98% 38%,100% 42%,100% 100%,0 100%);
+}
+#collection-view .winter-bottom-snow::after{content:none!important;display:none!important}
+@media(orientation:landscape) and (max-height:520px){
+ #collection-view .winter-bottom-snow{flex-basis:72px;height:72px;min-height:72px}
+}
