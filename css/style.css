@@ -2053,3 +2053,19 @@ html[data-active-view="profile"] .winter-decor-tree{display:block!important}
 .winter-decor-hat{width:58px!important}
 .winter-decor-tree{width:50px!important}
 html:not(.winter-theme) .winter-bottom-snow{display:none!important}
+
+
+/* Remove the foggy snowbank overlay. Keep the falling flakes and tab ornaments. */
+.winter-bottom-snow{
+  position:relative!important;width:100vw!important;height:68px!important;min-height:68px!important;
+  margin:8px 0 0 calc(50% - 50vw)!important;padding:0!important;overflow:hidden!important;
+  background:transparent!important;filter:none!important;box-shadow:none!important;
+}
+.winter-bottom-snow::before,.winter-bottom-snow::after{
+  content:none!important;display:none!important;background:none!important;filter:none!important;box-shadow:none!important;
+}
+.winter-snow-decorations{position:absolute!important;inset:0!important}
+.winter-decor{bottom:2px!important}
+@media(orientation:landscape) and (max-height:520px){
+  .winter-bottom-snow{height:52px!important;min-height:52px!important;margin-top:5px!important}
+}
