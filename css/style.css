@@ -1691,8 +1691,8 @@ html.no-animations .winter-garland .bulb-glass,
 html.no-animations .winter-garland .garland-bulb{animation:none!important}
 html.no-animations .winter-garland .bulb-glass{opacity:1;filter:url(#garland-glow) brightness(1.16)}
 
-/* The snowbank remains in document flow; reserve its height in the app shell
-   so it appears at the end of the screen instead of being pushed below it. */
+/* New bottom snow cover: mostly level, one low irregular rise on the left,
+   then a steep climb at the far right. It stays in normal document flow. */
 html,body{min-height:100%;height:auto}
 .app-shell{
   position:relative;
@@ -1710,6 +1710,7 @@ html,body{min-height:100%;height:auto}
 }
 #categories{flex:1 0 auto}
 #collection-view .page-footer{margin-top:auto;padding-top:20px}
+
 .winter-bottom-snow{
   position:relative;
   z-index:2;
@@ -1729,15 +1730,16 @@ html,body{min-height:100%;height:auto}
   content:"";
   position:absolute;
   z-index:0;
-  left:0;
-  right:0;
-  bottom:0;
-  height:26px;
-  background:linear-gradient(180deg,#f8fbff 0%,#edf3fc 48%,#dce8f8 100%);
+  inset:auto 0 0;
+  height:29px;
+  background:linear-gradient(180deg,#f9fbff 0%,#edf3fc 52%,#dce8f8 100%);
   clip-path:polygon(
-    0 62%, 7% 59%, 12% 43%, 17% 58%, 24% 70%, 32% 67%,
-    39% 72%, 47% 65%, 55% 70%, 63% 73%, 71% 67%,
-    78% 58%, 84% 44%, 89% 26%, 94% 10%, 100% 0,
+    0 63%,
+    4% 62%, 8% 60%, 11% 55%, 13% 48%, 15% 50%, 17% 57%,
+    20% 62%, 25% 64%, 32% 63%, 40% 65%, 48% 63%,
+    56% 65%, 64% 64%, 72% 66%, 79% 63%, 84% 60%,
+    88% 54%, 91% 43%, 93% 30%, 95% 17%, 97% 7%,
+    99% 1%, 100% 0,
     100% 100%, 0 100%
   );
 }
@@ -1748,7 +1750,7 @@ html,body{min-height:100%;height:auto}
   left:0;
   right:0;
   bottom:0;
-  height:7px;
+  height:5px;
   background:linear-gradient(180deg,#e8f0fc,#d8e5f7);
 }
 .winter-snow-decorations{
@@ -1778,25 +1780,33 @@ html[data-active-view="collection"] .winter-decor-snowman,
 html[data-active-view="participants"] .winter-decor-hat,
 html[data-active-view="profile"] .winter-decor-tree,
 html[data-active-view="stats"] .winter-decor-gifts{display:block}
-html[data-active-view="collection"] .winter-decor-snowman{
-  width:88px;
-  left:3%;
-}
-html[data-active-view="participants"] .winter-decor-hat{
-  width:102px;
-  left:50%;
-  transform:translateX(-50%);
-}
-html[data-active-view="profile"] .winter-decor-tree{
-  width:116px;
-  left:50%;
-  transform:translateX(-50%);
-}
-html[data-active-view="stats"] .winter-decor-gifts{
-  width:108px;
-  right:3%;
-}
+html[data-active-view="collection"] .winter-decor-snowman{width:88px;left:3%}
+html[data-active-view="participants"] .winter-decor-hat{width:102px;left:50%;transform:translateX(-50%)}
+html[data-active-view="profile"] .winter-decor-tree{width:116px;left:50%;transform:translateX(-50%)}
+html[data-active-view="stats"] .winter-decor-gifts{width:108px;right:3%}
 html:not(.winter-theme) .winter-snow-decorations{display:none!important}
+
+@media(max-width:760px){
+  .app-shell{min-height:calc(100vh - 66px);min-height:calc(100dvh - 66px)}
+  .winter-decor-snowman{width:78px!important}
+  .winter-decor-hat{width:90px!important}
+  .winter-decor-tree{width:100px!important}
+  .winter-decor-gifts{width:94px!important}
+}
+@media(max-width:430px){
+  .winter-decor-snowman{width:72px!important}
+  .winter-decor-hat{width:84px!important}
+  .winter-decor-tree{width:94px!important}
+  .winter-decor-gifts{width:88px!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .app-shell{width:100%;max-width:none;padding:12px 20px 16px;min-height:calc(100vh - 49px);min-height:calc(100dvh - 49px)}
+  .winter-bottom-snow{height:44px;min-height:44px;margin-top:5px}
+  .winter-decor-snowman{width:66px!important}
+  .winter-decor-hat{width:76px!important}
+  .winter-decor-tree{width:86px!important}
+  .winter-decor-gifts{width:80px!important}
+}
 
 /* Falling snow requires both the seasonal theme and interface animations.
    The low snowbank itself remains when snowfall is switched off. */
