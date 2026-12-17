@@ -1826,3 +1826,22 @@ html[data-theme="light"] .winter-bottom-snow::before{
 body::before,body::after{z-index:0!important}
 .app-shell{position:relative;z-index:1}
 .winter-bottom-snow{position:relative;z-index:2!important}
+
+
+/* The New Year theme is a complete seasonal mode, not a dimmed overlay. */
+html:not(.winter-theme) .winter-garland,
+html:not(.winter-theme) .winter-bottom-snow{display:none!important}
+html:not(.winter-theme) body::before,
+html:not(.winter-theme) body::after{display:none!important}
+html.winter-theme.no-snow body::before,
+html.winter-theme.no-snow body::after,
+html.winter-theme.no-snow .winter-bottom-snow{display:none!important}
+html.winter-theme body{
+ background-color:#0d0e18;
+ background-image:
+  radial-gradient(ellipse at 12% 0%,rgba(83,151,190,.16),transparent 36%),
+  radial-gradient(ellipse at 88% 8%,rgba(133,105,185,.13),transparent 34%),
+  linear-gradient(180deg,#0d1420 0%,#0d0e18 48%,#10101a 100%)!important;
+}
+html.winter-theme .winter-garland{display:block!important}
+html.winter-theme .winter-bottom-snow{display:block!important}
