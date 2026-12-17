@@ -2123,3 +2123,40 @@ html.winter-theme.no-snow .winter-bottom-snow{
   visibility:visible!important;
   opacity:1!important;
 }
+
+
+/* Visible bottom snow: a continuous low base, two small bumps and a larger rising hill on the right. */
+.winter-bottom-snow{
+  display:block!important;
+  position:relative!important;
+  width:100vw!important;
+  height:76px!important;
+  min-height:76px!important;
+  margin:8px 0 0 calc(50% - 50vw)!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  isolation:isolate!important;
+}
+.winter-bottom-snow::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  background:
+    radial-gradient(ellipse 13% 38% at 14% 73%,#f4f8ff 0 96%,transparent 100%),
+    radial-gradient(ellipse 15% 43% at 37% 76%,#edf3fc 0 96%,transparent 100%),
+    radial-gradient(ellipse 64% 112% at 112% 115%,#f5f9ff 0 96%,transparent 100%),
+    linear-gradient(to bottom,transparent 0 62%,#eaf1fc 63% 100%)!important;
+  clip-path:none!important;
+  filter:none!important;
+}
+.winter-bottom-snow::after{
+  content:none!important;
+  display:none!important;
+}
+html.winter-theme .winter-bottom-snow{display:block!important;visibility:visible!important;opacity:1!important}
+html:not(.winter-theme) .winter-bottom-snow{display:none!important}
+@media(orientation:landscape) and (max-height:520px){
+  .winter-bottom-snow{height:58px!important;min-height:58px!important;margin-top:5px!important}
+}
