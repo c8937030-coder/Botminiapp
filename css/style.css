@@ -1706,3 +1706,7 @@ html.no-animations.winter-theme .winter-garland .bulb-glass{animation:none!impor
 html.no-animations .winter-garland .garland-bulb{animation:none!important}
 html.no-animations body::before,html.no-animations body::after{animation:none!important}
 html.no-animations .winter-garland .bulb-glass{animation:none!important}
+
+.settings-toggle.is-disabled{opacity:.42;cursor:not-allowed}
+.settings-toggle.is-disabled .settings-check{filter:grayscale(1)}
+.settings-toggle.is-disabled input{cursor:not-allowed}
