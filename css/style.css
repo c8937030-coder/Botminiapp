@@ -1605,3 +1605,33 @@ html.no-animations .settings-gear{transform:none!important}
 .winter-bottom-snow svg{display:block;width:100%;height:100%}
 @media(max-width:760px){.winter-bottom-snow{height:72px;padding:0 8px;margin-top:8px}}
 @media(max-width:430px){.winter-bottom-snow{height:58px;padding:0 2px}}
+
+/* Independent, irregular Christmas-light twinkle. No WebGL/shaders needed. */
+.garland-bulb .bulb-glass{
+  animation-name:garland-random-twinkle;
+  animation-duration:4.6s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  animation-direction:normal;
+  filter:url(#garland-glow) drop-shadow(0 0 5px rgba(255,255,255,.55));
+  transform-box:fill-box;
+  transform-origin:center;
+}
+@keyframes garland-random-twinkle{
+  0%,8%,14%,37%,42%,68%,74%,100%{opacity:.42;filter:url(#garland-glow) drop-shadow(0 0 2px rgba(255,255,255,.12))}
+  10%,12%,39%,70%,72%{opacity:1;filter:url(#garland-glow) drop-shadow(0 0 10px rgba(255,255,255,.9))}
+  18%,32%,48%,62%,82%,92%{opacity:.72;filter:url(#garland-glow) drop-shadow(0 0 6px rgba(255,255,255,.55))}
+}
+.garland-bulb:nth-of-type(1) .bulb-glass{animation-duration:4.1s;animation-delay:-1.6s}
+.garland-bulb:nth-of-type(2) .bulb-glass{animation-duration:5.3s;animation-delay:-3.8s}
+.garland-bulb:nth-of-type(3) .bulb-glass{animation-duration:3.7s;animation-delay:-.7s}
+.garland-bulb:nth-of-type(4) .bulb-glass{animation-duration:4.9s;animation-delay:-2.9s}
+.garland-bulb:nth-of-type(5) .bulb-glass{animation-duration:3.4s;animation-delay:-2.1s}
+.garland-bulb:nth-of-type(6) .bulb-glass{animation-duration:5.1s;animation-delay:-.3s}
+.garland-bulb:nth-of-type(7) .bulb-glass{animation-duration:3.9s;animation-delay:-3.2s}
+.garland-bulb:nth-of-type(8) .bulb-glass{animation-duration:4.7s;animation-delay:-1.1s}
+.garland-bulb:nth-of-type(9) .bulb-glass{animation-duration:3.6s;animation-delay:-2.6s}
+.garland-bulb:nth-of-type(10) .bulb-glass{animation-duration:5.5s;animation-delay:-4.4s}
+@media(prefers-reduced-motion:reduce){
+  .garland-bulb .bulb-glass{animation:none!important;opacity:.9;filter:url(#garland-glow)}
+}
