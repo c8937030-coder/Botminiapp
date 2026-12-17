@@ -5,9 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
   <title>AdminRatingBot</title>
-  <link rel="stylesheet" href="./css/style.css?v=20261217-no-seasonal-snow">
+  <link rel="stylesheet" href="./css/style.css?v=20261217-svg-garland-v1">
 </head>
 <body>
+    <div class="winter-garland" aria-hidden="true">
+      <svg viewBox="0 0 1120 92" role="presentation" focusable="false">
+        <defs>
+          <filter id="garland-glow" x="-180%" y="-180%" width="460%" height="460%">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="wire-shine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#77728b"/><stop offset=".48" stop-color="#292638"/><stop offset="1" stop-color="#11101a"/>
+          </linearGradient>
+          <radialGradient id="bulb-red" cx=".35" cy=".25" r=".8"><stop stop-color="#fff4e8"/><stop offset=".22" stop-color="#ffaaa0"/><stop offset=".68" stop-color="#ff4c59"/><stop offset="1" stop-color="#a91638"/></radialGradient>
+          <radialGradient id="bulb-gold" cx=".35" cy=".25" r=".8"><stop stop-color="#fffbe0"/><stop offset=".22" stop-color="#ffe9a1"/><stop offset=".68" stop-color="#ffb52e"/><stop offset="1" stop-color="#a95a12"/></radialGradient>
+          <radialGradient id="bulb-blue" cx=".35" cy=".25" r=".8"><stop stop-color="#e7fbff"/><stop offset=".22" stop-color="#9beaff"/><stop offset=".68" stop-color="#35baff"/><stop offset="1" stop-color="#1552b8"/></radialGradient>
+          <radialGradient id="bulb-green" cx=".35" cy=".25" r=".8"><stop stop-color="#f0ffe8"/><stop offset=".22" stop-color="#c5ff9b"/><stop offset=".68" stop-color="#62dc75"/><stop offset="1" stop-color="#21834c"/></radialGradient>
+          <radialGradient id="bulb-purple" cx=".35" cy=".25" r=".8"><stop stop-color="#fff0ff"/><stop offset=".22" stop-color="#e9b5ff"/><stop offset=".68" stop-color="#b35cff"/><stop offset="1" stop-color="#6127a9"/></radialGradient>
+        </defs>
+        <path class="garland-wire-shadow" d="M-12 8 C150 8 175 61 315 59 S485 12 560 16 S720 65 840 57 S1000 7 1132 8"/>
+        <path class="garland-wire" d="M-12 6 C150 6 175 59 315 57 S485 10 560 14 S720 63 840 55 S1000 5 1132 6"/>
+        <g class="garland-bulb bulb-red" transform="translate(66 22)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-red)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-gold" transform="translate(174 42)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-gold)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-blue" transform="translate(284 59)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-blue)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-green" transform="translate(390 48)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-green)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-purple" transform="translate(490 17)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-purple)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-gold" transform="translate(610 23)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-gold)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-red" transform="translate(725 57)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-red)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-blue" transform="translate(834 56)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-blue)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-green" transform="translate(946 27)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-green)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+        <g class="garland-bulb bulb-purple" transform="translate(1055 8)"><path class="bulb-socket" d="M-5 -12h10v9h-10z"/><path class="bulb-glass" fill="url(#bulb-purple)" d="M-5 -4 C-13 3 -10 17 0 23 C10 17 13 3 5 -4Z"/></g>
+      </svg>
+    </div>
   <main class="app-shell">
     <header class="topbar">
       <section class="profile-strip" aria-label="Профиль Telegram">
