@@ -2272,3 +2272,62 @@ html:not(.winter-theme) .winter-bottom-snow{display:none!important}
   html.winter-theme .winter-bottom-snow,
   html.winter-theme.no-snow .winter-bottom-snow{height:58px!important;min-height:58px!important;margin-top:5px!important}
 }
+
+
+/* Larger seasonal ornaments, arranged by their own tab. */
+html.winter-theme .winter-bottom-snow,
+html.winter-theme.no-snow .winter-bottom-snow{
+  height:158px!important;
+  min-height:158px!important;
+}
+html.winter-theme .winter-decor,
+html.winter-theme.no-snow .winter-decor{
+  display:none!important;
+  position:absolute!important;
+  bottom:0!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  height:auto!important;
+  max-height:150px!important;
+  transform:none!important;
+  filter:drop-shadow(0 2px 3px rgba(37,43,59,.18))!important;
+}
+html[data-active-view="collection"] .winter-decor-snowman,
+html[data-active-view="stats"] .winter-decor-gifts,
+html[data-active-view="participants"] .winter-decor-hat,
+html[data-active-view="profile"] .winter-decor-tree{display:block!important}
+html[data-active-view="collection"] .winter-decor-snowman{
+  width:clamp(92px,12vw,124px)!important;
+  left:3%!important;
+}
+html[data-active-view="participants"] .winter-decor-hat{
+  width:clamp(112px,14vw,142px)!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+}
+html[data-active-view="profile"] .winter-decor-tree{
+  width:clamp(132px,17vw,174px)!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  max-height:158px!important;
+}
+html[data-active-view="stats"] .winter-decor-gifts{
+  width:clamp(126px,16vw,164px)!important;
+  right:3%!important;
+}
+@media(max-width:430px){
+  html.winter-theme .winter-bottom-snow,
+  html.winter-theme.no-snow .winter-bottom-snow{height:132px!important;min-height:132px!important}
+  html[data-active-view="collection"] .winter-decor-snowman{width:clamp(82px,24vw,104px)!important;left:2%!important}
+  html[data-active-view="participants"] .winter-decor-hat{width:clamp(96px,29vw,122px)!important}
+  html[data-active-view="profile"] .winter-decor-tree{width:clamp(112px,34vw,146px)!important;max-height:132px!important}
+  html[data-active-view="stats"] .winter-decor-gifts{width:clamp(108px,32vw,138px)!important;right:2%!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+  html.winter-theme .winter-bottom-snow,
+  html.winter-theme.no-snow .winter-bottom-snow{height:112px!important;min-height:112px!important}
+  html.winter-theme .winter-decor,
+  html.winter-theme.no-snow .winter-decor{max-height:108px!important}
+  html[data-active-view="profile"] .winter-decor-tree{max-height:108px!important}
+}
