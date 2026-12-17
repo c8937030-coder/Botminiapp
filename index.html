@@ -152,11 +152,20 @@
         <select id="language-select" class="settings-select"><option value="ru">Русский</option><option value="en">English</option></select>
       </div>
       <div class="settings-group"><h3 data-i18n="seasonalAppearance">Сезонное оформление</h3>
-        <label class="settings-toggle"><span data-i18n="winterTheme">Новогодняя тема</span><input id="winter-theme-toggle" type="checkbox" checked><span class="settings-check"></span></label>
+        <label class="settings-toggle">
+          <span class="settings-toggle-copy"><span data-i18n="winterTheme">Новогодняя тема</span><small class="settings-hint" data-i18n="winterThemeHint">Зимняя ночная палитра, гирлянда и снежный декор.</small></span>
+          <input id="winter-theme-toggle" type="checkbox" checked><span class="settings-check" aria-hidden="true"></span>
+        </label>
       </div>
       <div class="settings-group"><h3 data-i18n="effects">Эффекты</h3>
-        <label class="settings-toggle"><span data-i18n="animations">Анимации интерфейса</span><input id="animations-toggle" type="checkbox" checked><span class="settings-check"></span></label>
-        <label class="settings-toggle" id="snow-setting-row"><span data-i18n="snowEffect">Падающий снег</span><input id="snow-toggle" type="checkbox" checked><span class="settings-check"></span></label>
+        <label class="settings-toggle">
+          <span class="settings-toggle-copy"><span data-i18n="animations">Анимации интерфейса</span><small class="settings-hint" data-i18n="animationsHint">Плавные переходы и движение элементов интерфейса.</small></span>
+          <input id="animations-toggle" type="checkbox" checked><span class="settings-check" aria-hidden="true"></span>
+        </label>
+        <label class="settings-toggle" id="snow-setting-row">
+          <span class="settings-toggle-copy"><span data-i18n="snowEffect">Падающий снег</span><small class="settings-hint" data-i18n="snowHint">Включается отдельно — другие настройки не нужны.</small></span>
+          <input id="snow-toggle" type="checkbox" checked><span class="settings-check" aria-hidden="true"></span>
+        </label>
       </div>
       <button id="settings-reset" class="settings-reset" type="button" data-i18n="resetSettings">Сбросить настройки</button>
     </section>
