@@ -1924,3 +1924,10 @@ html.no-snow body::after{display:none!important}
 html.winter-theme.no-snow .winter-bottom-snow{display:block!important}
 html.no-animations body::before{animation:winter-snow-front 18s linear infinite!important}
 html.no-animations body::after{animation:winter-snow-back 30s linear infinite!important}
+
+/* Explain why falling snow cannot be enabled when its prerequisites are off. */
+.settings-requirements{margin-top:5px;color:#a9a3b8}
+.settings-requirements.is-warning{color:#ffbd78}
+.settings-requirements[hidden]{display:none!important}
+html[data-theme="light"] .settings-requirements{color:#777187}
+html[data-theme="light"] .settings-requirements.is-warning{color:#a45a16}
