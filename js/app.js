@@ -474,6 +474,8 @@
   }
   function readSettings(){try{return {...settingDefaults,...JSON.parse(localStorage.getItem('adminratingbot_settings')||'{}')}}catch(_){return {...settingDefaults}}}
   let appSettings = readSettings();
+  // Snowfall cannot remain enabled when either prerequisite is off.
+  if (!appSettings.animations || !appSettings.winterTheme) appSettings.snow = false;
   function applyTheme(){
     const theme=appSettings.winterTheme?'dark':(appSettings.theme==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):appSettings.theme);
     document.documentElement.dataset.theme=theme;
@@ -525,7 +527,7 @@
     message.classList.toggle('is-warning',blocked);
     message.hidden=!blocked;
   }
-  if(animationsToggle)animationsToggle.addEventListener('change',()=>{appSettings.animations=animationsToggle.checked;saveSettings()});
+  if(animationsToggle)animationsToggle.addEventListener('change',()=>{appSettings.animations=animationsToggle.checked;if(!appSettings.animations){appSettings.snow=false;if(snowToggle)snowToggle.checked=false;}saveSettings()});
   if(snowToggle)snowToggle.addEventListener('change',()=>{
     if(snowToggle.checked&&(!appSettings.winterTheme||!appSettings.animations)){
       snowToggle.checked=false;
@@ -537,7 +539,7 @@
     }
     appSettings.snow=snowToggle.checked;saveSettings();
   });
-  if(winterThemeToggle)winterThemeToggle.addEventListener('change',()=>{appSettings.winterTheme=winterThemeToggle.checked;saveSettings()});
+  if(winterThemeToggle)winterThemeToggle.addEventListener('change',()=>{appSettings.winterTheme=winterThemeToggle.checked;if(!appSettings.winterTheme){appSettings.snow=false;if(snowToggle)snowToggle.checked=false;}saveSettings()});
   if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;if(snowToggle)snowToggle.checked=appSettings.snow;if(winterThemeToggle)winterThemeToggle.checked=appSettings.winterTheme;saveSettings()});
   function switchView(view) {
     const isOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
