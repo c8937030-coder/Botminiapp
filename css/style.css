@@ -1669,10 +1669,40 @@ html.winter-theme .winter-garland .garland-bulb:nth-of-type(10) .bulb-glass{anim
  67%{opacity:.82;filter:brightness(1.02) url(#garland-glow)}
 }
 
-/* The snowbank belongs to the visible screen edge, not the end of the badge list. */
+/* Natural snowdrifts at the end of the achievements collection. */
 .winter-bottom-snow{
- position:fixed;left:0;right:0;bottom:0;z-index:19;
- width:100%;height:clamp(54px,9vw,112px);margin:0;
- pointer-events:none;overflow:hidden;isolation:isolate;
+ position:relative;width:100vw;height:clamp(72px,11vw,132px);
+ margin:18px 0 0 calc(50% - 50vw);pointer-events:none;overflow:hidden;isolation:isolate;
 }
-@media(orientation:landscape) and (max-height:520px){.winter-bottom-snow{height:48px;margin:0}}
+.winter-bottom-snow::before{
+ content:"";position:absolute;left:-2%;right:-2%;bottom:-2px;height:100%;
+ background:
+  radial-gradient(ellipse 18% 44% at 8% 100%,rgba(226,237,251,.98) 0 65%,transparent 68%),
+  radial-gradient(ellipse 20% 62% at 24% 100%,rgba(247,250,255,.98) 0 64%,transparent 68%),
+  radial-gradient(ellipse 17% 48% at 43% 100%,rgba(219,232,249,.98) 0 65%,transparent 69%),
+  radial-gradient(ellipse 23% 68% at 63% 100%,rgba(247,250,255,.99) 0 63%,transparent 68%),
+  radial-gradient(ellipse 19% 48% at 83% 100%,rgba(225,237,252,.98) 0 64%,transparent 68%),
+  radial-gradient(ellipse 15% 42% at 98% 100%,rgba(246,250,255,.98) 0 64%,transparent 68%);
+ filter:drop-shadow(0 -5px 8px rgba(175,199,230,.16));
+ clip-path:polygon(0 53%,5% 42%,10% 47%,15% 28%,20% 37%,26% 18%,32% 42%,38% 33%,44% 49%,50% 25%,56% 37%,62% 16%,68% 34%,74% 44%,80% 25%,86% 39%,92% 20%,97% 39%,100% 31%,100% 100%,0 100%);
+}
+.winter-bottom-snow::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:35%;
+ background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(196,216,242,.5));
+ border-radius:48% 52% 0 0/24% 30% 0 0;
+ box-shadow:inset 0 7px 12px rgba(255,255,255,.25);
+}
+html.no-snow .winter-bottom-snow{display:none}
+html[data-theme="light"] .winter-bottom-snow::before{filter:drop-shadow(0 -5px 8px rgba(100,130,170,.1))}
+@media(orientation:landscape) and (max-height:520px){.winter-bottom-snow{height:56px;margin-top:10px}}
+/* The seasonal theme controls bulb brightness; interface motion remains independent. */
+.winter-garland .bulb-glass{opacity:.13;filter:none;animation:none}
+html.winter-theme .winter-garland .bulb-glass{
+ opacity:1;filter:url(#garland-glow) brightness(1.12);
+ animation:garland-random-twinkle 2.8s ease-in-out infinite;
+}
+html.winter-theme .winter-garland .bulb-glass{stroke:rgba(255,255,255,.8);stroke-width:1}
+html.no-animations.winter-theme .winter-garland .bulb-glass{animation:none!important;opacity:1;filter:url(#garland-glow) brightness(1.16)}
+html.no-animations .winter-garland .garland-bulb{animation:none!important}
+html.no-animations body::before,html.no-animations body::after{animation:none!important}
+html.no-animations .winter-garland .bulb-glass{animation:none!important}
