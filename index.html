@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10101a">
   <title>AdminRatingBot</title>
-  <link rel="stylesheet" href="./css/style.css?v=20261217-garland-snowfix-v2">
+  <link rel="stylesheet" href="./css/style.css?v=20261217-seasonal-polish-v3">
 </head>
 <body>
     <div class="winter-garland" aria-hidden="true">
@@ -149,13 +149,13 @@
       <div class="settings-group"><h3 data-i18n="appearance">Внешний вид</h3>
         <label class="settings-label" for="theme-select" data-i18n="theme">Тема оформления</label>
         <select id="theme-select" class="settings-select"><option value="dark" data-i18n="darkTheme">Тёмная</option><option value="light" data-i18n="lightTheme">Светлая</option><option value="system" data-i18n="systemTheme">Как в системе</option></select>
+        <label class="settings-toggle"><span data-i18n="winterTheme">Новогодняя тема</span><input id="winter-theme-toggle" type="checkbox" checked><span class="settings-check"></span></label>
         <label class="settings-label" for="language-select" data-i18n="language">Язык</label>
         <select id="language-select" class="settings-select"><option value="ru">Русский</option><option value="en">English</option></select>
       </div>
       <div class="settings-group"><h3 data-i18n="effects">Эффекты</h3>
         <label class="settings-toggle"><span data-i18n="animations">Анимации интерфейса</span><input id="animations-toggle" type="checkbox" checked><span class="settings-check"></span></label>
-        <label class="settings-toggle"><span data-i18n="snowEffect">Падающий снег</span><input id="snow-toggle" type="checkbox" checked><span class="settings-check"></span></label>
-        <label class="settings-toggle"><span data-i18n="winterTheme">Новогодняя тема</span><input id="winter-theme-toggle" type="checkbox" checked><span class="settings-check"></span></label>
+        <label class="settings-toggle" id="snow-setting-row"><span data-i18n="snowEffect">Падающий снег</span><input id="snow-toggle" type="checkbox" checked><span class="settings-check"></span></label>
       </div>
       <button id="settings-reset" class="settings-reset" type="button" data-i18n="resetSettings">Сбросить настройки</button>
     </section>
