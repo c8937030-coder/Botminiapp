@@ -1743,8 +1743,7 @@ html,body{min-height:100%;height:auto}
     94% 17%, 96% 4%, 98% 0, 100% 0,
     100% 100%, 0 100%
   );
-}
-.winter-bottom-snow::after{
+}.winter-bottom-snow::after{
   content:"";
   position:absolute;
   z-index:0;
