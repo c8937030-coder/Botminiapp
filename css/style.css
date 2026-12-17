@@ -2215,3 +2215,60 @@ html:not(.winter-theme) .winter-bottom-snow{display:none!important}
   html.winter-theme .winter-bottom-snow,
   html.winter-theme.no-snow .winter-bottom-snow{height:58px!important;min-height:58px!important}
 }
+
+
+/* Restore the snowbank to normal document flow after the app content.
+   It must scroll with the page, never stick to the viewport. */
+html.winter-theme .winter-bottom-snow,
+html.winter-theme.no-snow .winter-bottom-snow{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  width:100vw!important;
+  height:76px!important;
+  min-height:76px!important;
+  margin:8px 0 0 calc(50% - 50vw)!important;
+  padding:0!important;
+  z-index:2!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  visibility:visible!important;
+  opacity:1!important;
+  background:transparent!important;
+}
+html.winter-theme .winter-bottom-snow::before,
+html.winter-theme.no-snow .winter-bottom-snow::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  background:
+    radial-gradient(ellipse 14% 42% at 13% 91%,#f4f8ff 0 96%,transparent 100%),
+    radial-gradient(ellipse 15% 46% at 36% 94%,#edf3fc 0 96%,transparent 100%),
+    radial-gradient(ellipse 68% 126% at 112% 124%,#f5f9ff 0 96%,transparent 100%),
+    linear-gradient(to bottom,transparent 0 69%,#eaf1fc 70% 100%)!important;
+  clip-path:none!important;
+  filter:none!important;
+}
+html.winter-theme .winter-bottom-snow::after,
+html.winter-theme.no-snow .winter-bottom-snow::after{
+  content:none!important;
+  display:none!important;
+}
+html.winter-theme .winter-snow-decorations,
+html.winter-theme.no-snow .winter-snow-decorations{
+  position:absolute!important;
+  inset:0!important;
+  height:100%!important;
+}
+html.winter-theme .winter-decor,
+html.winter-theme.no-snow .winter-decor{bottom:1px!important}
+html:not(.winter-theme) .winter-bottom-snow{display:none!important}
+@media(orientation:landscape) and (max-height:520px){
+  html.winter-theme .winter-bottom-snow,
+  html.winter-theme.no-snow .winter-bottom-snow{height:58px!important;min-height:58px!important;margin-top:5px!important}
+}
