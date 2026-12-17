@@ -1763,3 +1763,27 @@ body{min-height:100vh;min-height:100dvh}
 @media(orientation:landscape) and (max-height:520px){
  #collection-view .winter-bottom-snow{flex-basis:72px;height:72px;min-height:72px}
 }
+
+
+/* Snowbank: mostly level, only two low bumps and a sharp rise on the right; sit lower. */
+#collection-view .winter-bottom-snow{
+  flex:0 0 70px;height:70px;min-height:70px;
+  margin:0 0 0 calc(50% - 50vw);
+}
+#collection-view .winter-bottom-snow::before{
+  inset:0 -1px 0;
+  background:linear-gradient(180deg,#f8fbff 0%,#e8f0fc 58%,#dce8f8 100%);
+  filter:drop-shadow(0 -3px 5px rgba(183,204,233,.16));
+  clip-path:polygon(
+    0 78%, 8% 77%, 15% 75%, 20% 67%, 24% 64%, 28% 69%,
+    33% 77%, 43% 78%, 52% 76%, 59% 73%, 64% 77%, 72% 78%,
+    79% 74%, 84% 67%, 88% 55%, 91% 38%, 94% 20%, 97% 7%,
+    100% 0, 100% 100%, 0 100%
+  );
+}
+@media(orientation:landscape) and (max-height:520px){
+  #collection-view .winter-bottom-snow{flex-basis:54px;height:54px;min-height:54px}
+}
+html[data-theme="light"] #collection-view .winter-bottom-snow::before{
+  background:linear-gradient(180deg,#fff 0%,#edf3fc 60%,#dfe9f7 100%);
+}
