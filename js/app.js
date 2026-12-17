@@ -353,8 +353,8 @@
 
   const settingDefaults = {theme:'system', language:'ru', animations:true, snow:true, winterTheme:true};
   const translations = {
-    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',seasonalAppearance:'Сезонное оформление',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',snowEffect:'Падающий снег',winterTheme:'Новогодняя тема',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика',participants:'Участники'},
-    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',seasonalAppearance:'Seasonal appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',snowEffect:'Falling snow',winterTheme:'Holiday theme',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
+    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',seasonalAppearance:'Сезонное оформление',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',animationsHint:'Плавные переходы и движение элементов интерфейса.',snowEffect:'Падающий снег',snowHint:'Включается отдельно — другие настройки не нужны.',winterTheme:'Новогодняя тема',winterThemeHint:'Зимняя ночная палитра, гирлянда и снежный декор.',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика',participants:'Участники'},
+    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',seasonalAppearance:'Seasonal appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',animationsHint:'Smooth transitions and movement across the interface.',snowEffect:'Falling snow',snowHint:'Works independently — no other settings are required.',winterTheme:'Holiday theme',winterThemeHint:'Winter night colors, garland and snowy decoration.',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
   };
   const englishText = {
     'Аватар':'Avatar','Аватар выбранного достижения':'Selected achievement badge','Профиль Telegram':'Telegram profile','Разделы Mini App':'Mini App sections',
@@ -479,10 +479,10 @@
     document.documentElement.dataset.theme=theme;
     document.documentElement.style.colorScheme=theme;
     document.documentElement.classList.toggle('no-animations',!appSettings.animations);
-    document.documentElement.classList.toggle('no-snow',!appSettings.snow || !appSettings.animations);
+    document.documentElement.classList.toggle('no-snow',!appSettings.snow);
     document.documentElement.classList.toggle('winter-theme',!!appSettings.winterTheme);
     if(themeSelect)themeSelect.disabled=!!appSettings.winterTheme;
-    if(snowToggle){const snowDisabled=!appSettings.animations||!appSettings.winterTheme;snowToggle.disabled=snowDisabled;const row=document.getElementById('snow-setting-row');if(row)row.classList.toggle('is-disabled',snowDisabled);}
+    if(snowToggle)snowToggle.disabled=false;
   }
   if(window.matchMedia){
     const systemTheme=window.matchMedia('(prefers-color-scheme: light)');
