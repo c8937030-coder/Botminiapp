@@ -37,6 +37,8 @@
   const themeSelect = document.getElementById('theme-select');
   const languageSelect = document.getElementById('language-select');
   const animationsToggle = document.getElementById('animations-toggle');
+  const snowToggle = document.getElementById('snow-toggle');
+  const winterThemeToggle = document.getElementById('winter-theme-toggle');
   const settingsReset = document.getElementById('settings-reset');
   const statsList = document.getElementById('stats-list');
   const statsSummary = document.getElementById('stats-summary');
@@ -337,17 +339,17 @@
     });
   }
 
-  const settingDefaults = {theme:'system', language:'ru', animations:true};
+  const settingDefaults = {theme:'system', language:'ru', animations:true, snow:true, winterTheme:true};
   const translations = {
-    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика',participants:'Участники'},
-    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
+    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',snowEffect:'Падающий снег',winterTheme:'Новогодняя тема',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика',participants:'Участники'},
+    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',snowEffect:'Falling snow',winterTheme:'Holiday theme',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
   };
   const englishText = {
     'Аватар':'Avatar','Аватар выбранного достижения':'Selected achievement badge','Профиль Telegram':'Telegram profile','Разделы Mini App':'Mini App sections',
     'Загрузка профиля…':'Loading profile…','Загрузка профиля':'Loading profile','Подключаем Telegram…':'Connecting to Telegram…',
     'Настройки':'Settings','Настрой интерфейс под себя':'Customize your interface',
     'Внешний вид':'Appearance','Тема оформления':'Theme','Тёмная':'Dark','Светлая':'Light','Как в системе':'System',
-    'Язык':'Language','Эффекты':'Effects','Анимации интерфейса':'Interface animations','Сбросить настройки':'Reset settings',
+    'Язык':'Language','Эффекты':'Effects','Анимации интерфейса':'Interface animations','Падающий снег':'Falling snow','Новогодняя тема':'Holiday theme','Сбросить настройки':'Reset settings',
     'Достижения':'Achievements','Статистика':'Statistics','Участники':'Participants',
     'Основное':'General','Наследие':'Legacy','Админ':'Admin','Секретные':'Secret',
     'Подключение':'Loading','Получено':'Unlocked','Не получено':'Locked','АКТИВНО':'ACTIVE',
@@ -465,6 +467,8 @@
     document.documentElement.dataset.theme=theme;
     document.documentElement.style.colorScheme=theme;
     document.documentElement.classList.toggle('no-animations',!appSettings.animations);
+    document.documentElement.classList.toggle('no-snow',!appSettings.snow || !appSettings.animations);
+    document.documentElement.classList.toggle('winter-theme',!!appSettings.winterTheme);
   }
   if(window.matchMedia){
     const systemTheme=window.matchMedia('(prefers-color-scheme: light)');
@@ -482,6 +486,8 @@
   if(themeSelect)themeSelect.value=appSettings.theme;
   if(languageSelect)languageSelect.value=appSettings.language;
   if(animationsToggle)animationsToggle.checked=appSettings.animations;
+  if(snowToggle)snowToggle.checked=appSettings.snow;
+  if(winterThemeToggle)winterThemeToggle.checked=appSettings.winterTheme;
   applyTheme();applyLanguage();
   const languageObserver = new MutationObserver(() => {
     translateVisibleDom();
@@ -490,7 +496,9 @@
   if(themeSelect)themeSelect.addEventListener('change',()=>{appSettings.theme=themeSelect.value;saveSettings()});
   if(languageSelect)languageSelect.addEventListener('change',()=>{appSettings.language=languageSelect.value;saveSettings()});
   if(animationsToggle)animationsToggle.addEventListener('change',()=>{appSettings.animations=animationsToggle.checked;saveSettings()});
-  if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;saveSettings()});
+  if(snowToggle)snowToggle.addEventListener('change',()=>{appSettings.snow=snowToggle.checked;saveSettings()});
+  if(winterThemeToggle)winterThemeToggle.addEventListener('change',()=>{appSettings.winterTheme=winterThemeToggle.checked;saveSettings()});
+  if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;if(snowToggle)snowToggle.checked=appSettings.snow;if(winterThemeToggle)winterThemeToggle.checked=appSettings.winterTheme;saveSettings()});
   function switchView(view) {
     const isOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
     if ((view === 'quests' || view === 'profile') && !isOwner) view = 'collection';
