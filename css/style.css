@@ -1789,17 +1789,17 @@ html[data-theme="light"] #collection-view .winter-bottom-snow::before{
 }
 
 
-/* Fixed snowbank: one viewport-bottom decoration shared by every app section. */
+/* Snowbank: normal document flow at the very end of the page, not fixed to the viewport. */
 .winter-bottom-snow{
-  position:fixed!important;
-  left:0!important;
-  right:0!important;
-  bottom:0!important;
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
   z-index:31!important;
   width:100vw!important;
   height:76px!important;
   min-height:76px!important;
-  margin:0!important;
+  margin:0 0 0 calc(50% - 50vw)!important;
   pointer-events:none!important;
   overflow:hidden!important;
   isolation:isolate;
