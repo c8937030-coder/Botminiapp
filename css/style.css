@@ -1579,3 +1579,54 @@ html.no-animations .settings-gear{transform:none!important}
     linear-gradient(135deg,#fff1a6,#d69a27,#fff4ba,#9d6511) border-box!important;
 }
 
+
+
+/* Winter holiday atmosphere: subtle layered snowfall over the whole Mini App. */
+body::before,
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-repeat:repeat;
+  will-change:background-position;
+}
+body::before {
+  opacity:.42;
+  background-image:
+    radial-gradient(2px 2px at 18px 26px,rgba(255,255,255,.92) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 82px 74px,rgba(226,241,255,.82) 98%,transparent),
+    radial-gradient(2px 2px at 143px 118px,rgba(255,255,255,.8) 98%,transparent);
+  background-size:190px 190px;
+  animation:winter-snow-fall 17s linear infinite;
+}
+body::after {
+  opacity:.24;
+  background-image:
+    radial-gradient(3px 3px at 35px 48px,rgba(255,255,255,.85) 98%,transparent),
+    radial-gradient(2px 2px at 126px 152px,rgba(220,238,255,.75) 98%,transparent);
+  background-size:270px 270px;
+  animation:winter-snow-fall 29s linear infinite reverse;
+}
+.app-shell { position:relative; z-index:1; }
+@keyframes winter-snow-fall {
+  from { background-position:0 -190px; }
+  to { background-position:95px 380px; }
+}
+/* A restrained icy glow keeps the existing dark visual identity intact. */
+body {
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(83,151,190,.12),transparent 36%),
+    radial-gradient(ellipse at 88% 8%,rgba(133,105,185,.10),transparent 34%),
+    linear-gradient(180deg,#0d1420 0%,#0d0e18 48%,#10101a 100%);
+}
+.category-head h3 { text-shadow:0 0 14px rgba(190,224,255,.12); }
+.selected-card,.owner-profile-hero,.quest-take-card {
+  box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(220,240,255,.025);
+}
+html.no-animations body::before,
+html.no-animations body::after { animation:none!important; }
+@media(prefers-reduced-motion:reduce) {
+  body::before,body::after { animation:none!important; }
+}
