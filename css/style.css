@@ -1995,11 +1995,11 @@ html:not(.winter-theme) .winter-snow-decorations{display:none!important}
 }
 
 
-/* One compact snow mound at the bottom; show only the ornament for the active view. */
+/* A low, softly rounded snow mound; show only the ornament for the active view. */
 .winter-bottom-snow{
   width:min(520px,96vw)!important;
-  height:76px!important;
-  min-height:76px!important;
+  height:68px!important;
+  min-height:68px!important;
   flex:none!important;
   margin:12px auto 0!important;
   position:relative!important;
@@ -2007,8 +2007,10 @@ html:not(.winter-theme) .winter-snow-decorations{display:none!important}
   background:transparent!important;
 }
 .winter-bottom-snow::before{
-  inset:18px 0 0!important;
-  clip-path:polygon(0 78%,7% 61%,14% 67%,22% 35%,31% 52%,40% 24%,49% 47%,58% 34%,67% 56%,76% 25%,84% 48%,92% 39%,100% 70%,100% 100%,0 100%)!important;
+  inset:39px 0 0!important;
+  clip-path:none!important;
+  border-radius:48% 52% 0 0 / 85% 85% 0 0!important;
+  background:linear-gradient(180deg,#f8fbff 0%,#edf3fc 58%,#dce8f8 100%)!important;
 }
 .winter-bottom-snow::after{display:none!important;content:none!important}
 .winter-snow-decorations{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none}
@@ -2023,8 +2025,8 @@ html[data-active-view="profile"] .winter-decor-tree{display:block!important}
 .winter-decor-tree{width:50px!important}
 html:not(.winter-theme) .winter-bottom-snow{display:none!important}
 @media(orientation:landscape) and (max-height:520px){
- .winter-bottom-snow{height:60px!important;min-height:60px!important}
- .winter-bottom-snow::before{inset:14px 0 0!important}
+ .winter-bottom-snow{height:56px!important;min-height:56px!important}
+ .winter-bottom-snow::before{inset:32px 0 0!important}
  .winter-decor-snowman{width:39px!important}
  .winter-decor-gifts{width:65px!important}
  .winter-decor-hat{width:48px!important}
