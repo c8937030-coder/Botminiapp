@@ -23,6 +23,18 @@
 
   if (!ui.categories || !ui.count || !ui.art || !ui.action) return;
 
+  // Prevent the Telegram/WebView image callout from opening badge artwork as a direct PNG/JPG URL.
+  document.addEventListener('contextmenu', event => {
+    if (event.target instanceof Element && event.target.closest('.badge-art-frame, .selected-art-wrap, .stats-avatar-badge, #stats-profile-badge')) {
+      event.preventDefault();
+    }
+  });
+  document.addEventListener('dragstart', event => {
+    if (event.target instanceof Element && event.target.closest('.badge-art-frame, .selected-art-wrap, .stats-avatar-badge, #stats-profile-badge')) {
+      event.preventDefault();
+    }
+  });
+
   const navButtons = Array.from(document.querySelectorAll('[data-view-target]'));
   const collectionView = document.getElementById('collection-view');
   const statsView = document.getElementById('stats-view');
