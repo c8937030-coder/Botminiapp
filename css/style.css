@@ -1820,3 +1820,9 @@ html[data-theme="light"] .winter-bottom-snow::before{
 @media(orientation:landscape) and (max-height:520px){
   .winter-bottom-snow{height:56px!important;min-height:56px!important}
 }
+
+
+/* Snowfall stays behind the interface and badge tiles. */
+body::before,body::after{z-index:0!important}
+.app-shell{position:relative;z-index:1}
+.winter-bottom-snow{position:relative;z-index:2!important}
