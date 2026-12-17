@@ -546,6 +546,7 @@
     if ((view === 'quests' || view === 'profile') && !isOwner) view = 'collection';
     if (view === 'profile' && currentView !== 'profile') profileReturnView = currentView;
     currentView = view;
+    document.documentElement.dataset.activeView = view;
     const showCollection = view === 'collection';
     const showStats = view === 'stats';
     const showParticipants = view === 'participants';
