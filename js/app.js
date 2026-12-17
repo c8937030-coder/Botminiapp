@@ -353,8 +353,8 @@
 
   const settingDefaults = {theme:'system', language:'ru', animations:true, snow:true, winterTheme:true};
   const translations = {
-    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',seasonalAppearance:'Сезонное оформление',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',animationsHint:'Плавные переходы и движение элементов интерфейса.',snowEffect:'Падающий снег',snowHint:'Включается отдельно — другие настройки не нужны.',winterTheme:'Новогодняя тема',winterThemeHint:'Зимняя ночная палитра, гирлянда и снежный декор.',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика',participants:'Участники'},
-    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',seasonalAppearance:'Seasonal appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',animationsHint:'Smooth transitions and movement across the interface.',snowEffect:'Falling snow',snowHint:'Works independently — no other settings are required.',winterTheme:'Holiday theme',winterThemeHint:'Winter night colors, garland and snowy decoration.',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
+    ru:{settingsTitle:'Настройки',settingsSubtitle:'Настрой интерфейс под себя',appearance:'Внешний вид',seasonalAppearance:'Сезонное оформление',theme:'Тема оформления',darkTheme:'Тёмная',lightTheme:'Светлая',systemTheme:'Как в системе',language:'Язык',effects:'Эффекты',animations:'Анимации интерфейса',animationsHint:'Плавные переходы и движение элементов интерфейса.',snowEffect:'Падающий снег',snowHint:'Для снегопада нужны новогодняя тема и анимации интерфейса.',snowNeedBoth:'Чтобы включить снег, включите новогоднюю тему и анимации интерфейса.',snowNeedWinter:'Чтобы включить снег, сначала включите новогоднюю тему.',snowNeedAnimations:'Чтобы включить снег, сначала включите анимации интерфейса.',snowReady:'Все условия выполнены — снегопад можно включить.',winterTheme:'Новогодняя тема',winterThemeHint:'Зимняя ночная палитра, гирлянда и снежный декор.',resetSettings:'Сбросить настройки',collection:'Достижения',stats:'Статистика',participants:'Участники'},
+    en:{settingsTitle:'Settings',settingsSubtitle:'Customize your interface',appearance:'Appearance',seasonalAppearance:'Seasonal appearance',theme:'Theme',darkTheme:'Dark',lightTheme:'Light',systemTheme:'System',language:'Language',effects:'Effects',animations:'Interface animations',animationsHint:'Smooth transitions and movement across the interface.',snowEffect:'Falling snow',snowHint:'Falling snow requires the holiday theme and interface animations.',snowNeedBoth:'To turn on snow, enable the holiday theme and interface animations.',snowNeedWinter:'To turn on snow, enable the holiday theme first.',snowNeedAnimations:'To turn on snow, enable interface animations first.',snowReady:'All requirements are met — you can turn on falling snow.',winterTheme:'Holiday theme',winterThemeHint:'Winter night colors, garland and snowy decoration.',resetSettings:'Reset settings',collection:'Achievements',stats:'Statistics',participants:'Participants'}
   };
   const englishText = {
     'Аватар':'Avatar','Аватар выбранного достижения':'Selected achievement badge','Профиль Telegram':'Telegram profile','Разделы Mini App':'Mini App sections',
@@ -479,10 +479,11 @@
     document.documentElement.dataset.theme=theme;
     document.documentElement.style.colorScheme=theme;
     document.documentElement.classList.toggle('no-animations',!appSettings.animations);
-    document.documentElement.classList.toggle('no-snow',!appSettings.snow);
+    document.documentElement.classList.toggle('no-snow',!(appSettings.snow&&appSettings.animations&&appSettings.winterTheme));
     document.documentElement.classList.toggle('winter-theme',!!appSettings.winterTheme);
     if(themeSelect)themeSelect.disabled=!!appSettings.winterTheme;
     if(snowToggle)snowToggle.disabled=false;
+    updateSnowRequirementMessage();
   }
   if(window.matchMedia){
     const systemTheme=window.matchMedia('(prefers-color-scheme: light)');
@@ -509,8 +510,33 @@
   languageObserver.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['aria-label','title','placeholder','alt']});
   if(themeSelect)themeSelect.addEventListener('change',()=>{appSettings.theme=themeSelect.value;saveSettings()});
   if(languageSelect)languageSelect.addEventListener('change',()=>{appSettings.language=languageSelect.value;saveSettings()});
+  function getSnowRequirementMessage(){
+    const t=translations[appSettings.language==='en'?'en':'ru'];
+    if(!appSettings.winterTheme&&!appSettings.animations)return t.snowNeedBoth;
+    if(!appSettings.winterTheme)return t.snowNeedWinter;
+    if(!appSettings.animations)return t.snowNeedAnimations;
+    return t.snowReady;
+  }
+  function updateSnowRequirementMessage(){
+    const message=document.getElementById('snow-requirements-message');
+    if(!message)return;
+    const blocked=!appSettings.winterTheme||!appSettings.animations;
+    message.textContent=blocked?getSnowRequirementMessage():'';
+    message.classList.toggle('is-warning',blocked);
+    message.hidden=!blocked;
+  }
   if(animationsToggle)animationsToggle.addEventListener('change',()=>{appSettings.animations=animationsToggle.checked;saveSettings()});
-  if(snowToggle)snowToggle.addEventListener('change',()=>{appSettings.snow=snowToggle.checked;saveSettings()});
+  if(snowToggle)snowToggle.addEventListener('change',()=>{
+    if(snowToggle.checked&&(!appSettings.winterTheme||!appSettings.animations)){
+      snowToggle.checked=false;
+      appSettings.snow=false;
+      saveSettings();
+      const message=document.getElementById('snow-requirements-message');
+      if(message){message.textContent=getSnowRequirementMessage();message.classList.add('is-warning');message.hidden=false;}
+      return;
+    }
+    appSettings.snow=snowToggle.checked;saveSettings();
+  });
   if(winterThemeToggle)winterThemeToggle.addEventListener('change',()=>{appSettings.winterTheme=winterThemeToggle.checked;saveSettings()});
   if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;if(snowToggle)snowToggle.checked=appSettings.snow;if(winterThemeToggle)winterThemeToggle.checked=appSettings.winterTheme;saveSettings()});
   function switchView(view) {
