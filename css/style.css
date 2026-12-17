@@ -1845,3 +1845,82 @@ html.winter-theme body{
 }
 html.winter-theme .winter-garland{display:block!important}
 html.winter-theme .winter-bottom-snow{display:block!important}
+
+
+/* Settings toggles: consistent alignment and clear, accessible checkboxes. */
+.settings-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:48px;
+  line-height:1.35;
+}
+.settings-toggle-copy{
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  flex-direction:column;
+  gap:4px;
+}
+.settings-hint{
+  display:block;
+  color:#a9a3b8;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.4;
+}
+.settings-toggle input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:0;
+  opacity:0;
+  overflow:hidden;
+}
+.settings-check{
+  position:relative;
+  display:block;
+  flex:0 0 21px;
+  width:21px;
+  height:21px;
+  box-sizing:border-box;
+  margin-left:auto;
+  border:1.5px solid #716985;
+  border-radius:6px;
+  background:#171522;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.settings-toggle input:checked + .settings-check{
+  border-color:#a99aff;
+  background:#8d7be8;
+  box-shadow:0 0 0 3px rgba(141,123,232,.13);
+}
+.settings-toggle input:checked + .settings-check::after{
+  content:"";
+  position:absolute;
+  left:6px;
+  top:3px;
+  width:5px;
+  height:9px;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.settings-toggle input:focus-visible + .settings-check{
+  outline:2px solid #c6baff;
+  outline-offset:3px;
+}
+html[data-theme="light"] .settings-hint{color:#777187}
+html[data-theme="light"] .settings-check{background:#f8f6fc;border-color:#aaa2bd}
+html[data-theme="light"] .settings-toggle input:checked + .settings-check{background:#7966d6;border-color:#7966d6}
+
+/* Falling snow is its own effect: it does not depend on the holiday theme
+   or on the general interface-animation preference. */
+html:not(.winter-theme) body::before,
+html:not(.winter-theme) body::after{display:block!important}
+html.no-snow body::before,
+html.no-snow body::after{display:none!important}
+html.winter-theme.no-snow .winter-bottom-snow{display:block!important}
+html.no-animations body::before{animation:winter-snow-front 18s linear infinite!important}
+html.no-animations body::after{animation:winter-snow-back 30s linear infinite!important}
