@@ -2115,3 +2115,11 @@ html:not(.winter-theme) .winter-bottom-snow{display:none!important}
 /* The bottom snowbank belongs to the seasonal theme, not the falling-snow switch. */
 html.winter-theme .winter-bottom-snow{display:block!important}
 html:not(.winter-theme) .winter-bottom-snow{display:none!important}
+
+
+/* Keep the decorative snowbank even when falling flakes are switched off. */
+html.winter-theme.no-snow .winter-bottom-snow{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
