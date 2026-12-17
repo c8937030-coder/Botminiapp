@@ -475,7 +475,7 @@
   function readSettings(){try{return {...settingDefaults,...JSON.parse(localStorage.getItem('adminratingbot_settings')||'{}')}}catch(_){return {...settingDefaults}}}
   let appSettings = readSettings();
   function applyTheme(){
-    const theme=appSettings.theme==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):appSettings.theme;
+    const theme=appSettings.winterTheme?'dark':(appSettings.theme==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):appSettings.theme);
     document.documentElement.dataset.theme=theme;
     document.documentElement.style.colorScheme=theme;
     document.documentElement.classList.toggle('no-animations',!appSettings.animations);
