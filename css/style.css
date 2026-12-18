@@ -2158,3 +2158,9 @@ html.no-animations .winter-decor-tree .tree-light-pair{
 @media(prefers-reduced-motion:reduce){
   .winter-decor-tree .tree-light-pair{animation:none!important;opacity:1!important;filter:none!important}
 }
+
+/* Sled with gifts for the quests tab. */
+html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;left:50%;transform:translateX(-50%)}
+@media(max-width:760px){html[data-active-view="quests"] .winter-decor-sled{width:102px!important}}
+@media(max-width:430px){html[data-active-view="quests"] .winter-decor-sled{width:94px!important}}
+@media(orientation:landscape) and (max-height:520px){html[data-active-view="quests"] .winter-decor-sled{width:82px!important}}
