@@ -1930,3 +1930,46 @@ html[data-theme="light"] .settings-toggle input:checked + .settings-check{backgr
 @media(prefers-reduced-motion:reduce){
   body::before,body::after,.winter-garland .garland-bulb,.winter-garland .bulb-glass{animation:none!important}
 }
+
+
+/* Winter ornament refinements */
+html[data-active-view="stats"] .winter-decor-gifts{width:114px}
+@media(max-width:760px){
+  html[data-active-view="stats"] .winter-decor-gifts{width:99px}
+}
+@media(max-width:430px){
+  html[data-active-view="stats"] .winter-decor-gifts{width:93px}
+}
+
+/* Tree lights switch in two fixed groups every 20 seconds. */
+.winter-decor-tree .tree-light-pair{
+  filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 3px #f7d879);
+}
+.winter-decor-tree .tree-light-pair-a{
+  opacity:1;
+  animation:tree-lights-a 40s ease-in-out infinite;
+}
+.winter-decor-tree .tree-light-pair-b{
+  opacity:0;
+  animation:tree-lights-b 40s ease-in-out infinite;
+}
+@keyframes tree-lights-a{
+  0%,45%{opacity:1}
+  50%,95%{opacity:0}
+  100%{opacity:1}
+}
+@keyframes tree-lights-b{
+  0%,45%{opacity:0}
+  50%,95%{opacity:1}
+  100%{opacity:0}
+}
+html.no-animations .winter-decor-tree .tree-light-pair{
+  animation:none!important;
+  opacity:1!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .winter-decor-tree .tree-light-pair{
+    animation:none!important;
+    opacity:1!important;
+  }
+}
