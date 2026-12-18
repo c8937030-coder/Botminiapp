@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261219-telegram-native-denial-v1';
+    script.src = './js/app.js?v=20261219-access-denied-visible-v2';
     document.body.appendChild(script);
   };
 
