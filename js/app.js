@@ -912,7 +912,7 @@
   let currentData = null;
   let selectedCode = null;
   let saving = false;
-  let sessionToken = null;
+  let sessionToken = window.REKBOT_PREFLIGHT_TOKEN || null;
   let telegramUser = null;
   let currentUserKey = 'guest';
 
@@ -1306,11 +1306,13 @@
     if (tg.ready) tg.ready();
     updateProfile(tg.initDataUnsafe && tg.initDataUnsafe.user);
 
-    const result = await apiRequest('/api/rekbot/miniapp/auth', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({initData})
-    });
+    const result = sessionToken
+      ? {token: sessionToken}
+      : await apiRequest('/api/rekbot/miniapp/auth', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({initData})
+        });
 
     if (!result.token) {
       throw new Error('Render не выдал токен входа. Проверь обновление rek26bot.py на Render.');
