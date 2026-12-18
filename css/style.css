@@ -1935,10 +1935,10 @@ html[data-theme="light"] .settings-toggle input:checked + .settings-check{backgr
 /* Winter ornament refinements */
 html[data-active-view="stats"] .winter-decor-gifts{width:114px}
 @media(max-width:760px){
-  html[data-active-view="stats"] .winter-decor-gifts{width:99px}
+  html[data-active-view="stats"] .winter-decor-gifts{width:99px!important}
 }
 @media(max-width:430px){
-  html[data-active-view="stats"] .winter-decor-gifts{width:93px}
+  html[data-active-view="stats"] .winter-decor-gifts{width:93px!important}
 }
 
 /* Tree lights switch in two fixed groups every 20 seconds. */
