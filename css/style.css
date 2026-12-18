@@ -1941,210 +1941,215 @@ html[data-active-view="stats"] .winter-decor-gifts{width:114px}
   html[data-active-view="stats"] .winter-decor-gifts{width:93px!important}
 }
 
-/* Tree lights: four 20-second modes in an 80-second loop. */
-.winter-decor-tree .tree-light-pair{
-  filter:drop-shadow(0 0 2px #f7d879);
-}
-.winter-decor-tree .tree-light-pair-a{opacity:1;animation:tree-lights-mode-a 80s linear infinite,tree-lights-glow 80s linear infinite}
-.winter-decor-tree .tree-light-pair-b{opacity:0;animation:tree-lights-mode-b 80s linear infinite,tree-lights-glow 80s linear infinite}
+/* Five tree-light modes, each lasting 20 seconds. */
+.winter-decor-tree .tree-light-pair{filter:drop-shadow(0 0 2px #f7d879)}
+.winter-decor-tree .tree-light-pair-a{opacity:1;animation:tree-lights-mode-a 100s linear infinite,tree-lights-glow 100s linear infinite}
+.winter-decor-tree .tree-light-pair-b{opacity:0;animation:tree-lights-mode-b 100s linear infinite,tree-lights-glow 100s linear infinite}
 
-/* Mode 1: the two smaller light groups alternate every 0.25 seconds. */
+/* Mode 1: fast alternating. Mode 2: slow alternating. Mode 3: abrupt swap. */
 @keyframes tree-lights-mode-a{
   0%{opacity:1;animation-timing-function:steps(1,end)}
-  0.3125%{opacity:0;animation-timing-function:steps(1,end)}
-  0.625%{opacity:1;animation-timing-function:steps(1,end)}
-  0.9375%{opacity:0;animation-timing-function:steps(1,end)}
-  1.25%{opacity:1;animation-timing-function:steps(1,end)}
-  1.5625%{opacity:0;animation-timing-function:steps(1,end)}
-  1.875%{opacity:1;animation-timing-function:steps(1,end)}
-  2.1875%{opacity:0;animation-timing-function:steps(1,end)}
-  2.5%{opacity:1;animation-timing-function:steps(1,end)}
-  2.8125%{opacity:0;animation-timing-function:steps(1,end)}
-  3.125%{opacity:1;animation-timing-function:steps(1,end)}
-  3.4375%{opacity:0;animation-timing-function:steps(1,end)}
-  3.75%{opacity:1;animation-timing-function:steps(1,end)}
-  4.0625%{opacity:0;animation-timing-function:steps(1,end)}
-  4.375%{opacity:1;animation-timing-function:steps(1,end)}
-  4.6875%{opacity:0;animation-timing-function:steps(1,end)}
+  2.5%{opacity:0;animation-timing-function:steps(1,end)}
   5%{opacity:1;animation-timing-function:steps(1,end)}
-  5.3125%{opacity:0;animation-timing-function:steps(1,end)}
-  5.625%{opacity:1;animation-timing-function:steps(1,end)}
-  5.9375%{opacity:0;animation-timing-function:steps(1,end)}
-  6.25%{opacity:1;animation-timing-function:steps(1,end)}
-  6.5625%{opacity:0;animation-timing-function:steps(1,end)}
-  6.875%{opacity:1;animation-timing-function:steps(1,end)}
-  7.1875%{opacity:0;animation-timing-function:steps(1,end)}
-  7.5%{opacity:1;animation-timing-function:steps(1,end)}
-  7.8125%{opacity:0;animation-timing-function:steps(1,end)}
-  8.125%{opacity:1;animation-timing-function:steps(1,end)}
-  8.4375%{opacity:0;animation-timing-function:steps(1,end)}
-  8.75%{opacity:1;animation-timing-function:steps(1,end)}
-  9.0625%{opacity:0;animation-timing-function:steps(1,end)}
-  9.375%{opacity:1;animation-timing-function:steps(1,end)}
-  9.6875%{opacity:0;animation-timing-function:steps(1,end)}
+  7.5%{opacity:0;animation-timing-function:steps(1,end)}
   10%{opacity:1;animation-timing-function:steps(1,end)}
-  10.3125%{opacity:0;animation-timing-function:steps(1,end)}
-  10.625%{opacity:1;animation-timing-function:steps(1,end)}
-  10.9375%{opacity:0;animation-timing-function:steps(1,end)}
-  11.25%{opacity:1;animation-timing-function:steps(1,end)}
-  11.5625%{opacity:0;animation-timing-function:steps(1,end)}
-  11.875%{opacity:1;animation-timing-function:steps(1,end)}
-  12.1875%{opacity:0;animation-timing-function:steps(1,end)}
-  12.5%{opacity:1;animation-timing-function:steps(1,end)}
-  12.8125%{opacity:0;animation-timing-function:steps(1,end)}
-  13.125%{opacity:1;animation-timing-function:steps(1,end)}
-  13.4375%{opacity:0;animation-timing-function:steps(1,end)}
-  13.75%{opacity:1;animation-timing-function:steps(1,end)}
-  14.0625%{opacity:0;animation-timing-function:steps(1,end)}
-  14.375%{opacity:1;animation-timing-function:steps(1,end)}
-  14.6875%{opacity:0;animation-timing-function:steps(1,end)}
+  12.5%{opacity:0;animation-timing-function:steps(1,end)}
   15%{opacity:1;animation-timing-function:steps(1,end)}
-  15.3125%{opacity:0;animation-timing-function:steps(1,end)}
-  15.625%{opacity:1;animation-timing-function:steps(1,end)}
-  15.9375%{opacity:0;animation-timing-function:steps(1,end)}
-  16.25%{opacity:1;animation-timing-function:steps(1,end)}
-  16.5625%{opacity:0;animation-timing-function:steps(1,end)}
-  16.875%{opacity:1;animation-timing-function:steps(1,end)}
-  17.1875%{opacity:0;animation-timing-function:steps(1,end)}
-  17.5%{opacity:1;animation-timing-function:steps(1,end)}
-  17.8125%{opacity:0;animation-timing-function:steps(1,end)}
-  18.125%{opacity:1;animation-timing-function:steps(1,end)}
-  18.4375%{opacity:0;animation-timing-function:steps(1,end)}
-  18.75%{opacity:1;animation-timing-function:steps(1,end)}
-  19.0625%{opacity:0;animation-timing-function:steps(1,end)}
-  19.375%{opacity:1;animation-timing-function:steps(1,end)}
-  19.6875%{opacity:0;animation-timing-function:steps(1,end)}
+  17.5%{opacity:0;animation-timing-function:steps(1,end)}
   20%{opacity:1;animation-timing-function:steps(1,end)}
-  20.3125%{opacity:0;animation-timing-function:steps(1,end)}
-  20.625%{opacity:1;animation-timing-function:steps(1,end)}
-  20.9375%{opacity:0;animation-timing-function:steps(1,end)}
-  21.25%{opacity:1;animation-timing-function:steps(1,end)}
-  21.5625%{opacity:0;animation-timing-function:steps(1,end)}
-  21.875%{opacity:1;animation-timing-function:steps(1,end)}
-  22.1875%{opacity:0;animation-timing-function:steps(1,end)}
-  22.5%{opacity:1;animation-timing-function:steps(1,end)}
-  22.8125%{opacity:0;animation-timing-function:steps(1,end)}
-  23.125%{opacity:1;animation-timing-function:steps(1,end)}
-  23.4375%{opacity:0;animation-timing-function:steps(1,end)}
-  23.75%{opacity:1;animation-timing-function:steps(1,end)}
-  24.0625%{opacity:0;animation-timing-function:steps(1,end)}
-  24.375%{opacity:1;animation-timing-function:steps(1,end)}
-  24.6875%{opacity:0;animation-timing-function:steps(1,end)}
-  25%{opacity:1;animation-timing-function:steps(1,end)}
-  25%{opacity:1;animation-timing-function:steps(1,end)}
-  31.25%{opacity:0;animation-timing-function:steps(1,end)}
-  37.5%{opacity:1;animation-timing-function:steps(1,end)}
-  43.75%{opacity:0;animation-timing-function:steps(1,end)}
-  50%{opacity:1;animation-timing-function:steps(1,end)}
-  62.5%{opacity:0;animation-timing-function:steps(1,end)}
-  75%{opacity:1;animation-timing-function:linear}
-  87.5%{opacity:1;animation-timing-function:linear}
-  90%{opacity:0;animation-timing-function:linear}
-  97.5%{opacity:0;animation-timing-function:linear}
-  100%{opacity:1}
+  30%{opacity:0;animation-timing-function:steps(1,end)}
+  40%{opacity:1;animation-timing-function:steps(1,end)}
+  50%{opacity:0;animation-timing-function:steps(1,end)}
+  60%{opacity:1;animation-timing-function:linear}
+  70%{opacity:0;animation-timing-function:linear}
+  80%{opacity:1;animation-timing-function:linear}
+  80.25%{opacity:0;animation-timing-function:steps(1,end)}
+  80.5%{opacity:1;animation-timing-function:steps(1,end)}
+  80.75%{opacity:0;animation-timing-function:steps(1,end)}
+  81%{opacity:1;animation-timing-function:steps(1,end)}
+  81.25%{opacity:0;animation-timing-function:steps(1,end)}
+  81.5%{opacity:1;animation-timing-function:steps(1,end)}
+  81.75%{opacity:0;animation-timing-function:steps(1,end)}
+  82%{opacity:1;animation-timing-function:steps(1,end)}
+  82.25%{opacity:0;animation-timing-function:steps(1,end)}
+  82.5%{opacity:1;animation-timing-function:steps(1,end)}
+  82.75%{opacity:0;animation-timing-function:steps(1,end)}
+  83%{opacity:1;animation-timing-function:steps(1,end)}
+  83.25%{opacity:0;animation-timing-function:steps(1,end)}
+  83.5%{opacity:1;animation-timing-function:steps(1,end)}
+  83.75%{opacity:0;animation-timing-function:steps(1,end)}
+  84%{opacity:1;animation-timing-function:steps(1,end)}
+  84.25%{opacity:0;animation-timing-function:steps(1,end)}
+  84.5%{opacity:1;animation-timing-function:steps(1,end)}
+  84.75%{opacity:0;animation-timing-function:steps(1,end)}
+  85%{opacity:1;animation-timing-function:steps(1,end)}
+  85.25%{opacity:0;animation-timing-function:steps(1,end)}
+  85.5%{opacity:1;animation-timing-function:steps(1,end)}
+  85.75%{opacity:0;animation-timing-function:steps(1,end)}
+  86%{opacity:1;animation-timing-function:steps(1,end)}
+  86.25%{opacity:0;animation-timing-function:steps(1,end)}
+  86.5%{opacity:1;animation-timing-function:steps(1,end)}
+  86.75%{opacity:0;animation-timing-function:steps(1,end)}
+  87%{opacity:1;animation-timing-function:steps(1,end)}
+  87.25%{opacity:0;animation-timing-function:steps(1,end)}
+  87.5%{opacity:1;animation-timing-function:steps(1,end)}
+  87.75%{opacity:0;animation-timing-function:steps(1,end)}
+  88%{opacity:1;animation-timing-function:steps(1,end)}
+  88.25%{opacity:0;animation-timing-function:steps(1,end)}
+  88.5%{opacity:1;animation-timing-function:steps(1,end)}
+  88.75%{opacity:0;animation-timing-function:steps(1,end)}
+  89%{opacity:1;animation-timing-function:steps(1,end)}
+  89.25%{opacity:0;animation-timing-function:steps(1,end)}
+  89.5%{opacity:1;animation-timing-function:steps(1,end)}
+  89.75%{opacity:0;animation-timing-function:steps(1,end)}
+  90%{opacity:1;animation-timing-function:steps(1,end)}
+  90.25%{opacity:0;animation-timing-function:steps(1,end)}
+  90.5%{opacity:1;animation-timing-function:steps(1,end)}
+  90.75%{opacity:0;animation-timing-function:steps(1,end)}
+  91%{opacity:1;animation-timing-function:steps(1,end)}
+  91.25%{opacity:0;animation-timing-function:steps(1,end)}
+  91.5%{opacity:1;animation-timing-function:steps(1,end)}
+  91.75%{opacity:0;animation-timing-function:steps(1,end)}
+  92%{opacity:1;animation-timing-function:steps(1,end)}
+  92.25%{opacity:0;animation-timing-function:steps(1,end)}
+  92.5%{opacity:1;animation-timing-function:steps(1,end)}
+  92.75%{opacity:0;animation-timing-function:steps(1,end)}
+  93%{opacity:1;animation-timing-function:steps(1,end)}
+  93.25%{opacity:0;animation-timing-function:steps(1,end)}
+  93.5%{opacity:1;animation-timing-function:steps(1,end)}
+  93.75%{opacity:0;animation-timing-function:steps(1,end)}
+  94%{opacity:1;animation-timing-function:steps(1,end)}
+  94.25%{opacity:0;animation-timing-function:steps(1,end)}
+  94.5%{opacity:1;animation-timing-function:steps(1,end)}
+  94.75%{opacity:0;animation-timing-function:steps(1,end)}
+  95%{opacity:1;animation-timing-function:steps(1,end)}
+  95.25%{opacity:0;animation-timing-function:steps(1,end)}
+  95.5%{opacity:1;animation-timing-function:steps(1,end)}
+  95.75%{opacity:0;animation-timing-function:steps(1,end)}
+  96%{opacity:1;animation-timing-function:steps(1,end)}
+  96.25%{opacity:0;animation-timing-function:steps(1,end)}
+  96.5%{opacity:1;animation-timing-function:steps(1,end)}
+  96.75%{opacity:0;animation-timing-function:steps(1,end)}
+  97%{opacity:1;animation-timing-function:steps(1,end)}
+  97.25%{opacity:0;animation-timing-function:steps(1,end)}
+  97.5%{opacity:1;animation-timing-function:steps(1,end)}
+  97.75%{opacity:0;animation-timing-function:steps(1,end)}
+  98%{opacity:1;animation-timing-function:steps(1,end)}
+  98.25%{opacity:0;animation-timing-function:steps(1,end)}
+  98.5%{opacity:1;animation-timing-function:steps(1,end)}
+  98.75%{opacity:0;animation-timing-function:steps(1,end)}
+  99%{opacity:1;animation-timing-function:steps(1,end)}
+  99.25%{opacity:0;animation-timing-function:steps(1,end)}
+  99.5%{opacity:1;animation-timing-function:steps(1,end)}
+  99.75%{opacity:0;animation-timing-function:steps(1,end)}
+  100%{opacity:1;animation-timing-function:steps(1,end)}
 }
 @keyframes tree-lights-mode-b{
   0%{opacity:0;animation-timing-function:steps(1,end)}
-  0.3125%{opacity:1;animation-timing-function:steps(1,end)}
-  0.625%{opacity:0;animation-timing-function:steps(1,end)}
-  0.9375%{opacity:1;animation-timing-function:steps(1,end)}
-  1.25%{opacity:0;animation-timing-function:steps(1,end)}
-  1.5625%{opacity:1;animation-timing-function:steps(1,end)}
-  1.875%{opacity:0;animation-timing-function:steps(1,end)}
-  2.1875%{opacity:1;animation-timing-function:steps(1,end)}
-  2.5%{opacity:0;animation-timing-function:steps(1,end)}
-  2.8125%{opacity:1;animation-timing-function:steps(1,end)}
-  3.125%{opacity:0;animation-timing-function:steps(1,end)}
-  3.4375%{opacity:1;animation-timing-function:steps(1,end)}
-  3.75%{opacity:0;animation-timing-function:steps(1,end)}
-  4.0625%{opacity:1;animation-timing-function:steps(1,end)}
-  4.375%{opacity:0;animation-timing-function:steps(1,end)}
-  4.6875%{opacity:1;animation-timing-function:steps(1,end)}
+  2.5%{opacity:1;animation-timing-function:steps(1,end)}
   5%{opacity:0;animation-timing-function:steps(1,end)}
-  5.3125%{opacity:1;animation-timing-function:steps(1,end)}
-  5.625%{opacity:0;animation-timing-function:steps(1,end)}
-  5.9375%{opacity:1;animation-timing-function:steps(1,end)}
-  6.25%{opacity:0;animation-timing-function:steps(1,end)}
-  6.5625%{opacity:1;animation-timing-function:steps(1,end)}
-  6.875%{opacity:0;animation-timing-function:steps(1,end)}
-  7.1875%{opacity:1;animation-timing-function:steps(1,end)}
-  7.5%{opacity:0;animation-timing-function:steps(1,end)}
-  7.8125%{opacity:1;animation-timing-function:steps(1,end)}
-  8.125%{opacity:0;animation-timing-function:steps(1,end)}
-  8.4375%{opacity:1;animation-timing-function:steps(1,end)}
-  8.75%{opacity:0;animation-timing-function:steps(1,end)}
-  9.0625%{opacity:1;animation-timing-function:steps(1,end)}
-  9.375%{opacity:0;animation-timing-function:steps(1,end)}
-  9.6875%{opacity:1;animation-timing-function:steps(1,end)}
+  7.5%{opacity:1;animation-timing-function:steps(1,end)}
   10%{opacity:0;animation-timing-function:steps(1,end)}
-  10.3125%{opacity:1;animation-timing-function:steps(1,end)}
-  10.625%{opacity:0;animation-timing-function:steps(1,end)}
-  10.9375%{opacity:1;animation-timing-function:steps(1,end)}
-  11.25%{opacity:0;animation-timing-function:steps(1,end)}
-  11.5625%{opacity:1;animation-timing-function:steps(1,end)}
-  11.875%{opacity:0;animation-timing-function:steps(1,end)}
-  12.1875%{opacity:1;animation-timing-function:steps(1,end)}
-  12.5%{opacity:0;animation-timing-function:steps(1,end)}
-  12.8125%{opacity:1;animation-timing-function:steps(1,end)}
-  13.125%{opacity:0;animation-timing-function:steps(1,end)}
-  13.4375%{opacity:1;animation-timing-function:steps(1,end)}
-  13.75%{opacity:0;animation-timing-function:steps(1,end)}
-  14.0625%{opacity:1;animation-timing-function:steps(1,end)}
-  14.375%{opacity:0;animation-timing-function:steps(1,end)}
-  14.6875%{opacity:1;animation-timing-function:steps(1,end)}
+  12.5%{opacity:1;animation-timing-function:steps(1,end)}
   15%{opacity:0;animation-timing-function:steps(1,end)}
-  15.3125%{opacity:1;animation-timing-function:steps(1,end)}
-  15.625%{opacity:0;animation-timing-function:steps(1,end)}
-  15.9375%{opacity:1;animation-timing-function:steps(1,end)}
-  16.25%{opacity:0;animation-timing-function:steps(1,end)}
-  16.5625%{opacity:1;animation-timing-function:steps(1,end)}
-  16.875%{opacity:0;animation-timing-function:steps(1,end)}
-  17.1875%{opacity:1;animation-timing-function:steps(1,end)}
-  17.5%{opacity:0;animation-timing-function:steps(1,end)}
-  17.8125%{opacity:1;animation-timing-function:steps(1,end)}
-  18.125%{opacity:0;animation-timing-function:steps(1,end)}
-  18.4375%{opacity:1;animation-timing-function:steps(1,end)}
-  18.75%{opacity:0;animation-timing-function:steps(1,end)}
-  19.0625%{opacity:1;animation-timing-function:steps(1,end)}
-  19.375%{opacity:0;animation-timing-function:steps(1,end)}
-  19.6875%{opacity:1;animation-timing-function:steps(1,end)}
+  17.5%{opacity:1;animation-timing-function:steps(1,end)}
   20%{opacity:0;animation-timing-function:steps(1,end)}
-  20.3125%{opacity:1;animation-timing-function:steps(1,end)}
-  20.625%{opacity:0;animation-timing-function:steps(1,end)}
-  20.9375%{opacity:1;animation-timing-function:steps(1,end)}
-  21.25%{opacity:0;animation-timing-function:steps(1,end)}
-  21.5625%{opacity:1;animation-timing-function:steps(1,end)}
-  21.875%{opacity:0;animation-timing-function:steps(1,end)}
-  22.1875%{opacity:1;animation-timing-function:steps(1,end)}
-  22.5%{opacity:0;animation-timing-function:steps(1,end)}
-  22.8125%{opacity:1;animation-timing-function:steps(1,end)}
-  23.125%{opacity:0;animation-timing-function:steps(1,end)}
-  23.4375%{opacity:1;animation-timing-function:steps(1,end)}
-  23.75%{opacity:0;animation-timing-function:steps(1,end)}
-  24.0625%{opacity:1;animation-timing-function:steps(1,end)}
-  24.375%{opacity:0;animation-timing-function:steps(1,end)}
-  24.6875%{opacity:1;animation-timing-function:steps(1,end)}
-  25%{opacity:0;animation-timing-function:steps(1,end)}
-  25%{opacity:0;animation-timing-function:steps(1,end)}
-  31.25%{opacity:1;animation-timing-function:steps(1,end)}
-  37.5%{opacity:0;animation-timing-function:steps(1,end)}
-  43.75%{opacity:1;animation-timing-function:steps(1,end)}
-  50%{opacity:0;animation-timing-function:steps(1,end)}
-  62.5%{opacity:1;animation-timing-function:steps(1,end)}
-  75%{opacity:0;animation-timing-function:linear}
-  87.5%{opacity:0;animation-timing-function:linear}
-  90%{opacity:1;animation-timing-function:linear}
-  97.5%{opacity:1;animation-timing-function:linear}
-  100%{opacity:0}
+  30%{opacity:1;animation-timing-function:steps(1,end)}
+  40%{opacity:0;animation-timing-function:steps(1,end)}
+  50%{opacity:1;animation-timing-function:steps(1,end)}
+  60%{opacity:0;animation-timing-function:linear}
+  70%{opacity:1;animation-timing-function:linear}
+  80%{opacity:0;animation-timing-function:linear}
+  80.25%{opacity:1;animation-timing-function:steps(1,end)}
+  80.5%{opacity:0;animation-timing-function:steps(1,end)}
+  80.75%{opacity:1;animation-timing-function:steps(1,end)}
+  81%{opacity:0;animation-timing-function:steps(1,end)}
+  81.25%{opacity:1;animation-timing-function:steps(1,end)}
+  81.5%{opacity:0;animation-timing-function:steps(1,end)}
+  81.75%{opacity:1;animation-timing-function:steps(1,end)}
+  82%{opacity:0;animation-timing-function:steps(1,end)}
+  82.25%{opacity:1;animation-timing-function:steps(1,end)}
+  82.5%{opacity:0;animation-timing-function:steps(1,end)}
+  82.75%{opacity:1;animation-timing-function:steps(1,end)}
+  83%{opacity:0;animation-timing-function:steps(1,end)}
+  83.25%{opacity:1;animation-timing-function:steps(1,end)}
+  83.5%{opacity:0;animation-timing-function:steps(1,end)}
+  83.75%{opacity:1;animation-timing-function:steps(1,end)}
+  84%{opacity:0;animation-timing-function:steps(1,end)}
+  84.25%{opacity:1;animation-timing-function:steps(1,end)}
+  84.5%{opacity:0;animation-timing-function:steps(1,end)}
+  84.75%{opacity:1;animation-timing-function:steps(1,end)}
+  85%{opacity:0;animation-timing-function:steps(1,end)}
+  85.25%{opacity:1;animation-timing-function:steps(1,end)}
+  85.5%{opacity:0;animation-timing-function:steps(1,end)}
+  85.75%{opacity:1;animation-timing-function:steps(1,end)}
+  86%{opacity:0;animation-timing-function:steps(1,end)}
+  86.25%{opacity:1;animation-timing-function:steps(1,end)}
+  86.5%{opacity:0;animation-timing-function:steps(1,end)}
+  86.75%{opacity:1;animation-timing-function:steps(1,end)}
+  87%{opacity:0;animation-timing-function:steps(1,end)}
+  87.25%{opacity:1;animation-timing-function:steps(1,end)}
+  87.5%{opacity:0;animation-timing-function:steps(1,end)}
+  87.75%{opacity:1;animation-timing-function:steps(1,end)}
+  88%{opacity:0;animation-timing-function:steps(1,end)}
+  88.25%{opacity:1;animation-timing-function:steps(1,end)}
+  88.5%{opacity:0;animation-timing-function:steps(1,end)}
+  88.75%{opacity:1;animation-timing-function:steps(1,end)}
+  89%{opacity:0;animation-timing-function:steps(1,end)}
+  89.25%{opacity:1;animation-timing-function:steps(1,end)}
+  89.5%{opacity:0;animation-timing-function:steps(1,end)}
+  89.75%{opacity:1;animation-timing-function:steps(1,end)}
+  90%{opacity:0;animation-timing-function:steps(1,end)}
+  90.25%{opacity:1;animation-timing-function:steps(1,end)}
+  90.5%{opacity:0;animation-timing-function:steps(1,end)}
+  90.75%{opacity:1;animation-timing-function:steps(1,end)}
+  91%{opacity:0;animation-timing-function:steps(1,end)}
+  91.25%{opacity:1;animation-timing-function:steps(1,end)}
+  91.5%{opacity:0;animation-timing-function:steps(1,end)}
+  91.75%{opacity:1;animation-timing-function:steps(1,end)}
+  92%{opacity:0;animation-timing-function:steps(1,end)}
+  92.25%{opacity:1;animation-timing-function:steps(1,end)}
+  92.5%{opacity:0;animation-timing-function:steps(1,end)}
+  92.75%{opacity:1;animation-timing-function:steps(1,end)}
+  93%{opacity:0;animation-timing-function:steps(1,end)}
+  93.25%{opacity:1;animation-timing-function:steps(1,end)}
+  93.5%{opacity:0;animation-timing-function:steps(1,end)}
+  93.75%{opacity:1;animation-timing-function:steps(1,end)}
+  94%{opacity:0;animation-timing-function:steps(1,end)}
+  94.25%{opacity:1;animation-timing-function:steps(1,end)}
+  94.5%{opacity:0;animation-timing-function:steps(1,end)}
+  94.75%{opacity:1;animation-timing-function:steps(1,end)}
+  95%{opacity:0;animation-timing-function:steps(1,end)}
+  95.25%{opacity:1;animation-timing-function:steps(1,end)}
+  95.5%{opacity:0;animation-timing-function:steps(1,end)}
+  95.75%{opacity:1;animation-timing-function:steps(1,end)}
+  96%{opacity:0;animation-timing-function:steps(1,end)}
+  96.25%{opacity:1;animation-timing-function:steps(1,end)}
+  96.5%{opacity:0;animation-timing-function:steps(1,end)}
+  96.75%{opacity:1;animation-timing-function:steps(1,end)}
+  97%{opacity:0;animation-timing-function:steps(1,end)}
+  97.25%{opacity:1;animation-timing-function:steps(1,end)}
+  97.5%{opacity:0;animation-timing-function:steps(1,end)}
+  97.75%{opacity:1;animation-timing-function:steps(1,end)}
+  98%{opacity:0;animation-timing-function:steps(1,end)}
+  98.25%{opacity:1;animation-timing-function:steps(1,end)}
+  98.5%{opacity:0;animation-timing-function:steps(1,end)}
+  98.75%{opacity:1;animation-timing-function:steps(1,end)}
+  99%{opacity:0;animation-timing-function:steps(1,end)}
+  99.25%{opacity:1;animation-timing-function:steps(1,end)}
+  99.5%{opacity:0;animation-timing-function:steps(1,end)}
+  99.75%{opacity:1;animation-timing-function:steps(1,end)}
+  100%{opacity:0;animation-timing-function:steps(1,end)}
 }
 
-/* Garland-like gentle glow is concentrated in the final, smooth mode. */
+/* Garland-like glow belongs to mode 4 (60-80 seconds). */
 @keyframes tree-lights-glow{
-  0%,74.9%{filter:brightness(1) drop-shadow(0 0 2px #f7d879)}
-  78%{filter:brightness(1.12) drop-shadow(0 0 4px #ffe6a1)}
-  84%{filter:brightness(1.28) drop-shadow(0 0 6px #ffe6a1)}
-  91%{filter:brightness(.92) drop-shadow(0 0 3px #f7d879)}
-  97%{filter:brightness(1.18) drop-shadow(0 0 5px #ffe6a1)}
+  0%,59.9%{filter:brightness(1) drop-shadow(0 0 2px #f7d879)}
+  63%{filter:brightness(1.12) drop-shadow(0 0 4px #ffe6a1)}
+  68%{filter:brightness(1.28) drop-shadow(0 0 6px #ffe6a1)}
+  73%{filter:brightness(.92) drop-shadow(0 0 3px #f7d879)}
+  78%{filter:brightness(1.18) drop-shadow(0 0 5px #ffe6a1)}
+  80%{filter:brightness(1) drop-shadow(0 0 2px #f7d879)}
   100%{filter:brightness(1) drop-shadow(0 0 2px #f7d879)}
 }
 html.no-animations .winter-decor-tree .tree-light-pair{
