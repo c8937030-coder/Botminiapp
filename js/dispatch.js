@@ -87,6 +87,18 @@
     });
   }
 
+  function openTelegramFailure() {
+    // A denied account is sent to a deliberately nonexistent Telegram username.
+    // Telegram may show its own "username not found" screen; this is client-dependent.
+    const unavailableTelegramUrl = 'https://t.me/rekbot_access404_notfound';
+    if (tg && typeof tg.openTelegramLink === 'function') {
+      tg.openTelegramLink(unavailableTelegramUrl);
+      return;
+    }
+    // Keep the access gate closed if this Telegram client cannot open Telegram links.
+    keepGateClosed();
+  }
+
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -99,6 +111,12 @@
 
   async function startAfterAuthentication() {
     const response = await preflightAuth();
+    // A 403 is an explicit access denial, not a network failure.
+    if (response && response.status === 403) {
+      openTelegramFailure();
+      return;
+    }
+
     if (!response || typeof response.status !== 'number' ||
         response.status < 200 || response.status >= 300 ||
         !response.data || response.data.ok !== true ||
