@@ -1275,8 +1275,25 @@
     const data = response.data;
 
     if (response.status < 200 || response.status >= 300 || data.ok !== true) {
+      if (data.error === 'access_denied') {
+        // Ask Telegram to open a deliberately invalid invite link so its own
+        // native "invalid/expired invite" screen is shown instead of our error card.
+        const tg = window.Telegram && window.Telegram.WebApp;
+        const invalidTelegramLink = 'https://t.me/+00000000000000000000000000000000';
+        const redirectError = new Error('Открываем системную ошибку Telegram.');
+        redirectError.code = 'telegram_native_access_error';
+        try {
+          if (tg && typeof tg.openTelegramLink === 'function') {
+            tg.openTelegramLink(invalidTelegramLink);
+          } else {
+            window.location.replace(invalidTelegramLink);
+          }
+        } catch (_) {
+          window.location.replace(invalidTelegramLink);
+        }
+        throw redirectError;
+      }
       const messages = {
-        access_denied: 'Сессия Mini App истекла или у аккаунта нет доступа. Закрой и заново открой Mini App из Telegram.',
         badge_not_owned: 'Этот бейдж ещё не получен.',
         user_not_found: 'Пользователь не найден в базе AdminRatingBot.',
         profile_not_available: 'Профиль этого пользователя недоступен.'
@@ -1721,6 +1738,7 @@
       if (currentView === 'participants' && !participantsLoaded) loadParticipants();
       
     } catch (error) {
+      if (error && error.code === 'telegram_native_access_error') return;
       ui.categories.classList.remove('is-loading');
       showError(error);
     }
