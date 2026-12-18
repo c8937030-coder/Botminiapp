@@ -1941,26 +1941,50 @@ html[data-active-view="stats"] .winter-decor-gifts{width:114px}
   html[data-active-view="stats"] .winter-decor-gifts{width:93px!important}
 }
 
-/* Tree lights switch in two fixed groups every 20 seconds. */
+/* Tree lights: four distinct 20-second modes, then repeat.
+   Fast -> slow -> abrupt swap -> smooth crossfade. */
 .winter-decor-tree .tree-light-pair{
   filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 3px #f7d879);
 }
 .winter-decor-tree .tree-light-pair-a{
   opacity:1;
-  animation:tree-lights-a 40s ease-in-out infinite;
+  animation:tree-lights-mode-a 80s linear infinite;
 }
 .winter-decor-tree .tree-light-pair-b{
   opacity:0;
-  animation:tree-lights-b 40s ease-in-out infinite;
+  animation:tree-lights-mode-b 80s linear infinite;
 }
-@keyframes tree-lights-a{
-  0%,45%{opacity:1}
-  50%,95%{opacity:0}
+
+/* Mode 1 (0-20s): fast alternation, changing every 2 seconds. */
+@keyframes tree-lights-mode-a{
+  0%,5%,10%,15%,20%,25%{opacity:1;animation-timing-function:steps(1,end)}
+  2.5%,7.5%,12.5%,17.5%,22.5%{opacity:0;animation-timing-function:steps(1,end)}
+  /* Mode 2 (20-40s): slower alternation, changing every 5 seconds. */
+  31.25%{opacity:0;animation-timing-function:steps(1,end)}
+  37.5%{opacity:1;animation-timing-function:steps(1,end)}
+  43.75%{opacity:0;animation-timing-function:steps(1,end)}
+  50%{opacity:1;animation-timing-function:steps(1,end)}
+  /* Mode 3 (40-60s): abrupt switch halfway through the mode. */
+  62.5%{opacity:0;animation-timing-function:steps(1,end)}
+  75%{opacity:1;animation-timing-function:steps(1,end)}
+  /* Mode 4 (60-80s): smooth crossfade to B, then back to A. */
+  87.5%{opacity:1;animation-timing-function:linear}
+  90%{opacity:0;animation-timing-function:linear}
+  97.5%{opacity:0;animation-timing-function:linear}
   100%{opacity:1}
 }
-@keyframes tree-lights-b{
-  0%,45%{opacity:0}
-  50%,95%{opacity:1}
+@keyframes tree-lights-mode-b{
+  0%,5%,10%,15%,20%,25%{opacity:0;animation-timing-function:steps(1,end)}
+  2.5%,7.5%,12.5%,17.5%,22.5%{opacity:1;animation-timing-function:steps(1,end)}
+  31.25%{opacity:1;animation-timing-function:steps(1,end)}
+  37.5%{opacity:0;animation-timing-function:steps(1,end)}
+  43.75%{opacity:1;animation-timing-function:steps(1,end)}
+  50%{opacity:0;animation-timing-function:steps(1,end)}
+  62.5%{opacity:1;animation-timing-function:steps(1,end)}
+  75%{opacity:0;animation-timing-function:steps(1,end)}
+  87.5%{opacity:0;animation-timing-function:linear}
+  90%{opacity:1;animation-timing-function:linear}
+  97.5%{opacity:1;animation-timing-function:linear}
   100%{opacity:0}
 }
 html.no-animations .winter-decor-tree .tree-light-pair{
