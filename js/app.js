@@ -1745,7 +1745,8 @@
     currentData = normalizeData(response);
     if (ownerQuestsTab) {
       const isServiceOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
-      ownerQuestsTab.hidden = !(isServiceOwner || currentData.user_role === 'chat_admin');
+      const role = String(currentData.user_role || '').trim().toLowerCase();
+      ownerQuestsTab.hidden = !(isServiceOwner || role === 'owner' || role === 'bot_owner' || role === 'chat_admin');
     }
     render();
   }
