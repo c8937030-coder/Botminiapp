@@ -2164,3 +2164,23 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
 @media(max-width:760px){html[data-active-view="quests"] .winter-decor-sled{width:102px!important}}
 @media(max-width:430px){html[data-active-view="quests"] .winter-decor-sled{width:94px!important}}
 @media(orientation:landscape) and (max-height:520px){html[data-active-view="quests"] .winter-decor-sled{width:82px!important}}
+
+
+/* Keep every part of the Mini App hidden until the server preflight succeeds. */
+body.access-pending{overflow:hidden!important}
+body.access-pending>:not(#access-gate){visibility:hidden!important}
+body.access-pending::before,
+body.access-pending::after{display:none!important;animation:none!important}
+#access-gate{
+  position:fixed;inset:0;z-index:2147483647;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;
+  background:#0d0d15;color:#aaa5bd;
+  font:500 14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.02em;
+}
+.access-gate-spinner{
+  width:22px;height:22px;border:2px solid rgba(170,165,189,.2);
+  border-top-color:#a99bea;border-radius:50%;
+  animation:access-gate-spin .8s linear infinite;
+}
+@keyframes access-gate-spin{to{transform:rotate(360deg)}}
