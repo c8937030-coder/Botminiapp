@@ -1338,6 +1338,8 @@ html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-g
 .owner-profile-page-status { margin:14px 3px 0; color:var(--muted); font-size:10px; text-align:center; }
 
 .quest-offer-card,.quest-active-card { padding:15px 16px; border:1px solid var(--stroke); border-radius:14px; background:var(--panel); }
+.quest-offer-card[role="button"] { cursor:pointer; transition:border-color .16s ease, box-shadow .16s ease; }
+.quest-offer-card[role="button"]:focus-visible,.quest-offer-card.is-selected { outline:none; border-color:var(--accent,#9b8cff); box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#9b8cff) 28%,transparent); }
 .quest-offer-extra { border-color:#8065be; background:linear-gradient(130deg,var(--panel2),var(--panel)); }
 .quest-offer-head,.quest-active-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; }
 .quest-offer-kind { color:var(--purple); font-size:9px; font-weight:850; letter-spacing:.1em; }
