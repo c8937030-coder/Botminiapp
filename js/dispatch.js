@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261217-settings-cleanup-v1';
+    script.src = './js/app.js?v=20261221-participant-profiles-v1';
     document.body.appendChild(script);
   };
 
