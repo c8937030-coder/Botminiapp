@@ -1,23 +1,40 @@
 (() => {
+  'use strict';
   const OWNER_ID = '8318167529';
-  const user = window.Telegram && window.Telegram.WebApp &&
-    window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
   const isOwner = Boolean(user && String(user.id) === OWNER_ID);
   window.QUESTBOT_OWNER_PREVIEW = isOwner;
 
-  const loadMainApp = () => {
-    const script = document.createElement('script');
-    script.src = './js/app.js?v=20261221-participant-profiles-v1';
-    document.body.appendChild(script);
+  const gate = document.getElementById('access-gate');
+  const showError = (message) => {
+    if (gate) {
+      gate.innerHTML = '<span>' + message + '</span>';
+      gate.setAttribute('aria-label', message);
+    }
   };
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Не удалось загрузить ' + src));
+    document.body.appendChild(script);
+  });
 
-  if (isOwner) {
-    const catalogue = document.createElement('script');
-    catalogue.src = './data/questbot-badges.js?v=20261216-loh-main-secret';
-    catalogue.onload = loadMainApp;
-    catalogue.onerror = loadMainApp;
-    document.body.appendChild(catalogue);
-  } else {
-    loadMainApp();
+  async function start() {
+    try {
+      if (tg && tg.ready) tg.ready();
+      if (tg && tg.expand) tg.expand();
+      await loadScript('./data/badges.js?v=20261222-integrated-quests-v1');
+      if (isOwner) {
+        await loadScript('./data/questbot-badges.js?v=20261222-integrated-quests-v1');
+      }
+      await loadScript('./js/app.js?v=20261222-integrated-quests-v1');
+      if (gate) gate.remove();
+      document.body.classList.remove('access-pending');
+    } catch (error) {
+      showError('Не удалось загрузить интерфейс Mini App. ' + (error && error.message ? error.message : ''));
+    }
   }
+  start();
 })();
