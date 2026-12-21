@@ -118,17 +118,7 @@
   }
 
   function openParticipantCard(person, trigger) {
-    if (!person) return;
-
-    // Human participants should open the full RekBot profile, including
-    // invitations, joins, points and daily/all-time records.
-    if (!person.is_bot) {
-      if (person.user_id != null) openProfile(person.user_id, trigger, person);
-      return;
-    }
-
-    // Keep the dedicated bot preview and owner-only bot management controls.
-    if (!statsProfileModal || !statsProfileAvatar) return;
+    if (!statsProfileModal || !statsProfileAvatar || !person) return;
     lastStatsAvatarTrigger = trigger || null;
     statsProfileModal.classList.add('participant-preview');
     statsProfileModal.hidden = false;
@@ -137,7 +127,7 @@
     statsProfileRank.textContent = '';
     const details = document.getElementById('profile-details');
     if (details) details.hidden = true;
-    const canManageBot = Boolean(currentUserKey === '8318167529');
+    const canManageBot = Boolean(person.is_bot && currentUserKey === '8318167529');
     if (botManagement) botManagement.hidden = !canManageBot;
     if (profileUploadMessage) {
       profileUploadMessage.hidden = !canManageBot;
@@ -149,9 +139,17 @@
       botNameInput.disabled = !canManageBot;
     }
     if (botNameSave) botNameSave.hidden = !canManageBot;
-    openedProfile = {is_bot: true, name: getPersonName(person)};
+    openedProfile = person.is_bot ? {is_bot: true, name: getPersonName(person)} : null;
     statsProfileAvatar.alt = 'Аватар ' + getPersonName(person);
-    setBotAvatarImage(statsProfileAvatar, fallbackAvatar(getPersonName(person) || 'AdminRatingBot'));
+    if (person.is_bot) {
+      setBotAvatarImage(statsProfileAvatar, fallbackAvatar(getPersonName(person) || 'AdminRatingBot'));
+    } else {
+      statsProfileAvatar.onerror = () => {
+        statsProfileAvatar.onerror = null;
+        statsProfileAvatar.src = fallbackAvatar(getPersonName(person));
+      };
+      statsProfileAvatar.src = person.avatar_data_uri || fallbackAvatar(getPersonName(person));
+    }
     const badgeName = document.getElementById('stats-profile-badge-name');
     if (badgeName) { badgeName.textContent = ''; badgeName.hidden = true; }
     statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver', 'rarity-white', 'rarity-turquoise');
@@ -914,7 +912,7 @@
   let currentData = null;
   let selectedCode = null;
   let saving = false;
-  let sessionToken = null;
+  let sessionToken = window.REKBOT_PREFLIGHT_TOKEN || null;
   let telegramUser = null;
   let currentUserKey = 'guest';
 
@@ -1087,8 +1085,10 @@
     const nameNode = document.getElementById('profile-name');
     const avatar = document.getElementById('profile-avatar');
     const artManagerLink = document.getElementById('art-manager-link');
-    if (artManagerLink) artManagerLink.hidden = !user || String(user.id) !== '8318167529';
-    if (ownerQuestsTab) ownerQuestsTab.hidden = !user || String(user.id) !== '8318167529';
+    if (artManagerLink) artManagerLink.hidden = true;
+    if (botAvatarEdit) botAvatarEdit.hidden = true;
+    if (botAvatarFile) botAvatarFile.disabled = true;
+    if (ownerQuestsTab) ownerQuestsTab.hidden = true;
     if (nameNode) nameNode.textContent = name;
     if (avatar) {
       const initial = (Array.from(name.trim())[0] || '?').toUpperCase();
@@ -1278,7 +1278,6 @@
 
     if (response.status < 200 || response.status >= 300 || data.ok !== true) {
       const messages = {
-        access_denied: 'Сессия Mini App истекла или у аккаунта нет доступа. Закрой и заново открой Mini App из Telegram.',
         badge_not_owned: 'Этот бейдж ещё не получен.',
         user_not_found: 'Пользователь не найден в базе AdminRatingBot.',
         profile_not_available: 'Профиль этого пользователя недоступен.'
@@ -1309,11 +1308,13 @@
     if (tg.ready) tg.ready();
     updateProfile(tg.initDataUnsafe && tg.initDataUnsafe.user);
 
-    const result = await apiRequest('/api/rekbot/miniapp/auth', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({initData})
-    });
+    const result = sessionToken
+      ? {token: sessionToken}
+      : await apiRequest('/api/rekbot/miniapp/auth', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({initData})
+        });
 
     if (!result.token) {
       throw new Error('Render не выдал токен входа. Проверь обновление rek26bot.py на Render.');
