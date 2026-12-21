@@ -118,7 +118,17 @@
   }
 
   function openParticipantCard(person, trigger) {
-    if (!statsProfileModal || !statsProfileAvatar || !person) return;
+    if (!person) return;
+
+    // Human participants should open the full RekBot profile, including
+    // invitations, joins, points and daily/all-time records.
+    if (!person.is_bot) {
+      if (person.user_id != null) openProfile(person.user_id, trigger, person);
+      return;
+    }
+
+    // Keep the dedicated bot preview and owner-only bot management controls.
+    if (!statsProfileModal || !statsProfileAvatar) return;
     lastStatsAvatarTrigger = trigger || null;
     statsProfileModal.classList.add('participant-preview');
     statsProfileModal.hidden = false;
@@ -127,7 +137,7 @@
     statsProfileRank.textContent = '';
     const details = document.getElementById('profile-details');
     if (details) details.hidden = true;
-    const canManageBot = Boolean(person.is_bot && currentUserKey === '8318167529');
+    const canManageBot = Boolean(currentUserKey === '8318167529');
     if (botManagement) botManagement.hidden = !canManageBot;
     if (profileUploadMessage) {
       profileUploadMessage.hidden = !canManageBot;
@@ -139,17 +149,9 @@
       botNameInput.disabled = !canManageBot;
     }
     if (botNameSave) botNameSave.hidden = !canManageBot;
-    openedProfile = person.is_bot ? {is_bot: true, name: getPersonName(person)} : null;
+    openedProfile = {is_bot: true, name: getPersonName(person)};
     statsProfileAvatar.alt = 'Аватар ' + getPersonName(person);
-    if (person.is_bot) {
-      setBotAvatarImage(statsProfileAvatar, fallbackAvatar(getPersonName(person) || 'AdminRatingBot'));
-    } else {
-      statsProfileAvatar.onerror = () => {
-        statsProfileAvatar.onerror = null;
-        statsProfileAvatar.src = fallbackAvatar(getPersonName(person));
-      };
-      statsProfileAvatar.src = person.avatar_data_uri || fallbackAvatar(getPersonName(person));
-    }
+    setBotAvatarImage(statsProfileAvatar, fallbackAvatar(getPersonName(person) || 'AdminRatingBot'));
     const badgeName = document.getElementById('stats-profile-badge-name');
     if (badgeName) { badgeName.textContent = ''; badgeName.hidden = true; }
     statsProfileBadge.classList.remove('rarity-rainbow', 'rarity-gold', 'rarity-silver', 'rarity-white', 'rarity-turquoise');
