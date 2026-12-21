@@ -844,6 +844,26 @@
         time.textContent=item.end_time?'📅 '+new Date(Number(item.end_time)*1000).toLocaleString('ru-RU'):'История';
       }
       info.append(pts,time);
+      if (item.type === 'extra_activity_chat' && Number(item.visit_required || 0) > 0) {
+        const progress=document.createElement('span');progress.className='quest-offer-chip';
+        progress.textContent='✍️ Участники чата: '+Number(item.visit_done||0)+'/'+Number(item.visit_required||0);info.appendChild(progress);
+      } else {
+        if (item.type === 'debuff') {
+          const proofs=document.createElement('span');proofs.className='quest-offer-chip';
+          proofs.textContent='📸 Доказательства: '+Number(item.proof_count||0);info.appendChild(proofs);
+        } else if (Number(item.required_proofs||0) > 0) {
+          const proofs=document.createElement('span');proofs.className='quest-offer-chip';
+          proofs.textContent='📸 Скриншоты: '+Number(item.proof_count||0)+'/'+Number(item.required_proofs||0);info.appendChild(proofs);
+        }
+        if (Number(item.visit_required||0) > 0) {
+          const visits=document.createElement('span');visits.className='quest-offer-chip';
+          visits.textContent='🔗 Заходы: '+Number(item.visit_done||0)+'/'+Number(item.visit_required||0);info.appendChild(visits);
+        }
+        if (String(item.type||'').includes('visit_chat')) {
+          const chat=document.createElement('span');chat.className='quest-offer-chip';
+          chat.textContent=(item.chat_action==='rules'?'✍️ Правила: ':'✍️ Сообщение: ')+((item.chat_action==='rules'?item.rules_written:item.chat_written)?'✅':'❌');info.appendChild(chat);
+        }
+      }
       card.append(head,desc,info);
       container.appendChild(card);
     });
