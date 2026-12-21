@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261222-questbot-participant-flow-v3';
+    script.src = './js/app.js?v=20261222-questbot-participant-flow-v4';
     document.body.appendChild(script);
   };
 
