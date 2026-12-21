@@ -889,7 +889,7 @@
       const canGet=Boolean(eventInfo.started&&!eventInfo.finished);
       if(getButton){
         getButton.disabled=!canGet;
-        getButton.textContent=eventInfo.finished?'🏁 Сезон завершён':(!eventInfo.started?'⏳ До старта':'🎲 Получить квесты');
+        getButton.textContent=eventInfo.finished?'🏁 Сезон завершён':(!eventInfo.started?'⏳ До старта':(questData.access_mode==='owner_preview'?'🎲 Предпросмотр заданий':'🎲 Получить квесты'));
       }
       if(status) status.textContent=eventInfo.finished
         ? 'Сезон завершён. Новые квесты больше не выдаются.'
