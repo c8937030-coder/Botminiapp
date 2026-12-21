@@ -545,7 +545,8 @@
   if(settingsReset)settingsReset.addEventListener('click',()=>{appSettings={...settingDefaults};if(themeSelect)themeSelect.value=appSettings.theme;if(languageSelect)languageSelect.value=appSettings.language;if(animationsToggle)animationsToggle.checked=appSettings.animations;if(snowToggle)snowToggle.checked=appSettings.snow;if(winterThemeToggle)winterThemeToggle.checked=appSettings.winterTheme;saveSettings()});
   function switchView(view) {
     const isOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
-    if ((view === 'quests' || view === 'profile') && !isOwner) view = 'collection';
+    if (view === 'quests' && (!ownerQuestsTab || ownerQuestsTab.hidden)) view = 'collection';
+    if (view === 'profile' && !isOwner) view = 'collection';
     if (view === 'profile' && currentView !== 'profile') profileReturnView = currentView;
     currentView = view;
     document.documentElement.dataset.activeView = view;
@@ -776,6 +777,28 @@
         chips.forEach(([emoji,label])=>{
           const chip=document.createElement('span');chip.className='quest-offer-chip';chip.textContent=emoji+' '+label;stats.appendChild(chip);
         });
+        if (questData && questData.can_accept) {
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-pressed', 'false');
+          const choose = () => {
+            selectedQuestOffer = index;
+            list.querySelectorAll('.quest-offer-card').forEach((node, nodeIndex) => {
+              const active = nodeIndex === index;
+              node.classList.toggle('is-selected', active);
+              node.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            const acceptButton = document.getElementById('quest-accept-btn');
+            if (acceptButton) acceptButton.disabled = false;
+          };
+          card.addEventListener('click', choose);
+          card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              choose();
+            }
+          });
+        }
         card.append(head,title,description,stats);
         list.appendChild(card);
       });
@@ -784,6 +807,11 @@
     if (rerollButton) {
       rerollButton.textContent = '🎲 Кубик · '+count;
       rerollButton.disabled = !questData || !questData.event || !questData.event.started || questData.event.finished || !questData.draft_id || count <= 0 || !offers || !offers.length;
+    }
+    const acceptButton = document.getElementById('quest-accept-btn');
+    if (acceptButton) {
+      acceptButton.hidden = !questData || !questData.can_accept;
+      acceptButton.disabled = selectedQuestOffer === null || !questData || !questData.event || !questData.event.started || questData.event.finished;
     }
   }
 
@@ -829,8 +857,12 @@
     if(status) status.textContent='Загружаем общие данные квестов…';
     try{
       questData=await apiRequest('/api/questbot/miniapp/v2/data');
-      renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет','Здесь отображаются активные задания из общей базы.');
+      renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет',questData.access_mode === 'owner_preview' ? 'Здесь отображаются активные задания участников.' : 'Здесь отображаются твои активные задания.');
       renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
+      const takeCard = document.querySelector('.quest-take-card');
+      if (takeCard) takeCard.hidden = !questData.can_take_offers;
+      const takeTitle = document.querySelector('.quest-take-card h3');
+      if (takeTitle) takeTitle.textContent = questData.can_accept ? 'Выбрать квест' : 'Предпросмотр заданий';
       renderQuestOffers(questData.offers,questData.dice_left);
       const getButton=document.getElementById('quest-get-offers-btn');
       const eventInfo=questData.event||{};
@@ -861,6 +893,7 @@
       const data=await apiRequest('/api/questbot/miniapp/v2/offers/create',{method:'POST',body:'{}'});
       if(!questData)questData={};
       questData.draft_id=data.draft_id;questData.offers=data.offers;questData.dice_left=data.dice_left;
+      questData.can_accept=Boolean(data.can_accept);
       renderQuestOffers(data.offers,data.dice_left);
       if(status)status.textContent='Черновик сохранён в общей базе. Команды /q и /quest увидят тот же список для этого пользователя.';
     }catch(error){if(status)status.textContent=error.message||'Не удалось получить задания.';}
@@ -878,10 +911,36 @@
         method:'POST',body:JSON.stringify({draft_id:questData.draft_id})
       });
       questData.offers=data.offers;questData.dice_left=data.dice_left;
+      selectedQuestOffer=null;
       renderQuestOffers(data.offers,data.dice_left);
       if(status)status.textContent='Готово. Остаток кубиков общий с командой /q: '+data.dice_left+'. Экстра-квесты сохранены.';
     }catch(error){if(status)status.textContent=error.message||'Не удалось перебросить задания.';}
     finally{renderQuestOffers(questData.offers,questData.dice_left);}
+  }
+
+  async function acceptSelectedQuest() {
+    const button = document.getElementById('quest-accept-btn');
+    const status = document.getElementById('quest-preview-note');
+    if (!questData || !questData.can_accept || !questData.draft_id ||
+        selectedQuestOffer === null || !button || button.disabled) return;
+    button.disabled = true;
+    button.textContent = 'Принимаем…';
+    if (status) status.textContent = 'Проверяем выбранное задание…';
+    try {
+      await apiRequest('/api/questbot/miniapp/v2/quests/accept', {
+        method: 'POST',
+        body: JSON.stringify({draft_id: questData.draft_id, offer_index: selectedQuestOffer})
+      });
+      selectedQuestOffer = null;
+      if (status) status.textContent = '✅ Квест принят. Он появился в списке текущих заданий.';
+      await loadQuestData(true);
+    } catch (error) {
+      if (status) status.textContent = error.message || 'Не удалось принять квест.';
+      button.disabled = false;
+    } finally {
+      button.textContent = '✅ Принять выбранный квест';
+      if (questData) renderQuestOffers(questData.offers, questData.dice_left);
+    }
   }
 
   navButtons.forEach(button => button.addEventListener('click', () => switchView(button.dataset.viewTarget)));
@@ -890,6 +949,8 @@
   if(getQuestOffersButton)getQuestOffersButton.addEventListener('click',createQuestOffers);
   const rerollQuestButton=document.getElementById('quest-reroll-btn');
   if(rerollQuestButton)rerollQuestButton.addEventListener('click',rerollQuestOffers);
+  const acceptQuestButton=document.getElementById('quest-accept-btn');
+  if(acceptQuestButton)acceptQuestButton.addEventListener('click',acceptSelectedQuest);
   document.querySelectorAll('[data-quest-history-filter]').forEach(button=>button.addEventListener('click',()=>{
     questHistoryFilter=button.dataset.questHistoryFilter;
     document.querySelectorAll('[data-quest-history-filter]').forEach(x=>x.classList.toggle('active',x===button));
@@ -1279,6 +1340,9 @@
     if (response.status < 200 || response.status >= 300 || data.ok !== true) {
       const messages = {
         access_denied: 'Сессия Mini App истекла или у аккаунта нет доступа. Закрой и заново открой Mini App из Telegram.',
+        quest_access_denied: 'Квесты доступны только участникам с подтверждённой ролью администратора чата.',
+        quest_cooldown: 'Пока действует перерыв перед следующим квестом.',
+        event_unavailable: 'Сейчас нельзя получить новые квесты.',
         badge_not_owned: 'Этот бейдж ещё не получен.',
         user_not_found: 'Пользователь не найден в базе AdminRatingBot.',
         profile_not_available: 'Профиль этого пользователя недоступен.'
@@ -1453,6 +1517,7 @@
 
     return {
       user_id: data.user_id,
+      user_role: String(data.user_role || 'user'),
       active_badge: data.active_badge || null,
       curses_update_enabled: Boolean(data.curses_update_enabled),
       badges,
@@ -1651,6 +1716,10 @@
   async function loadData() {
     const response = await apiRequest('/api/rekbot/miniapp/data');
     currentData = normalizeData(response);
+    if (ownerQuestsTab) {
+      const isServiceOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
+      ownerQuestsTab.hidden = !(isServiceOwner || currentData.user_role === 'chat_admin');
+    }
     render();
   }
 
