@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261222-restore-original-ui-v1';
+    script.src = './js/app.js?v=20261222-questbot-participant-flow-v2';
     document.body.appendChild(script);
   };
 
