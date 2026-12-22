@@ -1043,6 +1043,20 @@
   if(rerollQuestButton)rerollQuestButton.addEventListener('click',rerollQuestOffers);
   const acceptQuestButton=document.getElementById('quest-accept-btn');
   if(acceptQuestButton)acceptQuestButton.addEventListener('click',acceptSelectedQuest);
+
+  // The player may complete a quest in the Telegram bot while this Mini App is in the background.
+  // Refresh the shared server state as soon as the Mini App becomes visible/focused again.
+  let lastQuestResumeRefresh = 0;
+  function refreshQuestsOnResume() {
+    if (!appInitialized || currentView !== 'quests' || document.visibilityState === 'hidden') return;
+    const now = Date.now();
+    if (now - lastQuestResumeRefresh < 1200) return;
+    lastQuestResumeRefresh = now;
+    loadQuestData(true);
+  }
+  document.addEventListener('visibilitychange', refreshQuestsOnResume);
+  window.addEventListener('pageshow', refreshQuestsOnResume);
+  window.addEventListener('focus', refreshQuestsOnResume);
   document.querySelectorAll('[data-quest-history-filter]').forEach(button=>button.addEventListener('click',()=>{
     questHistoryFilter=button.dataset.questHistoryFilter;
     document.querySelectorAll('[data-quest-history-filter]').forEach(x=>x.classList.toggle('active',x===button));
@@ -1056,7 +1070,8 @@
       const historyPanel = document.getElementById('quest-history-panel');
       if (currentPanel) currentPanel.hidden = showHistory;
       if (historyPanel) historyPanel.hidden = !showHistory;
-      if (showHistory) loadQuestData(true);
+      // Refresh from the server whenever either quest subview is opened.
+      loadQuestData(true);
       document.querySelectorAll('[data-quest-subview]').forEach(item => {
         const active = item === button;
         item.classList.toggle('active', active);
