@@ -2212,19 +2212,40 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
 #quest-accept-btn:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
 
 
-/* Animated dice when rerolling quest offers. */
-.quest-dice-button { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
-.quest-dice-icons { display:inline-flex; align-items:center; gap:1px; }
-.quest-dice-icons span { display:inline-block; transform-origin:center; }
-.quest-dice-button.is-rolling .quest-dice-icons span:first-child { animation:quest-dice-roll .82s cubic-bezier(.2,.8,.25,1) both; }
-.quest-dice-button.is-rolling .quest-dice-icons span:last-child { animation:quest-dice-roll .82s cubic-bezier(.2,.8,.25,1) .1s both; }
-@keyframes quest-dice-roll {
-  0% { transform:translateY(0) rotate(0) scale(1); }
-  18% { transform:translateY(-9px) rotate(110deg) scale(1.16); }
-  42% { transform:translateY(2px) rotate(250deg) scale(.96); }
-  66% { transform:translateY(-5px) rotate(390deg) scale(1.08); }
-  100% { transform:translateY(0) rotate(540deg) scale(1); }
+/* Full-screen dice animation for quest rerolls. */
+.quest-reroll-overlay{
+  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+  padding:24px;background:rgba(5,7,16,.88);backdrop-filter:blur(12px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease;
 }
-@media(prefers-reduced-motion:reduce) {
-  .quest-dice-button.is-rolling .quest-dice-icons span { animation:none!important; }
+.quest-reroll-overlay.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.quest-reroll-overlay.is-hiding{opacity:0;visibility:visible}
+.quest-reroll-scene{
+  display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center;
+  width:min(100%,420px);padding:30px 22px;border:1px solid rgba(255,255,255,.16);
+  border-radius:28px;background:radial-gradient(ellipse at 50% 35%,rgba(103,91,190,.24),transparent 65%),rgba(19,22,39,.94);
+  box-shadow:0 24px 90px rgba(0,0,0,.5),0 0 55px rgba(115,100,255,.16);
+  transform:scale(.88) translateY(18px);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.quest-reroll-overlay.is-active .quest-reroll-scene{transform:scale(1) translateY(0)}
+.quest-reroll-dice{display:flex;align-items:center;justify-content:center;gap:22px;min-height:150px}
+.quest-reroll-dice span{
+  display:block;font-size:clamp(76px,20vw,112px);line-height:1;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));
+  animation:quest-fullscreen-dice 1.42s cubic-bezier(.18,.75,.22,1) both;
+}
+.quest-reroll-dice span:last-child{animation-delay:.12s}
+.quest-reroll-scene strong{font-size:clamp(20px,5vw,25px);font-weight:900;color:#fff;letter-spacing:.01em}
+.quest-reroll-scene>span{font-size:14px;color:rgba(255,255,255,.68)}
+@keyframes quest-fullscreen-dice{
+  0%{transform:translate3d(0,34px,0) rotate(-35deg) scale(.55);opacity:0}
+  18%{transform:translate3d(-8px,-42px,0) rotate(115deg) scale(1.16);opacity:1}
+  38%{transform:translate3d(7px,15px,0) rotate(265deg) scale(.94)}
+  58%{transform:translate3d(-5px,-27px,0) rotate(405deg) scale(1.08)}
+  78%{transform:translate3d(3px,7px,0) rotate(525deg) scale(.98)}
+  100%{transform:translate3d(0,0,0) rotate(720deg) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .quest-reroll-dice span{animation:none!important}
+  .quest-reroll-scene{transition:none}
 }
