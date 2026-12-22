@@ -2202,3 +2202,8 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
     animation:none!important;
   }
 }
+
+/* Make the selected quest action clear and easy to tap. */
+#quest-accept-btn{width:100%;min-height:54px;margin-top:12px;padding:15px 18px;border:1px solid rgba(255,190,115,.62);border-radius:15px;background:linear-gradient(115deg,#d97727,#f29a42 55%,#c96820);color:#fff;font-size:14px;font-weight:850;letter-spacing:.01em;box-shadow:0 7px 22px rgba(220,112,35,.22),inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+#quest-accept-btn:not(:disabled):active{transform:scale(.985);filter:brightness(.96)}
+#quest-accept-btn:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
