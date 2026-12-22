@@ -897,7 +897,7 @@
       card.style.animationDelay = (index * 55) + 'ms';
       card.classList.add('quest-offer-burning');
     });
-    const totalDuration = 1120 + Math.max(0, cards.length - 1) * 55;
+    const totalDuration = 680 + Math.max(0, cards.length - 1) * 45;
     return new Promise(resolve => window.setTimeout(resolve, totalDuration));
   }
 
