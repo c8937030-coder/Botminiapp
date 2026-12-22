@@ -1340,7 +1340,12 @@ html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-g
 .quest-offer-card,.quest-active-card { padding:15px 16px; border:1px solid var(--stroke); border-radius:14px; background:var(--panel); }
 .quest-offer-card[role="button"] { cursor:pointer; transition:border-color .16s ease, box-shadow .16s ease; }
 .quest-offer-card[role="button"]:focus-visible,.quest-offer-card.is-selected { outline:none; border-color:var(--accent,#9b8cff); box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#9b8cff) 28%,transparent); }
-.quest-offer-extra { border-color:#8065be; background:linear-gradient(130deg,var(--panel2),var(--panel)); }
+.quest-offer-extra { position:relative; isolation:isolate; overflow:hidden; border:1px solid #e58a35; background:linear-gradient(115deg,rgba(92,43,17,.34),var(--panel) 42%,rgba(154,75,25,.22)); box-shadow:0 0 0 1px rgba(255,154,65,.16),0 0 16px rgba(239,126,42,.16),inset 0 0 22px rgba(255,145,55,.07); animation:quest-extra-glow 3.2s ease-in-out infinite; }
+.quest-offer-extra::before { content:""; position:absolute; z-index:-1; inset:-45% -70%; pointer-events:none; background:linear-gradient(105deg,transparent 38%,rgba(255,191,112,.09) 47%,rgba(255,220,170,.2) 50%,rgba(255,159,75,.09) 53%,transparent 62%); transform:translateX(-55%) rotate(8deg); animation:quest-extra-shimmer 5s ease-in-out infinite; }
+.quest-offer-extra .quest-offer-kind { color:#ffb36b; text-shadow:0 0 9px rgba(255,145,55,.35); }
+@keyframes quest-extra-glow { 0%,100% { border-color:#b96b32; box-shadow:0 0 0 1px rgba(255,154,65,.12),0 0 10px rgba(239,126,42,.12),inset 0 0 18px rgba(255,145,55,.05); } 50% { border-color:#ffad59; box-shadow:0 0 0 1px rgba(255,174,89,.3),0 0 22px rgba(239,126,42,.27),inset 0 0 25px rgba(255,145,55,.1); } }
+@keyframes quest-extra-shimmer { 0%,18% { transform:translateX(-65%) rotate(8deg); opacity:0; } 38% { opacity:1; } 68%,100% { transform:translateX(65%) rotate(8deg); opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .quest-offer-extra,.quest-offer-extra::before { animation:none; } }
 .quest-offer-head,.quest-active-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; }
 .quest-offer-kind { color:var(--purple); font-size:9px; font-weight:850; letter-spacing:.1em; }
 .quest-offer-difficulty { color:var(--muted); font-size:10px; }
