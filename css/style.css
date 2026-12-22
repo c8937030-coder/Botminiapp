@@ -2188,17 +2188,6 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
 .winter-garland .garland-bulb:nth-of-type(3n) .bulb-glass{animation-delay:-3.1s!important}
 @keyframes winter-bulb-soft-glow{from{opacity:.68}to{opacity:1}}
 
-.winter-decor-tree .tree-light-pair-a{
-  animation:tree-light-soft-a 7s ease-in-out infinite!important;
-  filter:none!important;
-}
-.winter-decor-tree .tree-light-pair-b{
-  animation:tree-light-soft-b 7s ease-in-out infinite!important;
-  filter:none!important;
-}
-@keyframes tree-light-soft-a{0%,100%{opacity:1}50%{opacity:.18}}
-@keyframes tree-light-soft-b{0%,100%{opacity:.18}50%{opacity:1}}
-
 @media(prefers-reduced-motion:reduce){
   .winter-garland .garland-bulb,.winter-garland .bulb-glass,
   .winter-decor-tree .tree-light-pair-a,.winter-decor-tree .tree-light-pair-b{
