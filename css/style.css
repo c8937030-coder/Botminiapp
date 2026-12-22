@@ -1783,7 +1783,7 @@ html,body{min-height:100%;height:auto}
 html[data-active-view="collection"] .winter-decor-snowman,
 html[data-active-view="participants"] .winter-decor-hat,
 html[data-active-view="profile"] .winter-decor-tree,
-html[data-active-view="stats"] .winter-decor-gifts{display:block},
+html[data-active-view="stats"] .winter-decor-gifts,
 html[data-active-view="settings"] .winter-decor-settings{display:block}
 html[data-active-view="collection"] .winter-decor-snowman{width:88px;left:3%}
 html[data-active-view="participants"] .winter-decor-hat{width:102px;left:50%;transform:translateX(-50%)}
