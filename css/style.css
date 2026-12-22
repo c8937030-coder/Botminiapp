@@ -2239,12 +2239,19 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
   animation:quest-fire-meet-centre 1.12s cubic-bezier(.25,.65,.35,1) both;
 }
 .quest-offer-card.quest-offer-burning::before{left:-16%;}
-.quest-offer-card.quest-offer-burning::after{right:-16%;transform:scaleX(-1);}
+.quest-offer-card.quest-offer-burning::after{right:-16%;background:\n    radial-gradient(ellipse at 92% 50%,rgba(75,190,255,.95) 0%,rgba(26,132,255,.62) 24%,transparent 66%),\n    radial-gradient(ellipse at 76% 22%,rgba(130,226,255,.8) 0%,transparent 35%),\n    radial-gradient(ellipse at 70% 76%,rgba(48,157,255,.78) 0%,transparent 42%),\n    radial-gradient(ellipse at 48% 50%,rgba(185,245,255,.9) 0%,rgba(54,164,255,.5) 25%,transparent 68%);animation-name:quest-fire-meet-centre-right;}
 @keyframes quest-card-burn-inward{
   0%,12%{opacity:1;filter:brightness(1) saturate(1)}
   38%{opacity:1;filter:brightness(1.35) saturate(1.45)}
   76%{opacity:.72;filter:brightness(1.65) saturate(1.6) blur(1px)}
   100%{opacity:0;filter:brightness(1.9) saturate(1.8) blur(5px)}
+}
+@keyframes quest-fire-meet-centre-right{
+  0%{opacity:0;transform:translateX(0) scaleX(.58) scaleY(.72)}
+  18%{opacity:1;transform:translateX(0) scaleX(.78) scaleY(1)}
+  70%{opacity:1;transform:translateX(-43%) scaleX(1.12) scaleY(1.08)}
+  88%{opacity:.82;transform:translateX(-67%) scaleX(.82) scaleY(1.12)}
+  100%{opacity:0;transform:translateX(-76%) scaleX(.48) scaleY(.9)}
 }
 @keyframes quest-fire-meet-centre{
   0%{opacity:0;transform:translateX(0) scaleX(.58) scaleY(.72)}
