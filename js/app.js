@@ -928,7 +928,7 @@
       const takeCard = document.querySelector('.quest-take-card');
       if (takeCard) takeCard.hidden = !questData.can_take_offers;
       const takeTitle = document.querySelector('.quest-take-card h3');
-      if (takeTitle) takeTitle.textContent = questData.can_accept ? 'Выбрать квест' : 'Выбрать квест';
+      if (takeTitle) takeTitle.textContent = questData.can_accept ? 'Выбрать квест' : (questData.access_mode === 'owner_preview' ? 'Предпросмотр заданий' : 'Квесты временно недоступны');
       renderQuestOffers(questData.offers,questData.dice_left);
       const getButton=document.getElementById('quest-get-offers-btn');
       const eventInfo=questData.event||{};
@@ -972,42 +972,6 @@
       if(status)status.textContent='';
     }catch(error){if(status)status.textContent=error.message||'Не удалось получить задания.';}
     finally{if(button)button.disabled=false;}
-  }
-
-  function showQuestRerollOverlay() {
-    let overlay = document.getElementById('quest-reroll-overlay');
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.id = 'quest-reroll-overlay';
-      overlay.className = 'quest-reroll-overlay';
-      overlay.setAttribute('role', 'status');
-      overlay.setAttribute('aria-live', 'polite');
-      document.body.appendChild(overlay);
-    }
-    const face = (value) => {
-      const patterns = {1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
-      return '<div class="quest-die"><div class="quest-die-cube">' +
-        ['front','back','right','left','top','bottom'].map((side,index) => {
-          const number = index === 0 ? value : ((value + index + 1) % 6) + 1;
-          return '<div class="quest-die-face '+side+'">'+patterns[number].map(p=>' <i class="pip p'+p+'"></i>').join('')+'</div>';
-        }).join('') + '</div></div>';
-    };
-    overlay.innerHTML = '<div class="quest-reroll-scene"><div class="quest-reroll-dice">'+face(5)+face(2)+'</div><strong>Переброска квестов</strong><span>Бросок решает, какие задания выпадут</span></div>';
-    overlay.hidden = false;
-    overlay.classList.remove('is-hiding', 'is-active');
-    void overlay.offsetWidth;
-    overlay.classList.add('is-active');
-    return overlay;
-  }
-
-  function hideQuestRerollOverlay(overlay) {
-    if (!overlay) return;
-    overlay.classList.remove('is-active');
-    overlay.classList.add('is-hiding');
-    window.setTimeout(() => {
-      overlay.classList.remove('is-hiding');
-      overlay.hidden = true;
-    }, 260);
   }
 
   async function rerollQuestOffers() {
@@ -1464,7 +1428,10 @@
         user_not_found: 'Пользователь не найден в базе AdminRatingBot.',
         profile_not_available: 'Профиль этого пользователя недоступен.'
       };
-      throw new Error(data.message || messages[data.error] || ('Ошибка API AdminRatingBot (' + response.status + ').'));
+      const errorMessage = data.error === 'quest_cooldown' && Number(data.remaining || 0) > 0
+        ? 'Подожди ещё ' + formatQuestCooldown(data.remaining) + ' до следующего квеста.'
+        : (data.message || messages[data.error] || ('Ошибка API AdminRatingBot (' + response.status + ').'));
+      throw new Error(errorMessage);
     }
     return data;
   }
