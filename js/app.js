@@ -895,7 +895,8 @@
       card.style.animationDelay = (index * 55) + 'ms';
       card.classList.add('quest-offer-burning');
     });
-    return new Promise(resolve => window.setTimeout(resolve, 760));
+    const totalDuration = 760 + Math.max(0, cards.length - 1) * 55;
+    return new Promise(resolve => window.setTimeout(resolve, totalDuration));
   }
 
   async function loadQuestData(force=false) {
