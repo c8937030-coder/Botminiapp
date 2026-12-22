@@ -802,7 +802,7 @@
     }
     const count = Number(diceLeft == null ? 3 : diceLeft);
     if (rerollButton) {
-      rerollButton.textContent = '🎲 Кубик · '+count;
+      rerollButton.innerHTML = '<span class="quest-dice-icons" aria-hidden="true"><span>🎲</span><span>🎲</span></span><span>Кубик · '+count+'</span>';
       rerollButton.disabled = !questData || !questData.event || !questData.event.started || questData.event.finished || !questData.draft_id || count <= 0 || !offers || !offers.length;
     }
     const acceptButton = document.getElementById('quest-accept-btn');
@@ -912,7 +912,7 @@
       questData.draft_id=data.draft_id;questData.offers=data.offers;questData.dice_left=data.dice_left;
       questData.can_accept=Boolean(data.can_accept);
       renderQuestOffers(data.offers,data.dice_left);
-      if(status)status.textContent='Задания готовы. Выбери одно, чтобы принять его.';
+      if(status)status.textContent='';
     }catch(error){if(status)status.textContent=error.message||'Не удалось получить задания.';}
     finally{if(button)button.disabled=false;}
   }
@@ -922,6 +922,7 @@
     const status=document.getElementById('quest-preview-note');
     if(!questData||!questData.draft_id||!button||button.disabled)return;
     button.disabled=true;
+    button.classList.add('is-rolling');
     if(status)status.textContent='Перебрасываем обычные квесты…';
     try{
       const data=await apiRequest('/api/questbot/miniapp/v2/offers/reroll',{
@@ -932,7 +933,10 @@
       renderQuestOffers(data.offers,data.dice_left);
       if(status)status.textContent='Предложения обновлены. Осталось кубиков: '+data.dice_left+'.';
     }catch(error){if(status)status.textContent=error.message||'Не удалось перебросить задания.';}
-    finally{renderQuestOffers(questData.offers,questData.dice_left);}
+    finally{
+      renderQuestOffers(questData.offers,questData.dice_left);
+      window.setTimeout(()=>button.classList.remove('is-rolling'),900);
+    }
   }
 
   async function acceptSelectedQuest() {
