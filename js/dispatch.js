@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261222-owner-role-fix-v5';
+    script.src = './js/app.js?v=20261222-extra-quest-orange-v1';
     document.body.appendChild(script);
   };
 
