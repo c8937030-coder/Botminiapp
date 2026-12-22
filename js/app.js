@@ -62,6 +62,8 @@
   let questData = null;
   let questDataLoading = false;
   let questDataReloadRequested = false;
+  let questSyncPollId = null;
+  let questSyncSignature = '';
   let questHistoryFilter = 'all';
   let selectedQuestOffer = null;
   let appInitialized = false;
@@ -899,6 +901,36 @@
     return new Promise(resolve => window.setTimeout(resolve, totalDuration));
   }
 
+  function questStateSignature(data) {
+    const pick = rows => (Array.isArray(rows) ? rows : []).map(item => [
+      Number(item.id || 0),
+      String(item.status || ''),
+      Number(item.visit_done || 0),
+      Number(item.proof_count || 0),
+      Boolean(item.chat_written),
+      Boolean(item.rules_written)
+    ]);
+    return JSON.stringify([pick(data && data.active_quests), pick(data && data.history)]);
+  }
+
+  async function pollQuestSync() {
+    if (!appInitialized || currentView !== 'quests' || document.visibilityState === 'hidden') return;
+    try {
+      const snapshot = await apiRequest('/api/questbot/miniapp/v2/data');
+      const signature = questStateSignature(snapshot);
+      if (questSyncSignature && signature !== questSyncSignature) {
+        loadQuestData(true);
+      }
+    } catch (_) {
+      // Background sync is silent; normal screen actions and resume refresh can retry.
+    }
+  }
+
+  function startQuestSyncPolling() {
+    if (questSyncPollId !== null) window.clearInterval(questSyncPollId);
+    questSyncPollId = window.setInterval(pollQuestSync, 30000);
+  }
+
   async function loadQuestData(force=false) {
     if (questDataLoading) {
       if (force) questDataReloadRequested = true;
@@ -927,6 +959,7 @@
           if (status) status.textContent = offerError.message || 'Не удалось подготовить предложения квестов.';
         }
       }
+      questSyncSignature = questStateSignature(questData);
       renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет',questData.access_mode === 'owner_preview' ? 'Здесь отображаются активные задания участников.' : 'Здесь отображаются твои активные задания.');
       renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
       const takeCard = document.querySelector('.quest-take-card');
@@ -1896,6 +1929,7 @@
       // requests do not compete for the single Apps Script bridge iframe.
       await loadServerAvatar().catch(() => {});
       appInitialized = true;
+      startQuestSyncPolling();
       if (currentView === 'stats' && !statsLoaded) loadStats();
       if (currentView === 'participants' && !participantsLoaded) loadParticipants();
       if (currentView === 'quests') loadQuestData();
