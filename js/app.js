@@ -61,6 +61,7 @@
   let profileReturnView = 'collection';
   let questData = null;
   let questDataLoading = false;
+  let questDataReloadRequested = false;
   let questHistoryFilter = 'all';
   let selectedQuestOffer = null;
   let appInitialized = false;
@@ -733,7 +734,7 @@
     }[ch]));
   }
 
-  function renderQuestOffers(offers, diceLeft) {
+  function renderQuestOffers(offers, diceLeft, animateIn = false) {
     const list = document.getElementById('quest-offer-list');
     const rerollButton = document.getElementById('quest-reroll-btn');
     if (!list) return;
@@ -747,7 +748,8 @@
     } else {
       offers.forEach((offer, index) => {
         const card = document.createElement('article');
-        card.className = 'quest-offer-card' + (offer.is_extra ? ' quest-offer-extra' : '');
+        card.className = 'quest-offer-card' + (offer.is_extra ? ' quest-offer-extra' : '') + (animateIn ? ' quest-offer-arriving' : '');
+        if (animateIn) card.style.animationDelay = (index * 95) + 'ms';
         const head = document.createElement('div');
         head.className = 'quest-offer-head';
         const kind = document.createElement('span');
@@ -874,20 +876,59 @@
     });
   }
 
+  function formatQuestCooldown(seconds) {
+    const total = Math.max(0, Math.ceil(Number(seconds || 0)));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const secs = total % 60;
+    if (hours) return hours + ' ч ' + minutes + ' мин';
+    if (minutes) return minutes + ' мин';
+    return secs + ' сек';
+  }
+
+  function animateQuestCardsOut() {
+    const list = document.getElementById('quest-offer-list');
+    if (!list) return Promise.resolve();
+    const cards = Array.from(list.querySelectorAll('.quest-offer-card'));
+    if (!cards.length) return Promise.resolve();
+    cards.forEach((card, index) => {
+      card.style.animationDelay = (index * 55) + 'ms';
+      card.classList.add('quest-offer-burning');
+    });
+    return new Promise(resolve => window.setTimeout(resolve, 760));
+  }
+
   async function loadQuestData(force=false) {
-    if (questDataLoading) return;
+    if (questDataLoading) {
+      if (force) questDataReloadRequested = true;
+      return null;
+    }
     questDataLoading=true;
     const status=document.getElementById('quest-preview-note');
     const list=document.getElementById('quest-current-list');
     if(status) status.textContent='Загружаем общие данные квестов…';
     try{
       questData=await apiRequest('/api/questbot/miniapp/v2/data');
+      // If the participant has never used /quest, create the first offer draft automatically.
+      if (questData.access_mode === 'participant' && !questData.draft_id &&
+          (!Array.isArray(questData.offers) || !questData.offers.length) &&
+          Number(questData.cooldown_remaining || 0) <= 0 && questData.event && questData.event.started && !questData.event.finished) {
+        try {
+          const generated = await apiRequest('/api/questbot/miniapp/v2/offers/create', {method:'POST', body:'{}'});
+          questData.draft_id = generated.draft_id;
+          questData.offers = generated.offers;
+          questData.dice_left = generated.dice_left;
+          questData.can_accept = Boolean(generated.can_accept);
+        } catch (offerError) {
+          if (status) status.textContent = offerError.message || 'Не удалось подготовить предложения квестов.';
+        }
+      }
       renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет',questData.access_mode === 'owner_preview' ? 'Здесь отображаются активные задания участников.' : 'Здесь отображаются твои активные задания.');
       renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
       const takeCard = document.querySelector('.quest-take-card');
       if (takeCard) takeCard.hidden = !questData.can_take_offers;
       const takeTitle = document.querySelector('.quest-take-card h3');
-      if (takeTitle) takeTitle.textContent = questData.can_accept ? 'Выбрать квест' : 'Предпросмотр заданий';
+      if (takeTitle) takeTitle.textContent = questData.can_accept ? 'Выбрать квест' : 'Выбрать квест';
       renderQuestOffers(questData.offers,questData.dice_left);
       const getButton=document.getElementById('quest-get-offers-btn');
       const eventInfo=questData.event||{};
@@ -900,13 +941,21 @@
         ? 'Сезон завершён. Новые квесты больше не выдаются.'
         : (!eventInfo.started
           ? 'Новые задания станут доступны после начала сезона.'
-          : (questData.access_mode === 'owner_preview' ? '' : 'Выбери задание из списка или обнови предложения кубиками.'));
+          : (Number(questData.cooldown_remaining || 0) > 0
+            ? '⏳ До следующего квеста: ' + formatQuestCooldown(questData.cooldown_remaining) + '.'
+            : (questData.access_mode === 'owner_preview' ? '' : 'Выбери задание из списка или обнови предложения кубиками.')));
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
       if(list){list.replaceChildren();const e=document.createElement('div');e.className='quest-empty';e.textContent='Нет соединения с сервером.';list.appendChild(e);}
       return null;
-    }finally{questDataLoading=false;}
+    }finally{
+      questDataLoading=false;
+      if (questDataReloadRequested) {
+        questDataReloadRequested=false;
+        loadQuestData(true);
+      }
+    }
   }
 
   async function createQuestOffers() {
@@ -966,22 +1015,23 @@
     const status=document.getElementById('quest-preview-note');
     if(!questData||!questData.draft_id||!button||button.disabled)return;
     button.disabled=true;
-    const animationStartedAt=Date.now();
-    const overlay=showQuestRerollOverlay();
-    if(status)status.textContent='Перебрасываем обычные квесты…';
+    if(status)status.textContent='Старые карточки исчезают…';
+    const burnPromise=animateQuestCardsOut();
     try{
       const data=await apiRequest('/api/questbot/miniapp/v2/offers/reroll',{
         method:'POST',body:JSON.stringify({draft_id:questData.draft_id})
       });
+      await burnPromise;
       questData.offers=data.offers;questData.dice_left=data.dice_left;
       selectedQuestOffer=null;
-      renderQuestOffers(data.offers,data.dice_left);
-      if(status)status.textContent='Предложения обновлены. Осталось кубиков: '+data.dice_left+'.';
-    }catch(error){if(status)status.textContent=error.message||'Не удалось перебросить задания.';}
-    finally{
-      renderQuestOffers(questData.offers,questData.dice_left);
-      const remaining=Math.max(0,2450-(Date.now()-animationStartedAt));
-      window.setTimeout(()=>hideQuestRerollOverlay(overlay),remaining);
+      renderQuestOffers(data.offers,data.dice_left,true);
+      if(status)status.textContent='Новые задания готовы. Осталось кубиков: '+data.dice_left+'.';
+    }catch(error){
+      await burnPromise;
+      renderQuestOffers(questData.offers,questData.dice_left,true);
+      if(status)status.textContent=error.message||'Не удалось перебросить задания.';
+    }finally{
+      button.disabled=false;
     }
   }
 
