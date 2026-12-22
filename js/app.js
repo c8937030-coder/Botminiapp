@@ -169,7 +169,7 @@
   }
 
   async function loadOwnerQuestBotProfilePage() {
-    if (!ownerProfilePage || !telegramUser || String(telegramUser.id) !== '8318167529' || ownerProfileLoading) return;
+    if (!ownerProfilePage || !telegramUser || ownerProfileLoading) return;
     ownerProfileLoading = true;
     const statusNode = document.getElementById('owner-page-status');
     if (statusNode && !ownerProfileLoaded) statusNode.textContent = 'Загружаем данные профиля…';
@@ -185,7 +185,7 @@
     setValue('owner-page-name', telegramName);
     setValue('owner-page-username', telegramUsername ? '@' + telegramUsername : 'Ник не указан');
     setValue('owner-page-id', telegramUser.id || '—');
-    setValue('owner-page-role', 'Владелец');
+    setValue('owner-page-role', String(telegramUser.id) === '8318167529' ? 'Владелец' : 'Участник');
 
     const avatar = document.getElementById('owner-page-avatar');
     const headerAvatar = document.getElementById('profile-avatar');
@@ -891,8 +891,8 @@
       if(status) status.textContent=eventInfo.finished
         ? 'Сезон завершён. Новые квесты больше не выдаются.'
         : (!eventInfo.started
-          ? 'Сезон ещё не начался. Выдача откроется одновременно с командой /q и /quest.'
-          : (questData.preview_note || 'Список заданий и кубики синхронизированы с /q и /quest.'));
+          ? 'Новые задания станут доступны после начала сезона.'
+          : (questData.preview_note || 'Выбери задание из списка или обнови предложения кубиками.'));
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
@@ -912,7 +912,7 @@
       questData.draft_id=data.draft_id;questData.offers=data.offers;questData.dice_left=data.dice_left;
       questData.can_accept=Boolean(data.can_accept);
       renderQuestOffers(data.offers,data.dice_left);
-      if(status)status.textContent='Черновик сохранён в общей базе. Команды /q и /quest увидят тот же список для этого пользователя.';
+      if(status)status.textContent='Задания готовы. Выбери одно, чтобы принять его.';
     }catch(error){if(status)status.textContent=error.message||'Не удалось получить задания.';}
     finally{if(button)button.disabled=false;}
   }
@@ -930,7 +930,7 @@
       questData.offers=data.offers;questData.dice_left=data.dice_left;
       selectedQuestOffer=null;
       renderQuestOffers(data.offers,data.dice_left);
-      if(status)status.textContent='Готово. Остаток кубиков общий с командой /q: '+data.dice_left+'. Экстра-квесты сохранены.';
+      if(status)status.textContent='Предложения обновлены. Осталось кубиков: '+data.dice_left+'.';
     }catch(error){if(status)status.textContent=error.message||'Не удалось перебросить задания.';}
     finally{renderQuestOffers(questData.offers,questData.dice_left);}
   }
@@ -1682,14 +1682,14 @@
 
     const badges = currentData.badges;
     const isBotOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
-    const countable = isBotOwner ? badges : badges.filter(badge => !badge.is_past && !badge.secret &&
+    const countable = badges.filter(badge => !badge.is_past && !badge.secret &&
       (!new Set(['black_mage','hate_you','not_on_my_watch']).has(badge.code) || Boolean(currentData.curses_update_enabled)));
     const earnedCount = countable.filter(badge => badge.owned).length;
-    ui.count.textContent = earnedCount + ' / ' + countable.length + ' получено';
+    ui.count.textContent = (countable.length ? Math.round(earnedCount / countable.length * 100) : 0) + '% собрано';
 
     for (const category of currentData.categories) {
       const groupBadges = category.badges.filter(badge =>
-        (!badge.is_past || badge.owned || isBotOwner) && (!badge.secret || badge.owned || isBotOwner) &&
+        !badge.is_past && (!badge.secret || badge.owned || isBotOwner) &&
         (isBotOwner || Boolean(currentData.curses_update_enabled) || !['black_mage','hate_you','not_on_my_watch'].includes(badge.code))
       );
       if (!groupBadges.length) continue;
@@ -1713,7 +1713,7 @@
 
       const count = document.createElement('span');
       count.className = 'category-count';
-      count.textContent = groupBadges.filter(badge => badge.owned).length + ' / ' + groupBadges.length;
+      count.textContent = (groupBadges.length ? Math.round(groupBadges.filter(badge => badge.owned).length / groupBadges.length * 100) : 0) + '%';
 
       head.append(title, line, count);
 
