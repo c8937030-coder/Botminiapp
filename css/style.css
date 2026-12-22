@@ -1366,6 +1366,10 @@ html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-g
   .owner-profile-identity h3 { font-size:20px; }
   .owner-profile-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .owner-profile-metric { padding:13px; }
+  .owner-profile-metric:last-child { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px; row-gap:3px; }
+  .owner-profile-metric:last-child span { margin:0; }
+  .owner-profile-metric:last-child strong { grid-column:2; grid-row:1 / span 2; }
+  .owner-profile-metric:last-child small { margin:0; }
   .owner-profile-metric strong { font-size:22px; }
   .owner-profile-metric-primary strong { font-size:26px; }
   .owner-page-active-art { width:50px; height:50px; flex-basis:50px; }
