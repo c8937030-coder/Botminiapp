@@ -917,12 +917,40 @@
     finally{if(button)button.disabled=false;}
   }
 
+  function showQuestRerollOverlay() {
+    let overlay = document.getElementById('quest-reroll-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'quest-reroll-overlay';
+      overlay.className = 'quest-reroll-overlay';
+      overlay.setAttribute('role', 'status');
+      overlay.setAttribute('aria-live', 'polite');
+      overlay.innerHTML = '<div class="quest-reroll-scene"><div class="quest-reroll-dice"><span>🎲</span><span>🎲</span></div><strong>Переброска квестов</strong><span>Кубики решают твою судьбу…</span></div>';
+      document.body.appendChild(overlay);
+    }
+    overlay.classList.remove('is-active');
+    void overlay.offsetWidth;
+    overlay.classList.add('is-active');
+    return overlay;
+  }
+
+  function hideQuestRerollOverlay(overlay) {
+    if (!overlay) return;
+    overlay.classList.remove('is-active');
+    overlay.classList.add('is-hiding');
+    window.setTimeout(() => {
+      overlay.classList.remove('is-hiding');
+      overlay.hidden = true;
+    }, 260);
+  }
+
   async function rerollQuestOffers() {
     const button=document.getElementById('quest-reroll-btn');
     const status=document.getElementById('quest-preview-note');
     if(!questData||!questData.draft_id||!button||button.disabled)return;
     button.disabled=true;
-    button.classList.add('is-rolling');
+    const animationStartedAt=Date.now();
+    const overlay=showQuestRerollOverlay();
     if(status)status.textContent='Перебрасываем обычные квесты…';
     try{
       const data=await apiRequest('/api/questbot/miniapp/v2/offers/reroll',{
@@ -935,7 +963,8 @@
     }catch(error){if(status)status.textContent=error.message||'Не удалось перебросить задания.';}
     finally{
       renderQuestOffers(questData.offers,questData.dice_left);
-      window.setTimeout(()=>button.classList.remove('is-rolling'),900);
+      const remaining=Math.max(0,1550-(Date.now()-animationStartedAt));
+      window.setTimeout(()=>hideQuestRerollOverlay(overlay),remaining);
     }
   }
 
@@ -1708,13 +1737,7 @@
       const line = document.createElement('div');
       line.className = 'category-line';
 
-      const count = document.createElement('span');
-      count.className = 'category-count';
-      const groupEarned = groupBadges.filter(badge => badge.owned).length;
-      const groupPercent = groupBadges.length ? Math.round(groupEarned / groupBadges.length * 100) : 0;
-      count.textContent = `${groupEarned}/${groupBadges.length} · ${groupPercent}%`;
-
-      head.append(title, line, count);
+      head.append(title, line);
 
       const grid = document.createElement('div');
       grid.className = 'badge-grid';
