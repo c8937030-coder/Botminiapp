@@ -1872,6 +1872,7 @@
       appInitialized = true;
       if (currentView === 'stats' && !statsLoaded) loadStats();
       if (currentView === 'participants' && !participantsLoaded) loadParticipants();
+      if (currentView === 'quests') loadQuestData();
       
     } catch (error) {
       ui.categories.classList.remove('is-loading');
