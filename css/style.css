@@ -2220,58 +2220,29 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
 
 
 
-/* Quest reroll: soft fire sweeps in from both edges, meets in the centre, then fades. */
+/* Quest reroll: the card itself collapses into the centre. Keep it lightweight. */
 .quest-offer-card.quest-offer-burning{
-  position:relative;isolation:isolate;overflow:hidden;pointer-events:none;
-  animation:quest-card-burn-inward 1.12s cubic-bezier(.35,.05,.65,.95) both;
+  position:relative;overflow:hidden;pointer-events:none;
+  transform-origin:50% 50%;
+  animation:quest-card-destroy 680ms cubic-bezier(.55,.02,.8,.35) both;
 }
-.quest-offer-card.quest-offer-burning::before,
-.quest-offer-card.quest-offer-burning::after{
-  content:"";position:absolute;z-index:3;top:-24%;bottom:-24%;width:58%;
-  pointer-events:none;opacity:0;mix-blend-mode:screen;
-  border-radius:48%;
-  background:
-    radial-gradient(ellipse at 8% 50%,rgba(75,190,255,.95) 0%,rgba(26,132,255,.62) 24%,transparent 66%),
-    radial-gradient(ellipse at 24% 22%,rgba(130,226,255,.8) 0%,transparent 35%),
-    radial-gradient(ellipse at 30% 76%,rgba(48,157,255,.78) 0%,transparent 42%),
-    radial-gradient(ellipse at 52% 50%,rgba(185,245,255,.9) 0%,rgba(54,164,255,.5) 25%,transparent 68%);
-  filter:blur(8px) drop-shadow(0 0 12px rgba(37,156,255,.8));
-  animation:quest-fire-meet-centre 1.12s cubic-bezier(.25,.65,.35,1) both;
-}
-.quest-offer-card.quest-offer-burning::before{left:-16%;}
-.quest-offer-card.quest-offer-burning::after{right:-16%;background:\n    radial-gradient(ellipse at 92% 50%,rgba(75,190,255,.95) 0%,rgba(26,132,255,.62) 24%,transparent 66%),\n    radial-gradient(ellipse at 76% 22%,rgba(130,226,255,.8) 0%,transparent 35%),\n    radial-gradient(ellipse at 70% 76%,rgba(48,157,255,.78) 0%,transparent 42%),\n    radial-gradient(ellipse at 48% 50%,rgba(185,245,255,.9) 0%,rgba(54,164,255,.5) 25%,transparent 68%);animation-name:quest-fire-meet-centre-right;}
-@keyframes quest-card-burn-inward{
-  0%,12%{opacity:1;filter:brightness(1) saturate(1)}
-  38%{opacity:1;filter:brightness(1.35) saturate(1.45)}
-  76%{opacity:.72;filter:brightness(1.65) saturate(1.6) blur(1px)}
-  100%{opacity:0;filter:brightness(1.9) saturate(1.8) blur(5px)}
-}
-@keyframes quest-fire-meet-centre-right{
-  0%{opacity:0;transform:translateX(0) scaleX(.58) scaleY(.72)}
-  18%{opacity:1;transform:translateX(0) scaleX(.78) scaleY(1)}
-  70%{opacity:1;transform:translateX(-43%) scaleX(1.12) scaleY(1.08)}
-  88%{opacity:.82;transform:translateX(-67%) scaleX(.82) scaleY(1.12)}
-  100%{opacity:0;transform:translateX(-76%) scaleX(.48) scaleY(.9)}
-}
-@keyframes quest-fire-meet-centre{
-  0%{opacity:0;transform:translateX(0) scaleX(.58) scaleY(.72)}
-  18%{opacity:1;transform:translateX(0) scaleX(.78) scaleY(1)}
-  70%{opacity:1;transform:translateX(43%) scaleX(1.12) scaleY(1.08)}
-  88%{opacity:.82;transform:translateX(67%) scaleX(.82) scaleY(1.12)}
-  100%{opacity:0;transform:translateX(76%) scaleX(.48) scaleY(.9)}
+@keyframes quest-card-destroy{
+  0%{opacity:1;transform:scaleX(1) scaleY(1)}
+  32%{opacity:1;transform:scaleX(.88) scaleY(.98)}
+  72%{opacity:.72;transform:scaleX(.38) scaleY(.88)}
+  100%{opacity:0;transform:scaleX(.015) scaleY(.72)}
 }
 .quest-offer-card.quest-offer-arriving{
-  animation:quest-card-materialize .52s cubic-bezier(.16,.78,.22,1) both;
+  animation:quest-card-materialize .42s cubic-bezier(.16,.78,.22,1) both;
 }
 @keyframes quest-card-materialize{
-  0%{opacity:0;transform:translateY(17px) scale(.965);filter:blur(5px) brightness(1.8)}
-  65%{opacity:1;transform:translateY(-2px) scale(1.008);filter:blur(0) brightness(1.12)}
-  100%{opacity:1;transform:translateY(0) scale(1);filter:none}
+  0%{opacity:0;transform:translateY(10px) scale(.97)}
+  70%{opacity:1;transform:translateY(-1px) scale(1.006)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){
   .quest-offer-card.quest-offer-burning,
-  .quest-offer-card.quest-offer-burning::before,
-  .quest-offer-card.quest-offer-burning::after,
   .quest-offer-card.quest-offer-arriving{animation:none!important}
   .quest-offer-card.quest-offer-burning{opacity:0}
+}
 }
