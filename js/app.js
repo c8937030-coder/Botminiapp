@@ -919,6 +919,7 @@
           questData.offers = generated.offers;
           questData.dice_left = generated.dice_left;
           questData.can_accept = Boolean(generated.can_accept);
+          questData.cooldown_remaining = Number(generated.cooldown_remaining || 0);
         } catch (offerError) {
           if (status) status.textContent = offerError.message || 'Не удалось подготовить предложения квестов.';
         }
@@ -968,8 +969,11 @@
       if(!questData)questData={};
       questData.draft_id=data.draft_id;questData.offers=data.offers;questData.dice_left=data.dice_left;
       questData.can_accept=Boolean(data.can_accept);
+      questData.cooldown_remaining=Number(data.cooldown_remaining || 0);
       renderQuestOffers(data.offers,data.dice_left);
-      if(status)status.textContent='';
+      if(status)status.textContent=questData.cooldown_remaining>0
+        ? '⏳ До следующего квеста: '+formatQuestCooldown(questData.cooldown_remaining)+'.'
+        : '';
     }catch(error){if(status)status.textContent=error.message||'Не удалось получить задания.';}
     finally{if(button)button.disabled=false;}
   }
@@ -987,9 +991,13 @@
       });
       await burnPromise;
       questData.offers=data.offers;questData.dice_left=data.dice_left;
+      questData.can_accept=Boolean(data.can_accept);
+      questData.cooldown_remaining=Number(data.cooldown_remaining || 0);
       selectedQuestOffer=null;
       renderQuestOffers(data.offers,data.dice_left,true);
-      if(status)status.textContent='Новые задания готовы. Осталось кубиков: '+data.dice_left+'.';
+      if(status)status.textContent=questData.cooldown_remaining>0
+        ? '⏳ До следующего квеста: '+formatQuestCooldown(questData.cooldown_remaining)+'.'
+        : 'Новые задания готовы. Осталось кубиков: '+data.dice_left+'.';
     }catch(error){
       await burnPromise;
       renderQuestOffers(questData.offers,questData.dice_left,true);
