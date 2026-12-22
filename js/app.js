@@ -254,7 +254,7 @@
   }
 
   async function openProfile(targetId, trigger, fallbackPerson) {
-    if (String(targetId) === '8318167529' && String(currentUserKey) === '8318167529') {
+    if (String(targetId) === String(currentUserKey)) {
       switchView(currentView === 'profile' ? profileReturnView : 'profile');
       return;
     }
@@ -543,7 +543,7 @@
   function switchView(view) {
     const isOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
     if (view === 'quests' && (!ownerQuestsTab || ownerQuestsTab.hidden)) view = 'collection';
-    if (view === 'profile' && !isOwner) view = 'collection';
+    
     if (view === 'profile' && currentView !== 'profile') profileReturnView = currentView;
     currentView = view;
     document.documentElement.dataset.activeView = view;
@@ -892,7 +892,7 @@
         ? 'Сезон завершён. Новые квесты больше не выдаются.'
         : (!eventInfo.started
           ? 'Новые задания станут доступны после начала сезона.'
-          : (questData.preview_note || 'Выбери задание из списка или обнови предложения кубиками.'));
+          : (questData.access_mode === 'owner_preview' ? 'Предпросмотр заданий. Принять квест с этого аккаунта нельзя.' : 'Выбери задание из списка или обнови предложения кубиками.'));
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
@@ -1057,20 +1057,12 @@
     ownProfileAvatar.setAttribute('aria-label', 'Открыть свой профиль');
     ownProfileAvatar.addEventListener('click', () => {
       if (!telegramUser || !telegramUser.id) return;
-      if (String(telegramUser.id) === '8318167529') {
-        switchView(currentView === 'profile' ? profileReturnView : 'profile');
-      } else {
-        openProfile(telegramUser.id, ownProfileAvatar);
-      }
+      switchView(currentView === 'profile' ? profileReturnView : 'profile');
     });
     ownProfileAvatar.addEventListener('keydown', event => {
       if ((event.key === 'Enter' || event.key === ' ') && telegramUser && telegramUser.id) {
         event.preventDefault();
-        if (String(telegramUser.id) === '8318167529') {
-          switchView(currentView === 'profile' ? profileReturnView : 'profile');
-        } else {
-          openProfile(telegramUser.id, ownProfileAvatar);
-        }
+        switchView(currentView === 'profile' ? profileReturnView : 'profile');
       }
     });
   }
