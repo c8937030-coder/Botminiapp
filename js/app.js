@@ -804,7 +804,7 @@
     }
     const count = Number(diceLeft == null ? 3 : diceLeft);
     if (rerollButton) {
-      rerollButton.innerHTML = '<span class="quest-dice-icons" aria-hidden="true"><span>🎲</span><span>🎲</span></span><span>Кубик · '+count+'</span>';
+      rerollButton.innerHTML = '<span class="quest-dice-icons" aria-hidden="true"><span>🎲</span></span><span>Кубик · '+count+'</span>';
       rerollButton.disabled = !questData || !questData.event || !questData.event.started || questData.event.finished || !questData.draft_id || count <= 0 || !offers || !offers.length;
     }
     const acceptButton = document.getElementById('quest-accept-btn');
