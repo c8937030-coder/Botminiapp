@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261222-extra-quest-orange-v1';
+    script.src = './js/app.js?v=20261222-quest-auto-offers-owner-v2';
     document.body.appendChild(script);
   };
 
