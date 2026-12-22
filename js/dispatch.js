@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261223-quest-card-collapse-lightweight-v4';
+    script.src = './js/app.js?v=20261223-quest-card-collapse-lightweight-v4-quest-tab-cache';
     document.body.appendChild(script);
   };
 
