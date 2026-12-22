@@ -275,7 +275,7 @@
     statsProfileBadge.hidden = true;
     const initialBadgeName = document.getElementById('stats-profile-badge-name');
     if (initialBadgeName) { initialBadgeName.textContent = ''; initialBadgeName.hidden = true; }
-    ['profile-invited','profile-joins','profile-points','record-best-points','record-best-invites','record-best-joins','record-today-points','record-today-invites','record-today-joins'].forEach(id => {
+    ['record-best-points','record-best-invites','record-best-joins','record-today-points','record-today-invites','record-today-joins'].forEach(id => {
       const node = document.getElementById(id);
       if (node) node.textContent = '—';
     });
@@ -321,9 +321,6 @@
         statsProfileBadge.removeAttribute('src');
       }
       const values = {
-        'profile-invited': profile.invited,
-        'profile-joins': profile.joins,
-        'profile-points': profile.points,
         'record-best-points': profile.records && profile.records.best_points,
         'record-best-invites': profile.records && profile.records.best_invites,
         'record-best-joins': profile.records && profile.records.best_joins,
