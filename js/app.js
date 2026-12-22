@@ -928,7 +928,8 @@
       overlay.innerHTML = '<div class="quest-reroll-scene"><div class="quest-reroll-dice"><span>🎲</span><span>🎲</span></div><strong>Переброска квестов</strong><span>Кубики решают твою судьбу…</span></div>';
       document.body.appendChild(overlay);
     }
-    overlay.classList.remove('is-active');
+    overlay.hidden = false;
+    overlay.classList.remove('is-hiding', 'is-active');
     void overlay.offsetWidth;
     overlay.classList.add('is-active');
     return overlay;
