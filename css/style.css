@@ -2238,3 +2238,68 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
   .quest-reroll-dice span{animation:none!important}
   .quest-reroll-scene{transition:none}
 }
+
+
+/* Mobile owner profile: points stand alone; quest outcomes share the next row. */
+@media(max-width:600px){
+  .owner-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .owner-profile-metric-primary{grid-column:1/-1;}
+  .owner-profile-metric:last-child{grid-column:auto;display:block;}
+  .owner-profile-metric:last-child span{margin-bottom:9px;}
+  .owner-profile-metric:last-child strong{display:block;grid-column:auto;grid-row:auto;}
+  .owner-profile-metric:last-child small{margin-top:7px;}
+}
+
+/* Identify whose past quests are shown in the owner's global history. */
+.quest-active-owner{display:block;margin:7px 0 0;color:var(--muted);font-size:10px}
+
+/* 3D dice: roll, tumble, collide and settle on a face. */
+.quest-reroll-overlay{background:radial-gradient(ellipse at 50% 42%,rgba(49,43,101,.48),rgba(5,7,16,.94) 68%);backdrop-filter:blur(16px)}
+.quest-reroll-scene{width:min(100%,480px);padding:34px 22px 30px;border-radius:30px;background:linear-gradient(155deg,rgba(35,34,65,.98),rgba(12,16,31,.98));border-color:rgba(185,173,255,.25);box-shadow:0 28px 100px rgba(0,0,0,.62),0 0 70px rgba(112,95,255,.22)}
+.quest-reroll-dice{gap:34px;min-height:170px;perspective:900px;align-items:center}
+.quest-die{width:88px;height:88px;perspective:900px;filter:drop-shadow(0 20px 14px rgba(0,0,0,.45))}
+.quest-die-cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:quest-die-tumble-a 2.25s cubic-bezier(.16,.78,.2,1) both}
+.quest-die:nth-child(2) .quest-die-cube{animation-name:quest-die-tumble-b;animation-delay:.1s}
+.quest-die-face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:12px;border:1px solid #fff;background:linear-gradient(145deg,#fff,#dcd9f2);border-radius:16px;box-shadow:inset 0 2px 5px #fff, inset 0 -5px 10px rgba(70,60,130,.14);backface-visibility:hidden}
+.quest-die-face.front{transform:translateZ(44px)}
+.quest-die-face.back{transform:rotateY(180deg) translateZ(44px)}
+.quest-die-face.right{transform:rotateY(90deg) translateZ(44px)}
+.quest-die-face.left{transform:rotateY(-90deg) translateZ(44px)}
+.quest-die-face.top{transform:rotateX(90deg) translateZ(44px)}
+.quest-die-face.bottom{transform:rotateX(-90deg) translateZ(44px)}
+.quest-die-face .pip{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b4a7ff,#6754c7 72%);box-shadow:inset 0 1px 2px rgba(255,255,255,.45),0 1px 2px rgba(35,25,90,.25)}
+.quest-die-face .p1{grid-area:1/1}.quest-die-face .p2{grid-area:1/2}.quest-die-face .p3{grid-area:1/3}
+.quest-die-face .p4{grid-area:2/1}.quest-die-face .p5{grid-area:2/2}.quest-die-face .p6{grid-area:2/3}
+.quest-die-face .p7{grid-area:3/1}.quest-die-face .p8{grid-area:3/2}.quest-die-face .p9{grid-area:3/3}
+.quest-reroll-scene strong{font-size:clamp(21px,5vw,27px);letter-spacing:-.02em}
+.quest-reroll-scene>span{font-size:13px;color:rgba(226,222,255,.72)}
+@keyframes quest-die-tumble-a{
+  0%{transform:translate3d(-35px,-45px,0) rotateX(-25deg) rotateY(25deg) rotateZ(-20deg) scale(.72)}
+  18%{transform:translate3d(12px,-85px,0) rotateX(210deg) rotateY(165deg) rotateZ(85deg) scale(1.12)}
+  39%{transform:translate3d(-7px,15px,0) rotateX(420deg) rotateY(390deg) rotateZ(190deg) scale(.96)}
+  61%{transform:translate3d(5px,-28px,0) rotateX(570deg) rotateY(590deg) rotateZ(285deg) scale(1.04)}
+  82%{transform:translate3d(0,7px,0) rotateX(690deg) rotateY(680deg) rotateZ(350deg) scale(1)}
+  100%{transform:translate3d(0,0,0) rotateX(720deg) rotateY(720deg) rotateZ(360deg) scale(1)}
+}
+@keyframes quest-die-tumble-b{
+  0%{transform:translate3d(35px,-35px,0) rotateX(20deg) rotateY(-30deg) rotateZ(18deg) scale(.72)}
+  18%{transform:translate3d(-10px,-95px,0) rotateX(-190deg) rotateY(-205deg) rotateZ(-100deg) scale(1.12)}
+  39%{transform:translate3d(8px,18px,0) rotateX(-410deg) rotateY(-430deg) rotateZ(-205deg) scale(.96)}
+  61%{transform:translate3d(-5px,-25px,0) rotateX(-560deg) rotateY(-610deg) rotateZ(-300deg) scale(1.04)}
+  82%{transform:translate3d(0,7px,0) rotateX(-680deg) rotateY(-700deg) rotateZ(-350deg) scale(1)}
+  100%{transform:translate3d(0,0,0) rotateX(-720deg) rotateY(-720deg) rotateZ(-360deg) scale(1)}
+}
+@media(max-width:430px){
+  .quest-reroll-dice{gap:24px;min-height:150px}
+  .quest-die{width:72px;height:72px}
+  .quest-die-face{padding:10px;border-radius:13px}
+  .quest-die-face.front{transform:translateZ(36px)}
+  .quest-die-face.back{transform:rotateY(180deg) translateZ(36px)}
+  .quest-die-face.right{transform:rotateY(90deg) translateZ(36px)}
+  .quest-die-face.left{transform:rotateY(-90deg) translateZ(36px)}
+  .quest-die-face.top{transform:rotateX(90deg) translateZ(36px)}
+  .quest-die-face.bottom{transform:rotateX(-90deg) translateZ(36px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .quest-die-cube{animation:none!important;transform:rotateX(20deg) rotateY(25deg)}
+}
