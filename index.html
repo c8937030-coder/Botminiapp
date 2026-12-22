@@ -308,39 +308,41 @@
   <circle cx="30" cy="53" r="2.35" fill="#df5963" stroke="#a93643" stroke-width=".55"/>
 </svg>
       <svg class="winter-decor winter-decor-settings" viewBox="0 0 120 112" focusable="false" aria-hidden="true">
-        <ellipse cx="60" cy="105" rx="43" ry="5" fill="#b9c9df" opacity=".55"/>
-        <!-- antlers in side profile -->
-        <g fill="none" stroke="#805332" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M75 36Q72 22 68 12M71 24L60 19M70 19L77 8M77 29L88 20"/>
-          <path d="M82 38Q87 26 91 19" stroke="#a9784b" stroke-width="3.5" opacity=".75"/>
+        <defs>
+          <linearGradient id="deerCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8875e"/><stop offset=".52" stop-color="#93613f"/><stop offset="1" stop-color="#68442f"/></linearGradient>
+          <linearGradient id="deerNeck" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c49368"/><stop offset="1" stop-color="#805338"/></linearGradient>
+          <linearGradient id="deerAntler" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5c4a4"/><stop offset="1" stop-color="#8d765b"/></linearGradient>
+        </defs>
+        <ellipse cx="59" cy="105" rx="39" ry="4" fill="#b9c9df" opacity=".42"/>
+        <!-- natural branching antlers -->
+        <g fill="none" stroke="url(#deerAntler)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M78 34Q77 24 74 17M76 25L68 19M75 21L80 12M78 29L86 22M84 35Q87 26 91 20M89 25L96 19M90 28L98 29"/>
         </g>
-        <!-- tail and body -->
-        <path d="M29 70Q17 62 15 70Q17 79 30 78Z" fill="#e9d4b8" stroke="#75472e" stroke-width="1.8"/>
-        <ellipse cx="54" cy="79" rx="29" ry="17" fill="#a96b3e" stroke="#75472e" stroke-width="2"/>
-        <path d="M39 82Q54 91 70 82Q67 96 53 96Q42 94 39 82Z" fill="#e9c69c"/>
         <!-- far legs -->
-        <path d="M39 88L37 101M65 88L67 101" stroke="#75472e" stroke-width="5" stroke-linecap="round"/>
-        <!-- neck -->
-        <path d="M67 75Q70 58 76 48L91 53Q86 68 82 84Z" fill="#ad7042" stroke="#75472e" stroke-width="2"/>
+        <path d="M39 82Q38 91 37 101L40 102L43 88M65 83Q67 91 68 101L71 102L72 88" fill="#795137" stroke="#573a2b" stroke-width="1.2"/>
+        <!-- body and rump -->
+        <path d="M25 67Q31 57 47 59Q63 55 76 65Q83 72 79 84Q70 94 48 91Q29 90 23 81Q20 74 25 67Z" fill="url(#deerCoat)" stroke="#65432f" stroke-width="1.4"/>
+        <path d="M25 69Q18 64 16 69Q17 76 26 77Z" fill="#8d6040" stroke="#65432f" stroke-width="1.1"/>
+        <path d="M31 67Q39 61 47 62" fill="none" stroke="#d1a47d" stroke-width="1.2" opacity=".55"/>
+        <!-- underside -->
+        <path d="M38 85Q54 91 72 83Q67 94 51 94Q41 92 38 85Z" fill="#d0b18d" opacity=".9"/>
         <!-- near legs -->
-        <path d="M48 89L47 102M76 86L80 101" stroke="#805033" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M43 102H50M76 102H84" stroke="#4d3a31" stroke-width="3" stroke-linecap="round"/>
-        <!-- head, looking right -->
-        <path d="M70 47Q69 31 83 27Q96 25 103 38L108 51Q111 57 103 61L91 65Q79 63 74 56Z" fill="#b97948" stroke="#75472e" stroke-width="2"/>
-        <path d="M88 51Q100 48 109 55Q110 62 99 65L88 62Z" fill="#f1d6b3"/>
+        <path d="M31 81Q32 91 30 101L34 102L38 86M53 88L53 101L57 102L59 88M72 84Q75 92 77 101L81 101L79 82" fill="#956644" stroke="#593c2c" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M29 101L35 101L34 104L28 104ZM52 101L58 101L58 104L52 104ZM76 100L82 100L83 103L77 103Z" fill="#302b29"/>
+        <!-- long neck -->
+        <path d="M65 75Q67 59 74 43Q79 36 88 43Q91 52 85 67L79 88Q69 89 65 75Z" fill="url(#deerNeck)" stroke="#65432f" stroke-width="1.4"/>
+        <path d="M75 48Q78 62 72 80" fill="none" stroke="#d1a17a" stroke-width="1.3" opacity=".45"/>
+        <!-- head and long natural muzzle, facing right -->
+        <path d="M74 43Q74 33 82 29Q91 25 98 32Q102 37 101 43Q107 46 112 52Q113 56 108 59L98 61Q91 60 86 55L78 54Z" fill="url(#deerCoat)" stroke="#65432f" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M92 48Q101 47 111 53Q114 56 109 59Q102 62 94 58L87 54Z" fill="#a87854"/>
+        <path d="M94 56Q102 59 109 56" fill="none" stroke="#d7b18b" stroke-width="1" opacity=".65"/>
         <!-- ear -->
-        <path d="M76 38Q61 28 59 34Q61 45 76 48Z" fill="#a96c3f" stroke="#75472e" stroke-width="1.8"/>
-        <path d="M72 39L63 35L74 44Z" fill="#e8b6a0"/>
-        <!-- eye and nose -->
-        <circle cx="94" cy="42" r="2.8" fill="#2c2630"/>
-        <circle cx="95" cy="41" r=".8" fill="#fff"/>
-        <ellipse cx="108" cy="56" rx="4.5" ry="3.8" fill="#b83d4b" stroke="#812b37" stroke-width="1.2"/>
-        <!-- festive scarf -->
-        <path d="M69 63Q81 70 91 62L91 69Q80 78 68 70Z" fill="#bd3548" stroke="#84283a" stroke-width="1.4"/>
-        <path d="M75 69L72 88L82 84L84 71Z" fill="#d94a59" stroke="#84283a" stroke-width="1.3"/>
-        <path d="M71 65Q81 71 89 65" fill="none" stroke="#f4c77e" stroke-width="2.2"/>
-        <circle cx="25" cy="88" r="2" fill="#fff" opacity=".8"/>
-        <circle cx="99" cy="86" r="2" fill="#fff" opacity=".8"/>
+        <path d="M79 37Q68 27 62 30Q64 39 77 45Z" fill="#986743" stroke="#65432f" stroke-width="1.2"/>
+        <path d="M75 38L65 32Q68 39 76 42Z" fill="#c18d79" opacity=".75"/>
+        <!-- single understated eye and dark, ordinary nose -->
+        <ellipse cx="94" cy="39" rx="1.7" ry="1.35" fill="#211d1a"/>
+        <ellipse cx="111" cy="55" rx="3.1" ry="2.4" fill="#292321" stroke="#49352c" stroke-width=".7"/>
+        <path d="M109 54Q111 53 113 54" fill="none" stroke="#8c8177" stroke-width=".65" opacity=".65"/>
       </svg>
       </div>
     </div>
