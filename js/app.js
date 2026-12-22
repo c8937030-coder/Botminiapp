@@ -767,7 +767,7 @@
         const chips = [
           ['🏆', Number(offer.points || 0)+' баллов'],
           ['⏱️', Number(offer.time_mins || 0)+' мин'],
-          ['📸', Number(offer.required_proofs || 0)+' доказ.']
+          ['📸', Number(offer.required_proofs || 0)+' док.']
         ];
         if (Number(offer.bonus_points || 0)>0) chips.push(['✨','+'+Number(offer.bonus_points)+' бонус']);
         if (Number(offer.penalty || 0)!==0) chips.push(['⚠️',String(offer.penalty)+' штраф']);
@@ -847,10 +847,10 @@
       } else {
         if (item.type === 'debuff') {
           const proofs=document.createElement('span');proofs.className='quest-offer-chip';
-          proofs.textContent='📸 Доказательства: '+Number(item.proof_count||0);info.appendChild(proofs);
+          proofs.textContent='📸 Док.: '+Number(item.proof_count||0);info.appendChild(proofs);
         } else if (Number(item.required_proofs||0) > 0) {
           const proofs=document.createElement('span');proofs.className='quest-offer-chip';
-          proofs.textContent='📸 Скриншоты: '+Number(item.proof_count||0)+'/'+Number(item.required_proofs||0);info.appendChild(proofs);
+          proofs.textContent='📸 Док.: '+Number(item.proof_count||0)+'/'+Number(item.required_proofs||0);info.appendChild(proofs);
         }
         if (Number(item.visit_required||0) > 0) {
           const visits=document.createElement('span');visits.className='quest-offer-chip';
