@@ -933,6 +933,7 @@
       overlay.className = 'quest-reroll-overlay';
       overlay.setAttribute('role', 'status');
       overlay.setAttribute('aria-live', 'polite');
+      document.body.appendChild(overlay);
     }
     const face = (value) => {
       const patterns = {1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
@@ -943,8 +944,6 @@
         }).join('') + '</div></div>';
     };
     overlay.innerHTML = '<div class="quest-reroll-scene"><div class="quest-reroll-dice">'+face(5)+face(2)+'</div><strong>Переброска квестов</strong><span>Бросок решает, какие задания выпадут</span></div>';
-      document.body.appendChild(overlay);
-    }
     overlay.hidden = false;
     overlay.classList.remove('is-hiding', 'is-active');
     void overlay.offsetWidth;
