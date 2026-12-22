@@ -1677,7 +1677,8 @@
     const countable = badges.filter(badge => !badge.is_past && !badge.secret &&
       (!new Set(['black_mage','hate_you','not_on_my_watch']).has(badge.code) || Boolean(currentData.curses_update_enabled)));
     const earnedCount = countable.filter(badge => badge.owned).length;
-    ui.count.textContent = (countable.length ? Math.round(earnedCount / countable.length * 100) : 0) + '% собрано';
+    const overallPercent = countable.length ? Math.round(earnedCount / countable.length * 100) : 0;
+    ui.count.textContent = `${earnedCount} из ${countable.length} · ${overallPercent}%`;
 
     for (const category of currentData.categories) {
       const groupBadges = category.badges.filter(badge =>
@@ -1705,7 +1706,9 @@
 
       const count = document.createElement('span');
       count.className = 'category-count';
-      count.textContent = (groupBadges.length ? Math.round(groupBadges.filter(badge => badge.owned).length / groupBadges.length * 100) : 0) + '%';
+      const groupEarned = groupBadges.filter(badge => badge.owned).length;
+      const groupPercent = groupBadges.length ? Math.round(groupEarned / groupBadges.length * 100) : 0;
+      count.textContent = `${groupEarned}/${groupBadges.length} · ${groupPercent}%`;
 
       head.append(title, line, count);
 
