@@ -1272,6 +1272,10 @@ html[data-theme="light"] .stats-profile-badge:not(.rarity-rainbow):not(.rarity-g
   color:var(--text); border-color:var(--purple); background:var(--panel2);
 }
 .quest-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:6px 0 12px; }
+/* Keep the active quest list and the new-quest card in separate blocks. */
+#quest-current-panel:not([hidden]) { display:flex; flex-direction:column; gap:16px; }
+#quest-current-panel[hidden] { display:none!important; }
+#quest-current-panel .quest-take-card { margin-top:0; }
 .quest-panel-heading h3 { margin:0; font-size:16px; }
 .quest-panel-muted { color:var(--muted); font-size:10px; }
 .quest-card-list { display:flex; flex-direction:column; gap:10px; }
