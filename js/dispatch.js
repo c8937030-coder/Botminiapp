@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261222-quest-auto-offers-owner-v2-blue-flames-single-die-quest-panel-spacing';
+    script.src = './js/app.js?v=20261222-quest-auto-offers-owner-v2-blue-flames-single-die-quest-panel-spacing-quest-resume-sync';
     document.body.appendChild(script);
   };
 
