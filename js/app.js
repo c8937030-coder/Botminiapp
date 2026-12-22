@@ -830,6 +830,14 @@
       const status=document.createElement('span');status.className='quest-active-status status-'+String(item.status||'').replace(/[^a-z]/g,'');
       status.textContent=item.status==='done'?'Выполнено':item.status==='failed'?'Провалено':item.status==='pending'?'На проверке':'Активно';
       head.append(title,status);
+      if(historyMode && questData && questData.access_mode === 'owner_preview'){
+        const ownerLine=document.createElement('small');ownerLine.className='quest-active-owner';
+        const participant=[item.first_name,item.username ? '@'+item.username : ''].filter(Boolean).join(' · ');
+        ownerLine.textContent='Участник: '+(participant || ('ID '+Number(item.user_id||0)));
+        card.append(head,ownerLine);
+      }else{
+        card.appendChild(head);
+      }
       const desc=document.createElement('p');desc.textContent=item.description||'';
       const info=document.createElement('div');info.className='quest-offer-stats';
       const pts=document.createElement('span');pts.className='quest-offer-chip';pts.textContent='🏆 '+Number(item.awarded_points||item.base_points||item.points||0)+' баллов';
@@ -861,7 +869,7 @@
           chat.textContent=(item.chat_action==='rules'?'✍️ Правила: ':'✍️ Сообщение: ')+((item.chat_action==='rules'?item.rules_written:item.chat_written)?'✅':'❌');info.appendChild(chat);
         }
       }
-      card.append(head,desc,info);
+      card.append(desc,info);
       container.appendChild(card);
     });
   }
@@ -892,7 +900,7 @@
         ? 'Сезон завершён. Новые квесты больше не выдаются.'
         : (!eventInfo.started
           ? 'Новые задания станут доступны после начала сезона.'
-          : (questData.access_mode === 'owner_preview' ? 'Предпросмотр заданий. Принять квест с этого аккаунта нельзя.' : 'Выбери задание из списка или обнови предложения кубиками.'));
+          : (questData.access_mode === 'owner_preview' ? '' : 'Выбери задание из списка или обнови предложения кубиками.'));
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
@@ -925,7 +933,16 @@
       overlay.className = 'quest-reroll-overlay';
       overlay.setAttribute('role', 'status');
       overlay.setAttribute('aria-live', 'polite');
-      overlay.innerHTML = '<div class="quest-reroll-scene"><div class="quest-reroll-dice"><span>🎲</span><span>🎲</span></div><strong>Переброска квестов</strong><span>Кубики решают твою судьбу…</span></div>';
+    }
+    const face = (value) => {
+      const patterns = {1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+      return '<div class="quest-die"><div class="quest-die-cube">' +
+        ['front','back','right','left','top','bottom'].map((side,index) => {
+          const number = index === 0 ? value : ((value + index + 1) % 6) + 1;
+          return '<div class="quest-die-face '+side+'">'+patterns[number].map(p=>' <i class="pip p'+p+'"></i>').join('')+'</div>';
+        }).join('') + '</div></div>';
+    };
+    overlay.innerHTML = '<div class="quest-reroll-scene"><div class="quest-reroll-dice">'+face(5)+face(2)+'</div><strong>Переброска квестов</strong><span>Бросок решает, какие задания выпадут</span></div>';
       document.body.appendChild(overlay);
     }
     overlay.hidden = false;
@@ -964,7 +981,7 @@
     }catch(error){if(status)status.textContent=error.message||'Не удалось перебросить задания.';}
     finally{
       renderQuestOffers(questData.offers,questData.dice_left);
-      const remaining=Math.max(0,1550-(Date.now()-animationStartedAt));
+      const remaining=Math.max(0,2450-(Date.now()-animationStartedAt));
       window.setTimeout(()=>hideQuestRerollOverlay(overlay),remaining);
     }
   }
@@ -1015,6 +1032,7 @@
       const historyPanel = document.getElementById('quest-history-panel');
       if (currentPanel) currentPanel.hidden = showHistory;
       if (historyPanel) historyPanel.hidden = !showHistory;
+      if (showHistory) loadQuestData(true);
       document.querySelectorAll('[data-quest-subview]').forEach(item => {
         const active = item === button;
         item.classList.toggle('active', active);
