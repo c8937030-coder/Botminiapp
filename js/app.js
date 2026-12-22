@@ -911,9 +911,11 @@
     try{
       questData=await apiRequest('/api/questbot/miniapp/v2/data');
       // If the participant has never used /quest, create the first offer draft automatically.
-      if (questData.access_mode === 'participant' && !questData.draft_id &&
+      const mayPrepareOffers = questData.access_mode === 'owner_preview' ||
+        (questData.access_mode === 'participant' && Number(questData.cooldown_remaining || 0) <= 0);
+      if (mayPrepareOffers && !questData.draft_id &&
           (!Array.isArray(questData.offers) || !questData.offers.length) &&
-          Number(questData.cooldown_remaining || 0) <= 0 && questData.event && questData.event.started && !questData.event.finished) {
+          questData.event && questData.event.started && !questData.event.finished) {
         try {
           const generated = await apiRequest('/api/questbot/miniapp/v2/offers/create', {method:'POST', body:'{}'});
           questData.draft_id = generated.draft_id;
