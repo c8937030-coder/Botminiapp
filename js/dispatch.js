@@ -7,7 +7,7 @@
 
   const loadMainApp = () => {
     const script = document.createElement('script');
-    script.src = './js/app.js?v=20261222-quest-auto-offers-owner-v2';
+    script.src = './js/app.js?v=20261222-quest-auto-offers-owner-v2-blue-flames-single-die';
     document.body.appendChild(script);
   };
 
