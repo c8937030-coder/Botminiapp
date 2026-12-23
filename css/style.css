@@ -2181,23 +2181,6 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
 @media(max-width:430px){html[data-active-view="quests"] .winter-decor-sled{width:94px!important}}
 @media(orientation:landscape) and (max-height:520px){html[data-active-view="quests"] .winter-decor-sled{width:82px!important}}
 
-/* Performance pass: keep the winter look, but avoid expensive SVG filters,
-   constant bulb rotation and the oversized tree-light keyframe timelines. */
-.winter-garland .garland-bulb{animation:none!important}
-.winter-garland .bulb-glass{
-  filter:none!important;
-  animation:winter-bulb-soft-glow 4.8s ease-in-out infinite alternate!important;
-}
-.winter-garland .garland-bulb:nth-of-type(2n) .bulb-glass{animation-delay:-1.6s!important}
-.winter-garland .garland-bulb:nth-of-type(3n) .bulb-glass{animation-delay:-3.1s!important}
-@keyframes winter-bulb-soft-glow{from{opacity:.68}to{opacity:1}}
-
-@media(prefers-reduced-motion:reduce){
-  .winter-garland .garland-bulb,.winter-garland .bulb-glass,
-  .winter-decor-tree .tree-light-pair-a,.winter-decor-tree .tree-light-pair-b{
-    animation:none!important;
-  }
-}
 
 /* Make the selected quest action clear and easy to tap. */
 #quest-accept-btn{width:100%;min-height:54px;margin-top:12px;padding:15px 18px;border:1px solid var(--stroke);border-radius:15px;background:var(--panel2);color:var(--text);font-size:14px;font-weight:800;letter-spacing:.01em;box-shadow:none;cursor:pointer;transition:transform .16s ease,filter .16s ease,background .16s ease}
