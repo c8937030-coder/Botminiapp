@@ -117,7 +117,7 @@
     const list = $('active-quests'); list.replaceChildren();
     const quests = state.data.current_quests || [];
     if (!quests.length) {
-      list.innerHTML = '<div class="qb-empty"><strong>Пока нет активных квестов</strong>Здесь появятся задания, которые ты примешь в сезоне.</div>';
+      list.innerHTML = '<div class="qb-empty"><strong>Пока нет активных квестов</strong></div>';
       return;
     }
     quests.forEach(q => {
@@ -135,7 +135,7 @@
     const list=$('history-list'); list.replaceChildren();
     const entries=(state.data.history || []).filter(q => state.filter==='all' || q.status===state.filter);
     if (!entries.length) {
-      list.innerHTML='<div class="qb-empty"><strong>История пока пуста</strong>Завершённые и проваленные квесты появятся здесь.</div>'; return;
+      list.innerHTML='<div class="qb-empty"><strong>История пока пуста</strong></div>'; return;
     }
     entries.forEach(q => {
       const st=statusInfo(q.status), card=document.createElement('article'); card.className='qb-card';
