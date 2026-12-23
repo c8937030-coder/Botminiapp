@@ -826,7 +826,7 @@
     }
   }
 
-  function renderQuestRows(containerId, rows, emptyTitle, emptyText, historyMode=false) {
+  function renderQuestRows(containerId, rows, emptyTitle, historyMode=false) {
     const container=document.getElementById(containerId);
     if(!container)return;
     container.replaceChildren();
@@ -834,7 +834,7 @@
     if(historyMode && questHistoryFilter!=='all') items=items.filter(item=>item.status===questHistoryFilter || (questHistoryFilter==='done'&&item.status==='done') || (questHistoryFilter==='failed'&&item.status==='failed'));
     if(!items.length){
       const empty=document.createElement('div');empty.className='quest-empty';
-      empty.innerHTML='<strong>'+escapeQuestText(emptyTitle)+'</strong><span>'+escapeQuestText(emptyText)+'</span>';
+      empty.innerHTML='<strong>'+escapeQuestText(emptyTitle)+'</strong>';
       container.appendChild(empty);return;
     }
     items.forEach(item=>{
@@ -970,8 +970,8 @@
         }
       }
       questSyncSignature = questStateSignature(questData);
-      renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет',questData.access_mode === 'owner_preview' ? 'Здесь отображаются активные задания участников.' : 'Здесь отображаются твои активные задания.');
-      renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
+      renderQuestRows('quest-current-list',questData.active_quests,'Активных квестов пока нет');
+      renderQuestRows('quest-history-list',questData.history,'История пока пустая',true);
       const takeCard = document.querySelector('.quest-take-card');
       if (takeCard) takeCard.hidden = !questData.can_take_offers;
       const takeTitle = document.querySelector('.quest-take-card h3');
@@ -990,7 +990,7 @@
           ? 'Новые задания станут доступны после начала сезона.'
           : (Number(questData.cooldown_remaining || 0) > 0
             ? '⏳ До следующего квеста: ' + formatQuestCooldown(questData.cooldown_remaining) + '.'
-            : (questData.access_mode === 'owner_preview' ? '' : 'Выбери задание из списка или обнови предложения кубиками.')));
+            : '')));
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
@@ -1103,7 +1103,7 @@
   document.querySelectorAll('[data-quest-history-filter]').forEach(button=>button.addEventListener('click',()=>{
     questHistoryFilter=button.dataset.questHistoryFilter;
     document.querySelectorAll('[data-quest-history-filter]').forEach(x=>x.classList.toggle('active',x===button));
-    if(questData)renderQuestRows('quest-history-list',questData.history,'История пока пустая','Выполненные и проваленные квесты появятся здесь.',true);
+    if(questData)renderQuestRows('quest-history-list',questData.history,'История пока пустая',true);
   }));
   document.querySelectorAll('[data-quest-subview]').forEach(button => {
     button.addEventListener('click', () => {
