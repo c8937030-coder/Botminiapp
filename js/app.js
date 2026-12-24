@@ -1296,7 +1296,7 @@
     const avatar = document.getElementById('profile-avatar');
     const artManagerLink = document.getElementById('art-manager-link');
     if (artManagerLink) artManagerLink.hidden = !user || String(user.id) !== '8318167529';
-    if (ownerQuestsTab) ownerQuestsTab.hidden = !user || String(user.id) !== '8318167529';
+    // Quest-tab visibility is restored from the cached role above and refreshed by loadData().
     if (nameNode) nameNode.textContent = name;
     if (avatar) {
       const initial = (Array.from(name.trim())[0] || '?').toUpperCase();
