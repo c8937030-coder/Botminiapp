@@ -41,16 +41,6 @@
   const participantsView = document.getElementById('participants-view');
   const questsView = document.getElementById('quests-view');
   const ownerQuestsTab = document.getElementById('owner-quests-tab');
-  // Restore the last confirmed quest-tab visibility while the profile data syncs.
-  // This is only a UI hint; the backend still validates quest access on every request.
-  try {
-    const cachedQuestRole = String(localStorage.getItem('quest_tab_role_' + currentUserKey) || '').trim().toLowerCase();
-    const isServiceOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
-    if (ownerQuestsTab && (isServiceOwner || ['owner','bot_owner','chat_admin'].includes(cachedQuestRole))) {
-      ownerQuestsTab.hidden = false;
-    }
-  } catch (_) {}
-
   const ownerProfilePage = document.getElementById('owner-profile-page');
   const participantsList = document.getElementById('participants-list');
   const participantsSummary = document.getElementById('participants-summary');
@@ -1328,6 +1318,15 @@
       };
     }
     currentUserKey = user && user.id ? String(user.id) : 'guest';
+    // Restore the last confirmed quest-tab visibility after the Telegram user key is known.
+    // This is only a UI hint; the backend still validates quest access on every request.
+    try {
+      const cachedQuestRole = String(localStorage.getItem('quest_tab_role_' + currentUserKey) || '').trim().toLowerCase();
+      const isServiceOwner = Boolean(user && String(user.id) === '8318167529');
+      if (ownerQuestsTab && (isServiceOwner || ['owner','bot_owner','chat_admin'].includes(cachedQuestRole))) {
+        ownerQuestsTab.hidden = false;
+      }
+    } catch (_) {}
   }
 
   const CONNECTION_ERROR_TEXT = 'Превышено время ожидания. Попробуйте ещё раз.';
