@@ -1318,15 +1318,8 @@
       };
     }
     currentUserKey = user && user.id ? String(user.id) : 'guest';
-    // Restore the last confirmed quest-tab visibility after the Telegram user key is known.
-    // This is only a UI hint; the backend still validates quest access on every request.
-    try {
-      const cachedQuestRole = String(localStorage.getItem('quest_tab_role_' + currentUserKey) || '').trim().toLowerCase();
-      const isServiceOwner = Boolean(user && String(user.id) === '8318167529');
-      if (ownerQuestsTab && (isServiceOwner || ['owner','bot_owner','chat_admin'].includes(cachedQuestRole))) {
-        ownerQuestsTab.hidden = false;
-      }
-    } catch (_) {}
+    // The quests tab is visible to every Mini App user.
+    if (ownerQuestsTab) ownerQuestsTab.hidden = false;
   }
 
   const CONNECTION_ERROR_TEXT = 'Превышено время ожидания. Попробуйте ещё раз.';
@@ -1869,15 +1862,7 @@
   async function loadData() {
     const response = await apiRequest('/api/rekbot/miniapp/data');
     currentData = normalizeData(response);
-    if (ownerQuestsTab) {
-      const isServiceOwner = Boolean(telegramUser && String(telegramUser.id) === '8318167529');
-      const role = String(currentData.user_role || '').trim().toLowerCase();
-      ownerQuestsTab.hidden = !(isServiceOwner || role === 'owner' || role === 'bot_owner' || role === 'chat_admin');
-      try {
-        localStorage.setItem('quest_tab_role_' + currentUserKey, role);
-      } catch (_) {}
-
-    }
+    if (ownerQuestsTab) ownerQuestsTab.hidden = false;
     render();
   }
 
