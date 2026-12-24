@@ -949,7 +949,7 @@
     questDataLoading=true;
     const status=document.getElementById('quest-preview-note');
     const list=document.getElementById('quest-current-list');
-    if(status) status.textContent='Загружаем общие данные квестов…';
+    if(status) status.textContent='Синхронизация…';
     try{
       questData=await apiRequest('/api/questbot/miniapp/v2/data');
       // If the participant has never used /quest, create the first offer draft automatically.
@@ -984,13 +984,17 @@
         getButton.disabled=!canGet;
         getButton.textContent=eventInfo.finished?'🏁 Сезон завершён':(!eventInfo.started?'⏳ До старта':(questData.access_mode==='owner_preview'?'🎲 Предпросмотр заданий':'🎲 Получить квесты'));
       }
-      if(status) status.textContent=eventInfo.finished
-        ? 'Сезон завершён. Новые квесты больше не выдаются.'
-        : (!eventInfo.started
-          ? 'Новые задания станут доступны после начала сезона.'
-          : (Number(questData.cooldown_remaining || 0) > 0
-            ? '⏳ До следующего квеста: ' + formatQuestCooldown(questData.cooldown_remaining) + '.'
-            : '')));
+      if(status) {
+        if(eventInfo.finished) {
+          status.textContent='Сезон завершён. Новые квесты больше не выдаются.';
+        } else if(!eventInfo.started) {
+          status.textContent='Новые задания станут доступны после начала сезона.';
+        } else if(Number(questData.cooldown_remaining || 0) > 0) {
+          status.textContent='⏳ До следующего квеста: ' + formatQuestCooldown(questData.cooldown_remaining) + '.';
+        } else {
+          status.textContent='';
+        }
+      }
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
