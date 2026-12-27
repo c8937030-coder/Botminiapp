@@ -341,5 +341,64 @@
   <script src="./data/badges.js?v=20261215-original-public-catalog"></script>
   <input id="bot-avatar-file" type="file" accept="image/png,image/jpeg" hidden>
   <script src="./js/dispatch.js?v=20261222-questbot-participant-flow-v3"></script>
+  <script>
+    (() => {
+      const tree = document.querySelector('.winter-decor-tree');
+      if (!tree || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const pairA = tree.querySelector('.tree-light-pair-a');
+      const pairB = tree.querySelector('.tree-light-pair-b');
+      if (!pairA || !pairB) return;
+
+      const modes = ['slow', 'glow', 'rapid']; // оставлены режимы 2, 4 и 5
+      let activeMode = '';
+      let litA = true;
+      let modeEndsAt = 0;
+      let timer = null;
+
+      const random = (min, max) => min + Math.random() * (max - min);
+      const showPair = (glow = false) => {
+        pairA.classList.toggle('is-lit', litA);
+        pairB.classList.toggle('is-lit', !litA);
+        pairA.classList.toggle('is-glowing', glow && litA);
+        pairB.classList.toggle('is-glowing', glow && !litA);
+      };
+
+      function chooseMode() {
+        const choices = modes.filter(mode => mode !== activeMode);
+        activeMode = choices[Math.floor(Math.random() * choices.length)];
+        modeEndsAt = Date.now() + random(7000, 15000);
+        step();
+      }
+
+      function step() {
+        if (Date.now() >= modeEndsAt) {
+          chooseMode();
+          return;
+        }
+
+        litA = !litA;
+        showPair(activeMode === 'glow');
+
+        let delay;
+        if (activeMode === 'slow') delay = random(1300, 3100);
+        else if (activeMode === 'glow') delay = random(650, 1450);
+        else delay = random(180, 420);
+
+        timer = window.setTimeout(step, delay);
+      }
+
+      showPair(false);
+      chooseMode();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          window.clearTimeout(timer);
+        } else {
+          modeEndsAt = Date.now() + random(7000, 15000);
+          step();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
