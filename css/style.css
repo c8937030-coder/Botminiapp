@@ -1963,7 +1963,6 @@ html[data-active-view="stats"] .winter-decor-gifts{width:114px}
   filter:drop-shadow(0 0 2px #f7d879);
   transition:opacity .12s linear,filter .22s ease;
 }
-.winter-decor-tree .tree-light-pair-a{opacity:1}
 .winter-decor-tree .tree-light-pair.is-lit{opacity:1}
 .winter-decor-tree .tree-light-pair.is-glowing{
   filter:brightness(1.22) drop-shadow(0 0 6px #ffe6a1);
