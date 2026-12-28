@@ -349,7 +349,7 @@
       const pairB = tree.querySelector('.tree-light-pair-b');
       if (!pairA || !pairB) return;
 
-      const modes = ['slow', 'glow', 'rapid']; // оставлены режимы 2, 4 и 5
+      const modes = ['fast', 'slow', 'glow', 'rapid']; // режимы 1, 2, 4 и 5
       let activeMode = '';
       let litA = true;
       let modeEndsAt = 0;
@@ -380,7 +380,8 @@
         showPair(activeMode === 'glow');
 
         let delay;
-        if (activeMode === 'slow') delay = random(1300, 3100);
+        if (activeMode === 'fast') delay = random(2100, 2900);
+        else if (activeMode === 'slow') delay = random(1300, 3100);
         else if (activeMode === 'glow') delay = random(650, 1450);
         else delay = random(180, 420);
 
