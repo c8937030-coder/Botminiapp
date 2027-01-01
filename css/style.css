@@ -2002,28 +2002,38 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
 
 
 
-/* Quest reroll: old cards burn away, then new cards materialize. */
+/* Quest reroll: soft fire sweeps in from both edges, meets in the centre, then fades. */
 .quest-offer-card.quest-offer-burning{
   position:relative;isolation:isolate;overflow:hidden;pointer-events:none;
-  animation:quest-card-burn .72s cubic-bezier(.45,0,.8,.35) both;
+  animation:quest-card-burn-inward 1.12s cubic-bezier(.35,.05,.65,.95) both;
 }
+.quest-offer-card.quest-offer-burning::before,
 .quest-offer-card.quest-offer-burning::after{
-  content:"";position:absolute;z-index:3;inset:-25%;
-  pointer-events:none;opacity:0;
-  background:radial-gradient(ellipse at 50% 80%,rgba(255,235,155,.95),rgba(255,116,35,.68) 22%,rgba(208,42,18,.25) 48%,transparent 70%);
-  mix-blend-mode:screen;animation:quest-card-flame .72s ease-out both;
+  content:"";position:absolute;z-index:3;top:-24%;bottom:-24%;width:58%;
+  pointer-events:none;opacity:0;mix-blend-mode:screen;
+  border-radius:48%;
+  background:
+    radial-gradient(ellipse at 8% 50%,rgba(75,190,255,.95) 0%,rgba(26,132,255,.62) 24%,transparent 66%),
+    radial-gradient(ellipse at 24% 22%,rgba(130,226,255,.8) 0%,transparent 35%),
+    radial-gradient(ellipse at 30% 76%,rgba(48,157,255,.78) 0%,transparent 42%),
+    radial-gradient(ellipse at 52% 50%,rgba(185,245,255,.9) 0%,rgba(54,164,255,.5) 25%,transparent 68%);
+  filter:blur(8px) drop-shadow(0 0 12px rgba(37,156,255,.8));
+  animation:quest-fire-meet-centre 1.12s cubic-bezier(.25,.65,.35,1) both;
 }
-@keyframes quest-card-burn{
-  0%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1) blur(0)}
-  28%{opacity:1;transform:translateY(-2px) scale(1.005);filter:brightness(1.55) saturate(1.35)}
-  68%{opacity:.72;transform:translateY(-9px) scale(.985);filter:brightness(1.9) saturate(1.7) blur(1.5px)}
-  100%{opacity:0;transform:translateY(-19px) scale(.94);filter:brightness(2.2) saturate(1.8) blur(7px)}
+.quest-offer-card.quest-offer-burning::before{left:-16%;}
+.quest-offer-card.quest-offer-burning::after{right:-16%;transform:scaleX(-1);}
+@keyframes quest-card-burn-inward{
+  0%,12%{opacity:1;filter:brightness(1) saturate(1)}
+  38%{opacity:1;filter:brightness(1.35) saturate(1.45)}
+  76%{opacity:.72;filter:brightness(1.65) saturate(1.6) blur(1px)}
+  100%{opacity:0;filter:brightness(1.9) saturate(1.8) blur(5px)}
 }
-@keyframes quest-card-flame{
-  0%{opacity:0;transform:translateY(18%) scale(.7)}
-  28%{opacity:.95;transform:translateY(0) scale(1)}
-  72%{opacity:.55;transform:translateY(-12%) scale(1.08)}
-  100%{opacity:0;transform:translateY(-28%) scale(1.18)}
+@keyframes quest-fire-meet-centre{
+  0%{opacity:0;transform:translateX(0) scaleX(.58) scaleY(.72)}
+  18%{opacity:1;transform:translateX(0) scaleX(.78) scaleY(1)}
+  70%{opacity:1;transform:translateX(43%) scaleX(1.12) scaleY(1.08)}
+  88%{opacity:.82;transform:translateX(67%) scaleX(.82) scaleY(1.12)}
+  100%{opacity:0;transform:translateX(76%) scaleX(.48) scaleY(.9)}
 }
 .quest-offer-card.quest-offer-arriving{
   animation:quest-card-materialize .52s cubic-bezier(.16,.78,.22,1) both;
@@ -2035,8 +2045,8 @@ html[data-active-view="quests"] .winter-decor-sled{display:block;width:116px;lef
 }
 @media(prefers-reduced-motion:reduce){
   .quest-offer-card.quest-offer-burning,
+  .quest-offer-card.quest-offer-burning::before,
   .quest-offer-card.quest-offer-burning::after,
   .quest-offer-card.quest-offer-arriving{animation:none!important}
   .quest-offer-card.quest-offer-burning{opacity:0}
-}
-}
+}}
