@@ -248,7 +248,10 @@
         : 'Текущая статистика';
       ownerProfileLoaded = true;
     } catch (error) {
-      if (statusNode) statusNode.textContent = 'Статистика временно недоступна: ' + (error && error.message ? error.message : 'ошибка сервера');
+      if (statusNode) {
+        statusNode.textContent = 'Статистика временно недоступна: ' + (error && error.message ? error.message : 'ошибка сервера');
+        appendRetryButton(statusNode.parentElement || statusNode, () => loadOwnerQuestBotProfilePage());
+      }
       // Keep Telegram identity, ID, avatar and the count from the loaded collection visible.
       ownerProfileLoaded = false;
     } finally {
@@ -656,6 +659,7 @@
       notice.className = 'stats-message';
       notice.textContent = error && error.message ? error.message : 'Не удалось загрузить рейтинг. Попробуй открыть раздел ещё раз.';
       statsList.appendChild(notice);
+      appendRetryButton(statsList, () => loadStats());
     }
   }
 
@@ -727,6 +731,7 @@
       notice.className = 'stats-message';
       notice.textContent = error && error.message ? error.message : 'Не удалось загрузить участников. Попробуй открыть раздел ещё раз.';
       participantsList.appendChild(notice);
+      appendRetryButton(participantsList, () => loadParticipants());
     }
   }
 
@@ -988,7 +993,14 @@
       return questData;
     }catch(error){
       if(status) status.textContent='Не удалось загрузить квесты: '+(error&&error.message?error.message:'ошибка API');
-      if(list){list.replaceChildren();const e=document.createElement('div');e.className='quest-empty';e.textContent='Нет соединения с сервером.';list.appendChild(e);}
+      if(list){
+        list.replaceChildren();
+        const e=document.createElement('div');
+        e.className='quest-empty';
+        e.textContent='Нет соединения с сервером.';
+        list.appendChild(e);
+        appendRetryButton(list, () => loadQuestData(true));
+      }
       return null;
     }finally{
       questDataLoading=false;
@@ -1324,12 +1336,27 @@
 
   const CONNECTION_ERROR_TEXT = 'Превышено время ожидания. Попробуйте ещё раз.';
 
+  function appendRetryButton(container, onRetry) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'section-retry-button';
+    button.textContent = '↻ Повторить загрузку';
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      button.textContent = 'Загружаем…';
+      onRetry();
+    }, {once: true});
+    container.appendChild(button);
+    return button;
+  }
+
   function showError(error) {
     ui.categories.replaceChildren();
     const notice = document.createElement('div');
     notice.className = 'access-notice';
     notice.textContent = typeof error === 'string' ? error : (error && error.message ? error.message : 'Не удалось загрузить достижения. Попробуй открыть Mini App ещё раз.');
     ui.categories.appendChild(notice);
+    appendRetryButton(ui.categories, start);
     ui.count.textContent = 'Нет подключения';
     ui.state.textContent = 'Нет подключения';
     ui.name.textContent = 'Не удалось загрузить достижения';
