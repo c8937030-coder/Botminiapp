@@ -1601,7 +1601,7 @@ html.no-animations .settings-gear{transform:none!important}
 .garland-wire-shadow{fill:none;stroke:#05050b;stroke-width:6;stroke-linecap:round;opacity:.8}
 .garland-wire{fill:none;stroke:url(#wire-shine);stroke-width:3.2;stroke-linecap:round}
 .bulb-socket{fill:#343143;stroke:#77718a;stroke-width:1}
-.garland-bulb{transform-box:fill-box;transform-origin:50% 0;animation:garland-sway 5.5s ease-in-out infinite alternate}
+.garland-bulb{transform-box:fill-box;transform-origin:50% 0;animation:none}
 .garland-bulb:nth-of-type(2n){animation-delay:-1.7s}
 .garland-bulb:nth-of-type(3n){animation-delay:-3.1s}
 .bulb-glass{stroke:#ffffff70;stroke-width:.8;filter:url(#garland-glow);animation:garland-glow 3.2s ease-in-out infinite alternate}
